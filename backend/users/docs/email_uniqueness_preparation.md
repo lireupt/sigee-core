@@ -1,54 +1,52 @@
-# Email Uniqueness Preparation
+# Preparação da Unicidade de Email
 
-`User.email` is still non-unique at the database level because real datasets
-already contain duplicate emails. The system is being prepared for a later
-unique constraint, but that constraint must **not** be applied before cleanup.
+`User.email` ainda não é único ao nível da base de dados porque os conjuntos de dados reais já contêm emails duplicados. O sistema está a ser preparado para uma restrição única futura, mas essa restrição **não** deve ser aplicada antes da limpeza.
 
-## Current duplicate classification
+## Classificação Atual de Duplicados
 
-When duplicate emails are detected, classify them into one of these buckets:
+Quando forem detetados emails duplicados, classificá-los num destes grupos:
 
-1. Safe merge candidate
-- exactly one active user should survive
-- the losing row has no password/login history of value
-- roles are compatible or one row is effectively empty
-- relations can be reassigned safely
+1. Candidato seguro a fusão
+- apenas um utilizador ativo deve sobreviver
+- a linha perdedora não tem histórico de palavra-passe/login com valor
+- os perfis são compatíveis ou uma das linhas está efetivamente vazia
+- as relações podem ser reatribuídas em segurança
 
-2. Ambiguous operational duplicate
-- more than one active user exists
-- multiple rows have meaningful relations
-- rows span different roles, or multiple profiles exist
-- requires manual review before merge
+2. Duplicado operacional ambíguo
+- existe mais do que um utilizador ativo
+- várias linhas têm relações relevantes
+- as linhas atravessam perfis diferentes, ou existem vários perfis
+- requer revisão manual antes da fusão
 
-3. Historical shell user
-- user row exists only because of a partial invite/signup/login path
-- no meaningful profile, enrollment, assignment, company profile, or audit trail
-- can usually be deactivated or merged into the surviving row after review
+3. Utilizador histórico vazio
+- a linha de utilizador existe apenas devido a um caminho parcial de convite/registo/login
+- sem perfil, matrícula, atribuição, perfil de empresa ou trilho de auditoria relevante
+- normalmente pode ser desativada ou fundida na linha sobrevivente após revisão
 
-4. Blocked conflict
-- more than one duplicate row owns a core one-to-one profile
-- or meaningful rows span conflicting operational identities
-- automatic merge must refuse and escalate to manual review
+4. Conflito bloqueado
+- mais do que uma linha duplicada detém um perfil nuclear one-to-one
+- ou linhas relevantes atravessam identidades operacionais conflituosas
+- a fusão automática deve recusar e escalar para revisão manual
 
-## Preferred survivor rules
+## Regras Preferenciais para o Sobrevivente
 
-Prefer keeping the user that has, in order:
+Preferir manter o utilizador que tem, por ordem:
 
-1. accepted internship assignments / daily logs / expected days
-2. student or company profile with active operational use
-3. valid login/password or external-auth activity
-4. active invitations already accepted by that user
-5. the most complete name/profile metadata
+1. atribuições de estágio aceites / registos diários / dias esperados
+2. perfil de aluno ou empresa com uso operacional ativo
+3. atividade válida de login/palavra-passe ou autenticação externa
+4. convites ativos já aceites por esse utilizador
+5. metadados de nome/perfil mais completos
 
-If those signals conflict, require manual review instead of auto-merging.
+Se estes sinais entrarem em conflito, exigir revisão manual em vez de fusão automática.
 
-The assisted merge tooling implements these rules conservatively:
-- `shell_or_unused_duplicate`: all losing rows are empty shells
-- `safe_merge_candidate`: one row clearly owns the meaningful operational data and the other rows only have reassignable lightweight relations
-- `manual_review_required`: more than one row still looks like a viable login identity
-- `blocked_conflict`: duplicate set contains conflicting one-to-one/core profiles
+A ferramenta assistida de fusão implementa estas regras de forma conservadora:
+- `shell_or_unused_duplicate`: todas as linhas perdedoras são vazias
+- `safe_merge_candidate`: uma linha detém claramente os dados operacionais relevantes e as outras linhas só têm relações leves reatribuíveis
+- `manual_review_required`: mais do que uma linha ainda parece ser uma identidade de login viável
+- `blocked_conflict`: o conjunto duplicado contém perfis one-to-one/nucleares em conflito
 
-## Relations that must be reviewed during merge
+## Relações que Devem Ser Revistas Durante a Fusão
 
 - `StudentProfile.user`
 - `DirectorProfile.user`
@@ -58,68 +56,64 @@ The assisted merge tooling implements these rules conservatively:
 - `InternshipDailyLog.student`
 - `InternshipDailyLog.director`
 - `InternshipDailyLogEntry.reviewed_by`
-- notifications, audit/domain events, login events, password reset tokens
+- notificações, eventos de auditoria/domínio, eventos de login, tokens de reposição de palavra-passe
 
-## Guardrails already added
+## Guardrails Já Adicionados
 
-- Google login now refuses ambiguous duplicate-email identities.
-- Company password login now refuses ambiguous duplicate-email identities.
-- Company invite acceptance/signup now refuses ambiguous duplicate-email identities.
-- Company self-signup now rejects creating new accounts with an existing email.
+- O login Google recusa agora identidades ambíguas com email duplicado.
+- O login de empresa com palavra-passe recusa agora identidades ambíguas com email duplicado.
+- A aceitação de convite/registo de empresa recusa agora identidades ambíguas com email duplicado.
+- O autorregisto de empresa rejeita agora a criação de novas contas com email existente.
 
-## Recommended migration sequence
+## Sequência de Migração Recomendada
 
-1. Run `audit_user_duplicates`.
-2. Run `resolve_duplicate_users --email <email> --dry-run` for each duplicate set.
-3. Apply only the safe cases with `--survivor-id <id> --apply`.
-4. Manually resolve ambiguous or blocked duplicates.
-5. Run `check_user_email_uniqueness_ready`.
-6. Re-run `audit_user_duplicates` until zero duplicates remain.
-7. Add the final database uniqueness constraint on `User.email`.
+1. Executar `audit_user_duplicates`.
+2. Executar `resolve_duplicate_users --email <email> --dry-run` para cada conjunto duplicado.
+3. Aplicar apenas os casos seguros com `--survivor-id <id> --apply`.
+4. Resolver manualmente duplicados ambíguos ou bloqueados.
+5. Executar `check_user_email_uniqueness_ready`.
+6. Reexecutar `audit_user_duplicates` até não existirem duplicados.
+7. Adicionar a restrição final de unicidade na base de dados em `User.email`.
 
-## Final uniqueness migration
+## Migração Final de Unicidade
 
-The final migration is intentionally self-protecting:
+A migração final protege-se intencionalmente:
 
-- it checks normalized duplicate emails (`trim + lower`)
-- it aborts if any duplicate normalized email still exists
-- it normalizes persisted emails to lowercase before adding the constraint
-- it enforces uniqueness case-insensitively for non-empty emails
+- verifica emails duplicados normalizados (`trim + lower`)
+- aborta se ainda existir algum email normalizado duplicado
+- normaliza emails persistidos para minúsculas antes de adicionar a restrição
+- impõe unicidade sem diferenciar maiúsculas/minúsculas para emails não vazios
 
-Operators must still run the readiness check manually before applying the
-migration. The migration guard is a last safety net, not the primary rollout
-process.
+Os operadores devem executar manualmente a verificação de prontidão antes de aplicar a migração. A proteção da migração é uma última rede de segurança, não o processo principal de lançamento.
 
-## Post-migration validation checklist
+## Lista de Verificação Pós-Migração
 
-Recommended smoke-test order:
+Ordem recomendada para testes de fumo:
 
 1. `python manage.py audit_user_duplicates`
 2. `python manage.py check_user_email_uniqueness_ready`
-3. apply the uniqueness migration
-4. rerun `audit_user_duplicates`
-5. validate Google login
-6. validate company password login
-7. validate dev school password login
-8. validate invite acceptance flows
-9. validate company self-signup
-10. validate admin/manual user creation
-11. validate duplicate-resolution commands now report no duplicates
+3. aplicar a migração de unicidade
+4. reexecutar `audit_user_duplicates`
+5. validar login Google
+6. validar login de empresa com palavra-passe
+7. validar login escolar dev com palavra-passe
+8. validar fluxos de aceitação de convite
+9. validar autorregisto de empresa
+10. validar criação administrativa/manual de utilizadores
+11. validar que os comandos de resolução de duplicados já reportam zero duplicados
 
-Functional checks after migration:
+Verificações funcionais após a migração:
 
-- Google login with an existing user still signs in correctly
-- company password login still works for approved companies
-- dev school password login still works for supported test accounts
-- company invite acceptance still creates/links the correct user
-- school invite acceptance still creates/links the correct user
-- company self-signup still rejects an already-existing email
-- platform/admin creation of users fails cleanly on duplicate email
+- o login Google com um utilizador existente continua a iniciar sessão corretamente
+- o login de empresa com palavra-passe continua a funcionar para empresas aprovadas
+- o login escolar dev com palavra-passe continua a funcionar para contas de teste suportadas
+- a aceitação de convite de empresa continua a criar/associar o utilizador correto
+- a aceitação de convite escolar continua a criar/associar o utilizador correto
+- o autorregisto de empresa continua a rejeitar um email já existente
+- a criação de utilizadores por plataforma/admin falha de forma limpa em email duplicado
 
-Rollback notes:
+Notas de rollback:
 
-- if the migration fails during the precheck, no schema change was applied
-- if post-migration auth validation fails, revert the deployment and database
-  migration together
-- do not reintroduce duplicate users manually after the constraint is active;
-  investigate the failing flow instead
+- se a migração falhar durante a pré-verificação, nenhuma alteração de schema foi aplicada
+- se a validação de autenticação pós-migração falhar, reverter em conjunto a implantação e a migração da base de dados
+- não reintroduzir manualmente utilizadores duplicados depois de a restrição estar ativa; investigar antes o fluxo que falhou

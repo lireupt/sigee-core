@@ -1,34 +1,34 @@
-# Post-Rollout Verification Checklist
+# Lista de Verificação Pós-Lançamento
 
-## Identity and auth
+## Identidade e Autenticação
 
-- [ ] `python manage.py audit_user_duplicates` returns zero duplicates
-- [ ] Google login works for an existing account
-- [ ] company password login works for an approved company account
-- [ ] dev school password login works for supported test accounts
-- [ ] duplicate-email login ambiguity no longer exists in runtime data
+- [ ] `python manage.py audit_user_duplicates` devolve zero duplicados
+- [ ] o login Google funciona para uma conta existente
+- [ ] o login com palavra-passe de empresa funciona para uma conta de empresa aprovada
+- [ ] o login escolar dev com palavra-passe funciona para contas de teste suportadas
+- [ ] a ambiguidade de login por email duplicado já não existe nos dados em execução
 
-## Invites and signup
+## Convites e Registo
 
-- [ ] company invite acceptance works
-- [ ] school/student invite acceptance works
-- [ ] company self-signup still works for a brand-new email
-- [ ] company self-signup rejects an already-existing email cleanly
+- [ ] a aceitação de convite de empresa funciona
+- [ ] a aceitação de convite de escola/aluno funciona
+- [ ] o autorregisto de empresa continua a funcionar para um email completamente novo
+- [ ] o autorregisto de empresa rejeita de forma limpa um email já existente
 
-## Admin / manual creation
+## Administração / Criação Manual
 
-- [ ] admin/manual user creation still works for a unique email
-- [ ] admin/manual user creation fails cleanly for an existing email
+- [ ] a criação administrativa/manual de utilizadores continua a funcionar para um email único
+- [ ] a criação administrativa/manual de utilizadores falha de forma limpa para um email existente
 
-## Internship tracking
+## Acompanhamento de Estágios
 
-- [ ] student can access the canonical daily-log flow
-- [ ] student can submit or edit a daily log entry
-- [ ] director can review and approve the entry
-- [ ] progress updates correctly after approval
-- [ ] missing-day detection still behaves correctly
+- [ ] o aluno consegue aceder ao fluxo canónico de registo diário
+- [ ] o aluno consegue submeter ou editar uma entrada de registo diário
+- [ ] o diretor consegue rever e aprovar a entrada
+- [ ] o progresso é atualizado corretamente após aprovação
+- [ ] a deteção de dias em falta continua a comportar-se corretamente
 
-## Final confidence check
+## Verificação Final de Confiança
 
-- [ ] readiness command still passes
-- [ ] no unexpected auth or identity errors in logs after rollout
+- [ ] o comando de prontidão continua a passar
+- [ ] não existem erros inesperados de autenticação ou identidade nos logs após o lançamento

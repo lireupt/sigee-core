@@ -1,24 +1,23 @@
-# Staging Runbook — Email Uniqueness Hardening
+# Guia de Staging - Reforço de Unicidade de Email
 
-## Goal
+## Objetivo
 
-Validate the duplicate-email cleanup workflow and the final `User.email`
-uniqueness rollout in staging before production promotion.
+Validar em staging o fluxo de limpeza de emails duplicados e o lançamento final de unicidade de `User.email` antes da promoção para produção.
 
-## Preconditions
+## Pré-condições
 
-- staging database is up to date
-- application code includes:
-  - duplicate audit command
-  - assisted duplicate resolution
-  - readiness check
-  - email normalization on save
-  - migration template at `backend/users/migration_templates/0062_user_email_uniqueness_ready_and_constraint.py`
-- operator has database access and can run Django management commands
+- a base de dados de staging está atualizada
+- o código da aplicação inclui:
+  - comando de auditoria de duplicados
+  - resolução assistida de duplicados
+  - verificação de prontidão
+  - normalização de email ao guardar
+  - template de migração em `backend/users/migration_templates/0062_user_email_uniqueness_ready_and_constraint.py`
+- o operador tem acesso à base de dados e consegue executar management commands do Django
 
-## Step 1 — Pre-checks
+## Passo 1 - Pré-verificações
 
-Run:
+Executar:
 
 ```bash
 python manage.py audit_user_duplicates
@@ -26,127 +25,127 @@ python manage.py audit_internship_integrity
 python manage.py audit_legacy_timesheets
 ```
 
-Expected:
-- duplicate-email audit shows either zero duplicates or a finite list to resolve
-- internship integrity audit does not show new fatal anomalies
-- legacy timesheet audit is informational only
+Esperado:
+- a auditoria de emails duplicados mostra zero duplicados ou uma lista finita para resolver
+- a auditoria de integridade de estágios não mostra novas anomalias fatais
+- a auditoria de folhas de horas legadas é apenas informativa
 
-Stop and require manual review if:
-- duplicate-email output shows unexpected high-volume duplicates
-- internship integrity shows broken assignment/daily-log relations
-- operators cannot clearly identify the owner of a duplicate email
+Parar e exigir revisão manual se:
+- a saída de emails duplicados mostrar duplicados inesperados em grande volume
+- a integridade de estágios mostrar relações quebradas de atribuição/registos diários
+- os operadores não conseguirem identificar claramente o dono de um email duplicado
 
-## Step 2 — Classify each duplicate email
+## Passo 2 - Classificar cada Email Duplicado
 
-For each duplicate email:
+Para cada email duplicado:
 
 ```bash
 python manage.py resolve_duplicate_users --email <email> --dry-run
 ```
 
-Expected output includes:
+A saída esperada inclui:
 - `classification=...`
 - `suggested_survivor_id=...`
 - `selected_survivor_id=...`
-- reassignment summary
-- blockers, if any
+- resumo de reatribuições
+- bloqueios, se existirem
 
-Decision points:
-- `safe_merge_candidate` or `shell_or_unused_duplicate`
-  - proceed to apply if the suggested survivor makes sense
+Pontos de decisão:
+- `safe_merge_candidate` ou `shell_or_unused_duplicate`
+  - avançar para aplicar se o sobrevivente sugerido fizer sentido
 - `manual_review_required`
-  - stop automatic resolution and escalate to manual review
+  - parar a resolução automática e escalar para revisão manual
 - `blocked_conflict`
-  - do not apply automatically
+  - não aplicar automaticamente
 
-## Step 3 — Apply only safe cases
+## Passo 3 - Aplicar Apenas Casos Seguros
 
-For cases approved by the operator:
+Para casos aprovados pelo operador:
 
 ```bash
 python manage.py resolve_duplicate_users --email <email> --survivor-id <id> --apply
 ```
 
-Expected:
-- merge applies successfully
-- losing users are deactivated and tombstoned
-- relations are reassigned to the survivor
+Esperado:
+- a fusão é aplicada com sucesso
+- os utilizadores perdedores são desativados e marcados como históricos
+- as relações são reatribuídas ao sobrevivente
 
-Stop and require manual review if:
-- command refuses apply
-- suggested survivor appears wrong
-- reassignment list includes unexpected operational ownership
+Parar e exigir revisão manual se:
+- o comando recusar a aplicação
+- o sobrevivente sugerido parecer errado
+- a lista de reatribuições incluir titularidade operacional inesperada
 
-## Step 4 — Re-audit
+## Passo 4 - Reauditoria
 
-Run:
+Executar:
 
 ```bash
 python manage.py audit_user_duplicates
 python manage.py check_user_email_uniqueness_ready
 ```
 
-Expected:
-- audit reports zero duplicate normalized emails
-- readiness returns success:
+Esperado:
+- a auditoria reporta zero emails normalizados duplicados
+- a verificação de prontidão devolve sucesso:
   - `summary ready=True duplicate_emails=0`
 
-Stop if:
-- any duplicate email remains
-- readiness fails
+Parar se:
+- algum email duplicado permanecer
+- a verificação de prontidão falhar
 
-## Step 5 — Promote the migration template
+## Passo 5 - Promover o Template de Migração
 
-Only after readiness passes:
+Apenas depois de a verificação de prontidão passar:
 
-1. copy:
+1. copiar:
    - `backend/users/migration_templates/0062_user_email_uniqueness_ready_and_constraint.py`
-2. into:
+2. para:
    - `backend/users/migrations/0062_user_email_uniqueness_ready_and_constraint.py`
 
-Then run:
+Depois executar:
 
 ```bash
 python manage.py migrate users 0062
 ```
 
-Expected:
-- migration precheck passes
-- emails are normalized
-- uniqueness constraint is created
+Esperado:
+- a pré-verificação da migração passa
+- os emails são normalizados
+- a restrição de unicidade é criada
 
-Stop immediately if:
-- migration precheck fails
-- migration raises any duplicate-related error
+Parar imediatamente se:
+- a pré-verificação da migração falhar
+- a migração levantar qualquer erro relacionado com duplicados
 
-## Step 6 — Post-migration smoke tests
+## Passo 6 - Testes de Fumo Pós-Migração
 
-Run in this order:
+Executar por esta ordem:
 
 1. `python manage.py audit_user_duplicates`
-2. Google login test
-3. company password login test
-4. dev school password login test
-5. invite acceptance test
-6. company self-signup duplicate rejection test
-7. admin/manual user creation duplicate rejection test
-8. internship student -> director tracking smoke test
+2. teste de login Google
+3. teste de login de empresa com palavra-passe
+4. teste de login escolar dev com palavra-passe
+5. teste de aceitação de convite
+6. teste de rejeição de duplicado no autorregisto de empresa
+7. teste de rejeição de duplicado na criação administrativa/manual de utilizador
+8. teste de fumo de acompanhamento aluno -> diretor no estágio
 
-Expected:
-- no duplicate emails found
-- auth flows still work
-- duplicate creation attempts fail cleanly
-- internship tracking remains intact
+Esperado:
+- nenhum email duplicado encontrado
+- os fluxos de autenticação continuam a funcionar
+- as tentativas de criação de duplicados falham de forma limpa
+- o acompanhamento de estágios permanece intacto
 
 ## Go / No-Go
 
-Go if:
-- duplicate audit is clean
-- readiness passed before migration
-- migration succeeded
-- smoke tests passed
+Go se:
+- a auditoria de duplicados está limpa
+- a verificação de prontidão passou antes da migração
+- a migração teve sucesso
+- os testes de fumo passaram
 
-No-Go if:
-- any duplicate remains
-- any auth flow regresses
-- internship tracking/progress behavior changes unexpectedly
+No-Go se:
+- algum duplicado permanece
+- algum fluxo de autenticação regride
+- o comportamento de acompanhamento/progresso dos estágios muda inesperadamente

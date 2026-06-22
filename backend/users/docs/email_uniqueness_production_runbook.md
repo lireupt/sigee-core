@@ -1,44 +1,43 @@
-# Production Runbook — Email Uniqueness Hardening
+# Guia de Produção - Reforço de Unicidade de Email
 
-## Goal
+## Objetivo
 
-Promote final `User.email` uniqueness in production only after staging has
-already validated the same cleanup and migration sequence.
+Promover a unicidade final de `User.email` em produção apenas depois de staging já ter validado a mesma sequência de limpeza e migração.
 
-## Mandatory preconditions
+## Pré-condições Obrigatórias
 
-- staging rollout completed successfully
-- duplicate cleanup plan has been reviewed by responsible operators
-- database backup/restore procedure is confirmed
-- release window is approved
-- responsible engineer and operator are both available during rollout
+- lançamento de staging concluído com sucesso
+- plano de limpeza de duplicados revisto pelos operadores responsáveis
+- procedimento de backup/restauro da base de dados confirmado
+- janela de release aprovada
+- engenheiro responsável e operador disponíveis durante o lançamento
 
-## Go / No-Go gates before any production change
+## Critérios Go / No-Go Antes de Qualquer Alteração em Produção
 
-Go only if all are true:
-- staging migration succeeded
-- staging smoke tests passed
-- production duplicate inventory has been reviewed
-- all `manual_review_required` and `blocked_conflict` cases are resolved
-- rollback owner is assigned
+Go apenas se todos forem verdadeiros:
+- a migração de staging teve sucesso
+- os testes de fumo de staging passaram
+- o inventário de duplicados de produção foi revisto
+- todos os casos `manual_review_required` e `blocked_conflict` estão resolvidos
+- o responsável pelo rollback está atribuído
 
-No-Go if any are true:
-- unresolved duplicate emails remain
-- survivor choice is uncertain for any production duplicate set
-- no recent verified backup exists
-- auth/invite flows are currently unstable
+No-Go se algum for verdadeiro:
+- permanecem emails duplicados por resolver
+- a escolha do sobrevivente é incerta em qualquer conjunto duplicado de produção
+- não existe backup recente verificado
+- os fluxos de autenticação/convite estão instáveis
 
-## Step 1 — Backup and release window confirmation
+## Passo 1 - Backup e Confirmação da Janela de Release
 
-Before touching data:
+Antes de tocar em dados:
 
-- confirm a fresh production database backup exists
-- confirm rollback steps are documented and assigned
-- confirm no concurrent manual user-import or identity-maintenance operation is running
+- confirmar que existe um backup recente da base de dados de produção
+- confirmar que os passos de rollback estão documentados e atribuídos
+- confirmar que não está em execução nenhuma operação concorrente de importação manual de utilizadores ou manutenção de identidades
 
-## Step 2 — Pre-rollout audits
+## Passo 2 - Auditorias Pré-Lançamento
 
-Run:
+Executar:
 
 ```bash
 python manage.py audit_user_duplicates
@@ -46,106 +45,106 @@ python manage.py audit_internship_integrity
 python manage.py audit_legacy_timesheets
 ```
 
-Expected:
-- duplicate audit matches the reviewed resolution set
-- no unexpected integrity regressions
+Esperado:
+- a auditoria de duplicados corresponde ao conjunto de resolução revisto
+- não existem regressões de integridade inesperadas
 
-Stop if:
-- new duplicates appeared since signoff
-- integrity issues suggest broader data instability
+Parar se:
+- surgiram novos duplicados desde a aprovação
+- problemas de integridade sugerem instabilidade de dados mais ampla
 
-## Step 3 — Resolve only approved safe cases
+## Passo 3 - Resolver Apenas Casos Seguros Aprovados
 
-For each duplicate approved for auto-resolution:
+Para cada duplicado aprovado para resolução automática:
 
 ```bash
 python manage.py resolve_duplicate_users --email <email> --dry-run
 python manage.py resolve_duplicate_users --email <email> --survivor-id <id> --apply
 ```
 
-Operator checks before apply:
-- selected survivor matches the reviewed plan
-- losing users are shells or clearly secondary
-- reassignment list is expected
-- no blockers are present
+Verificações do operador antes de aplicar:
+- o sobrevivente selecionado corresponde ao plano revisto
+- os utilizadores perdedores são contas vazias ou claramente secundárias
+- a lista de reatribuições é esperada
+- não existem bloqueios
 
-Manual signoff required before any `--apply` on production.
+É obrigatória aprovação manual antes de qualquer `--apply` em produção.
 
-## Step 4 — Manual resolution of non-safe cases
+## Passo 4 - Resolução Manual de Casos Não Seguros
 
-Do not promote migration while any of these remain:
+Não promover a migração enquanto algum destes permanecer:
 - `manual_review_required`
 - `blocked_conflict`
 
-Manual review must confirm:
-- which account survives
-- which relations move
-- whether any historical record must remain untouched
+A revisão manual deve confirmar:
+- qual é a conta sobrevivente
+- que relações são movidas
+- se algum registo histórico deve permanecer intocado
 
-## Step 5 — Final readiness gate
+## Passo 5 - Gate Final de Prontidão
 
-Run:
+Executar:
 
 ```bash
 python manage.py audit_user_duplicates
 python manage.py check_user_email_uniqueness_ready
 ```
 
-Production go gate:
-- duplicate audit returns zero
-- readiness returns `ready=True`
+Gate go de produção:
+- a auditoria de duplicados devolve zero
+- a verificação de prontidão devolve `ready=True`
 
-If either fails:
-- stop rollout
-- do not promote the migration template
+Se algum falhar:
+- parar o lançamento
+- não promover o template da migração
 
-## Step 6 — Promote and apply the migration
+## Passo 6 - Promover e Aplicar a Migração
 
-Only after explicit go decision:
+Apenas depois de decisão go explícita:
 
-1. copy:
+1. copiar:
    - `backend/users/migration_templates/0062_user_email_uniqueness_ready_and_constraint.py`
-2. into:
+2. para:
    - `backend/users/migrations/0062_user_email_uniqueness_ready_and_constraint.py`
-3. run:
+3. executar:
 
 ```bash
 python manage.py migrate users 0062
 ```
 
-Expected:
-- migration precheck passes
-- email normalization runs
-- final uniqueness constraint is added
+Esperado:
+- a pré-verificação da migração passa
+- a normalização de email é executada
+- a restrição final de unicidade é adicionada
 
-Stop immediately if:
-- migration fails its own readiness precheck
-- any schema/data error occurs
+Parar imediatamente se:
+- a migração falhar a própria pré-verificação de prontidão
+- ocorrer qualquer erro de schema/dados
 
-## Step 7 — Immediate post-migration validation
+## Passo 7 - Validação Imediata Pós-Migração
 
-Run in this order:
+Executar por esta ordem:
 
 1. `python manage.py audit_user_duplicates`
-2. Google login validation
-3. company password login validation
-4. dev school password login validation
-5. invite acceptance validation
-6. company self-signup validation
-7. admin/manual duplicate-email creation rejection validation
-8. canonical internship tracking smoke test
+2. validação de login Google
+3. validação de login de empresa com palavra-passe
+4. validação de login escolar dev com palavra-passe
+5. validação de aceitação de convite
+6. validação de autorregisto de empresa
+7. validação de rejeição de criação administrativa/manual com email duplicado
+8. teste de fumo de acompanhamento canónico de estágios
 
-Expected:
-- no duplicate emails exist
-- auth and invite flows behave normally
-- duplicate creation is rejected cleanly
-- internship tracking is unaffected
+Esperado:
+- não existem emails duplicados
+- os fluxos de autenticação e convite têm comportamento normal
+- a criação de duplicados é rejeitada de forma limpa
+- o acompanhamento de estágios não é afetado
 
-## Rollback reminders
+## Lembretes de Rollback
 
-- if migration precheck fails, no schema change was applied
-- if post-migration validation fails:
-  - pause rollout
-  - revert deployment and database migration together
-- do not manually recreate duplicate users after uniqueness is active
-- investigate and fix the failing flow before retrying rollout
+- se a pré-verificação da migração falhar, nenhuma alteração de schema foi aplicada
+- se a validação pós-migração falhar:
+  - pausar o lançamento
+  - reverter em conjunto a implantação e a migração da base de dados
+- não recriar manualmente utilizadores duplicados depois de a unicidade estar ativa
+- investigar e corrigir o fluxo que falhou antes de repetir o lançamento

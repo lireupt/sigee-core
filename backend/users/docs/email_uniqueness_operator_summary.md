@@ -1,104 +1,104 @@
-# Duplicate Email Resolution — Operator Summary
+# Resolução de Emails Duplicados - Resumo para Operadores
 
-## Classification meanings
+## Significado das Classificações
 
 ### `safe_merge_candidate`
 
-Meaning:
-- one user is clearly the real operational identity
-- duplicate rows only have lightweight or safely reassignable relations
+Significado:
+- um utilizador é claramente a identidade operacional real
+- as linhas duplicadas têm apenas relações leves ou que podem ser reatribuídas em segurança
 
-What can be done:
-- may be auto-applied with `resolve_duplicate_users --apply`
+O que pode ser feito:
+- pode ser aplicado automaticamente com `resolve_duplicate_users --apply`
 
-What to inspect before applying:
-- suggested survivor id
-- whether the survivor owns the real student/company/director identity
-- reassignment counts shown in dry-run
+O que inspecionar antes de aplicar:
+- id do utilizador sobrevivente sugerido
+- se o sobrevivente detém a identidade real de aluno/empresa/diretor
+- contagens de reatribuição mostradas no ensaio (`dry-run`)
 
 ### `shell_or_unused_duplicate`
 
-Meaning:
-- duplicate row is effectively a shell
-- typically inactive, no meaningful profile, no operational ownership
+Significado:
+- a linha duplicada é essencialmente vazia
+- normalmente está inativa, sem perfil relevante e sem titularidade operacional
 
-What can be done:
-- may be auto-applied with `resolve_duplicate_users --apply`
+O que pode ser feito:
+- pode ser aplicado automaticamente com `resolve_duplicate_users --apply`
 
-What to inspect before applying:
-- losing row really has no meaningful profile or operational history
-- survivor is clearly the real account
+O que inspecionar antes de aplicar:
+- a linha a remover não tem realmente perfil relevante nem histórico operacional
+- o sobrevivente é claramente a conta real
 
 ### `manual_review_required`
 
-Meaning:
-- more than one row still looks like a viable user identity
-- for example multiple active accounts or activity signals on more than one row
+Significado:
+- mais do que uma linha ainda parece ser uma identidade de utilizador viável
+- por exemplo, várias contas ativas ou sinais de atividade em mais do que uma linha
 
-What can be done:
-- do not auto-apply
-- operator must decide the survivor manually
+O que pode ser feito:
+- não aplicar automaticamente
+- o operador tem de decidir manualmente o sobrevivente
 
-What evidence to inspect:
-- active status
-- last login
-- password usability
-- notifications/login events
-- role and ownership context
-- whether both rows were actually used by different people
+Evidência a inspecionar:
+- estado ativo
+- último login
+- possibilidade de usar palavra-passe
+- notificações/eventos de login
+- contexto de perfil e titularidade
+- se as duas linhas foram efetivamente usadas por pessoas diferentes
 
 ### `blocked_conflict`
 
-Meaning:
-- conflicting core identities exist
-- for example more than one `StudentProfile`, `CompanyProfile`, or `DirectorProfile`
-- or conflicting operational ownership prevents safe merge
+Significado:
+- existem identidades nucleares em conflito
+- por exemplo, mais do que um `StudentProfile`, `CompanyProfile` ou `DirectorProfile`
+- ou titularidade operacional conflituosa impede uma fusão segura
 
-What can be done:
-- automatic merge must not be used
-- requires manual review and likely manual reassignment plan
+O que pode ser feito:
+- a fusão automática não deve ser usada
+- requer revisão manual e provavelmente um plano manual de reatribuição
 
-What evidence to inspect:
-- which profile is the true operational account
-- which enrollments/assignments/daily logs belong to whom
-- whether any row should be retained only for historical reference
+Evidência a inspecionar:
+- qual é o perfil que corresponde à conta operacional verdadeira
+- que matrículas/atribuições/registos diários pertencem a cada pessoa
+- se alguma linha deve ser mantida apenas como referência histórica
 
-## What can be auto-applied
+## O que Pode Ser Aplicado Automaticamente
 
-Auto-apply is only appropriate for:
+A aplicação automática só é adequada para:
 - `safe_merge_candidate`
 - `shell_or_unused_duplicate`
 
-And only when:
-- dry-run shows no blockers
-- suggested survivor is confirmed by the operator
+E apenas quando:
+- o ensaio (`dry-run`) não mostra bloqueios
+- o sobrevivente sugerido é confirmado pelo operador
 
-## What must always be reviewed manually
+## O que Exige Sempre Revisão Manual
 
 - `manual_review_required`
 - `blocked_conflict`
-- any case where the suggested survivor looks wrong
-- any case where reassignment touches unexpected operational relations
+- qualquer caso em que o sobrevivente sugerido pareça errado
+- qualquer caso em que a reatribuição toque em relações operacionais inesperadas
 
-## Evidence to inspect before choosing a survivor
+## Evidência a Inspecionar Antes de Escolher um Sobrevivente
 
-Check:
-- linked profile type:
+Verificar:
+- tipo de perfil associado:
   - `StudentProfile`
   - `CompanyProfile`
   - `DirectorProfile`
-- enrollments
-- accepted assignments
-- daily logs
-- company relations
-- school responsibilities / operational memberships
-- last login
-- whether the account is active
-- whether it has usable auth state
+- matrículas
+- atribuições aceites
+- registos diários
+- relações de empresa
+- responsabilidades escolares / memberships operacionais
+- último login
+- se a conta está ativa
+- se tem estado de autenticação utilizável
 
-Preferred survivor signals:
-1. account owning accepted assignments / daily logs
-2. account owning the real profile used in operations
-3. account with recent valid activity
-4. account already used by canonical internship tracking
-5. empty/shell rows should lose
+Sinais preferenciais para o sobrevivente:
+1. conta com atribuições aceites / registos diários / dias esperados
+2. conta com o perfil real usado em operações
+3. conta com atividade válida recente
+4. conta já usada pelo acompanhamento canónico de estágios
+5. linhas vazias devem perder
