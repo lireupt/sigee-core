@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+  <p>Foi convidado a aceder à plataforma de estágios.</p>
+  <p>Clique no botão abaixo para aceitar o convite.</p>
+  {% if expires_at %}
+    <p><strong>Validade:</strong> {{ expires_at }}</p>
+  {% endif %}
+{% endblock %}

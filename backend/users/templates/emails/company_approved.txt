@@ -1,0 +1,8 @@
+Olá {{ company_name }},
+
+O seu pedido foi aprovado. Complete o perfil para validação final antes de gerir ofertas.
+Pode aceder à sua área de empresa:
+
+{{ login_url }}
+
+Boa utilização!

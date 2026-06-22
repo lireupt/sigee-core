@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.pyc
+
+# Django
+staticfiles/
+media/
+backend/media/
+backend/internship_daily_logs/
+backend/staticfiles/
+
+# Env/secrets
+.env
+*.env
+.env.*
+**/.env
+**/.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+deploy/.env.prod
+deploy/.env.prod.*
+!deploy/.env.prod.example
+client_secret_*.json
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+#certbot
+deploy/certbot/
+deploy/certbot/**
+deploy/certbot/conf/
+deploy/certbot/www/
+
+.claude
+.vscode
+
+# Local scratch notes (may contain secrets) — keep out of VCS
+stuff.txt
+
+# Private or academic documentation must not enter the generic repository
+docs/thesis-support/
+docs/private-thesis-support/
+docs/*.zip
+docs/*.docx
+docs/*.pdf
+
+Z1P2E6L8

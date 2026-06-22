@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+
+{% block headline %}Pedido aprovado{% endblock %}
+
+{% block content %}
+<p>Olá {{ company_name }},</p>
+<p>O seu pedido foi aprovado. Complete o perfil para validação final antes de gerir ofertas.</p>
+<p>Pode aceder à sua área de empresa através do botão abaixo:</p>
+{% endblock %}

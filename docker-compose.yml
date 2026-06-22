@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      POSTGRES_DB: django_db
+      POSTGRES_USER: django_user
+      POSTGRES_PASSWORD: django_pass
+    ports:
+      - "5432:5432"
+
+  web:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/code
+      # Read-only mount so backend tests can validate prod Nginx templates
+      # (e.g. CSP) without bundling deploy artefacts into the backend image.
+      - ./deploy:/deploy:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DEBUG=1
+      - DJANGO_DB_HOST=db
+      - DJANGO_DB_NAME=django_db
+      - DJANGO_DB_USER=django_user
+      - DJANGO_DB_PASSWORD=django_pass
+    env_file:
+      - ./backend/.env
+
+volumes:
+  postgres_data:

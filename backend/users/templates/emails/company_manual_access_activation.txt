@@ -1,0 +1,11 @@
+Olá,
+
+A entidade {{ company.legal_name|default:company.nome_empresa }} foi adicionada pela escola à plataforma de gestão de estágios.
+
+A escola pode continuar a gerir a informação operacional por telefone ou email. A ativação de acesso próprio é opcional e não condiciona a participação nos estágios.
+
+Se pretenderem consultar e gerir diretamente a vossa área, podem ativar a conta através deste link:
+{{ activation_url }}
+
+Cumprimentos,
+Equipa de estágios

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-PT">
+  <body style="font-family: Arial, sans-serif; color: #111827; line-height: 1.5;">
+    <h1 style="font-size: 20px;">Nova proposta de estágio registada para a sua empresa</h1>
+    <p>Foi registada uma proposta de estágio associada à sua empresa na {{ platform_name }} por um elemento da escola.</p>
+    <p>
+      <strong>Empresa:</strong> {{ company.legal_name|default:company.name }}<br>
+      <strong>Proposta:</strong> {{ internship.title }}
+    </p>
+    <p>Pode consultar os detalhes na plataforma{% if activation_url %} ou ativar o acesso caso ainda não tenha conta{% endif %}.</p>
+    {% if platform_url %}
+      <p><a href="{{ platform_url }}">Consultar proposta</a></p>
+    {% endif %}
+    {% if activation_url %}
+      <p><a href="{{ activation_url }}">Ativar acesso</a></p>
+    {% endif %}
+  </body>
+</html>

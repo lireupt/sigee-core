@@ -1,0 +1,17 @@
+django>=5.0,<6.0
+psycopg2-binary
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular
+django-allauth
+dj-rest-auth
+requests
+cryptography
+python-dotenv
+django-cors-headers
+google-auth
+gunicorn
+pytest-django
+python-magic
+django-redis
+defusedxml

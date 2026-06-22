@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare backend environment
+        run: |
+          cat > backend/.env <<'ENV'
+          DJANGO_SECRET_KEY=ci-secret-key-not-for-production
+          DJANGO_DEBUG=true
+          DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,web
+          ENV=development
+          ALLOW_DEV_PASSWORD_LOGIN=true
+          ENV
+
+      - name: Build and start services
+        run: docker compose up -d --build db web
+
+      - name: Wait for database
+        run: |
+          for attempt in {1..30}; do
+            if docker compose exec -T db pg_isready -U django_user -d django_db; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs db
+          exit 1
+
+      - name: Django system check
+        run: docker compose exec -T web python manage.py check
+
+      - name: Backend tests
+        run: docker compose exec -T web pytest
+
+      - name: Dump compose logs on failure
+        if: failure()
+        run: docker compose logs web db
+
+      - name: Stop services
+        if: always()
+        run: docker compose down -v
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.1
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Integrity tests
+        run: pnpm run test:integrity

@@ -1,0 +1,8 @@
+Olá {{ recipient_name }},
+
+{{ title }}
+
+{{ message }}
+{% if link %}
+Abrir na plataforma: {{ link }}
+{% endif %}

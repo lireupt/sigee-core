@@ -1,0 +1,13 @@
+{% extends "emails/base.html" %}
+
+{% block headline %}Pedido em análise{% endblock %}
+
+{% block content %}
+<p>Olá {{ company_name }},</p>
+<p>O seu pedido está em análise pelo Diretor de Curso.</p>
+{% if invited %}
+<p>O convite foi aceite e o perfil encontra-se agora em avaliação.</p>
+{% endif %}
+<p>Irá receber novo email quando houver decisão.</p>
+<p>Obrigado pela submissão.</p>
+{% endblock %}

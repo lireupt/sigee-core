@@ -1,0 +1,12 @@
+{% extends "emails/base.html" %}
+
+{% block headline %}Pedido recusado{% endblock %}
+
+{% block content %}
+<p>Olá {{ company_name }},</p>
+<p>O seu pedido foi recusado.</p>
+{% if rejection_reason %}
+<p>Motivo: {{ rejection_reason }}</p>
+{% endif %}
+<p>Se precisar de mais esclarecimentos, contacte o Diretor de Curso.</p>
+{% endblock %}

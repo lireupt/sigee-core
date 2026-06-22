@@ -1,0 +1,11 @@
+Nova proposta de estágio registada para a sua empresa
+
+Foi registada uma proposta de estágio associada à sua empresa na {{ platform_name }} por um elemento da escola.
+
+Empresa: {{ company.legal_name|default:company.name }}
+Proposta: {{ internship.title }}
+
+Pode consultar os detalhes na plataforma{% if activation_url %} ou ativar o acesso caso ainda não tenha conta{% endif %}.
+
+{% if platform_url %}Consultar proposta: {{ platform_url }}{% endif %}
+{% if activation_url %}Ativar acesso: {{ activation_url }}{% endif %}

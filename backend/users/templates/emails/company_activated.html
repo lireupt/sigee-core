@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+{% block content %}
+  <p>Olá,</p>
+  <p>A sua conta de empresa na plataforma {{ platform_name }} encontra-se agora ativada.</p>
+  {% if school_year_code %}
+    <p>A ativação ficou disponível para o ano letivo <strong>{{ school_year_code }}</strong>.</p>
+  {% endif %}
+  <p>Já pode aceder à sua área pessoal e gerir/submeter ofertas de estágio.</p>
+  <p>Obrigado.</p>
+{% endblock %}

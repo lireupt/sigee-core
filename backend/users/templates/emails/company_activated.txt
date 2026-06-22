@@ -1,0 +1,6 @@
+Olá,
+A sua conta de empresa na plataforma {{ platform_name }} encontra-se agora ativada.
+{% if school_year_code %}A ativação ficou disponível para o ano letivo {{ school_year_code }}.
+{% endif %}
+Já pode aceder à sua área pessoal e gerir/submeter ofertas de estágio.
+Obrigado.

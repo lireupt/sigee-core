@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block subject_title %}Plataforma de Estágios{% endblock %}</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f6f8fa;
+        color: #222222;
+      }
+      .wrapper {
+        width: 100%;
+        padding: 24px 16px;
+      }
+      .card {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 8px;
+        padding: 28px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      .brand {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 12px;
+        color: #0b1f3a;
+      }
+      .title {
+        font-size: 20px;
+        margin: 0 0 12px 0;
+      }
+      .content p {
+        margin: 0 0 12px 0;
+        line-height: 1.5;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 12px;
+        background-color: #0d6efd;
+        color: #ffffff !important;
+        padding: 12px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+      }
+      .link-box {
+        margin-top: 16px;
+        padding: 12px;
+        background: #f1f4f8;
+        border-radius: 6px;
+        word-break: break-all;
+        font-size: 13px;
+      }
+      .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #777777;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="card">
+        <div class="brand">Plataforma de Estágios</div>
+        <h2 class="title">{% block headline %}{% endblock %}</h2>
+        <div class="content">
+          {% block content %}{% endblock %}
+        </div>
+        {% if cta_url %}
+        <a class="cta" href="{{ cta_url|safe }}">{{ cta_text }}</a>
+        <div class="link-box">
+          <strong>Link direto:</strong><br />
+          <a href="{{ cta_url|safe }}">{{ cta_url|safe }}</a>
+        </div>
+        {% endif %}
+        <div class="footer">
+          {% block footer %}
+          Se não solicitou este email, ignore esta mensagem.
+          {% endblock %}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "name": "nuxt-ui-template-dashboard-vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "typecheck": "vue-tsc -p ./tsconfig.app.json",
+    "test:integrity": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.1",
+    "@nuxt/ui": "^4.7.1",
+    "@vueuse/core": "^14.2.1",
+    "lucide-vue-next": "^1.0.0",
+    "tailwindcss": "^4.2.4",
+    "vue": "^3.5.33",
+    "vue-router": "^5.0.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.6",
+    "eslint": "^10.2.1",
+    "eslint-plugin-vue": "^10.9.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.1",
+    "vite": "^8.0.10",
+    "vitest": "^4.1.5",
+    "vue-tsc": "^3.2.7"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "flatted": ">=3.4.2",
+      "picomatch": ">=4.0.4",
+      "lodash-es": ">=4.17.24",
+      "defu": ">=6.1.5"
+    }
+  }
+}

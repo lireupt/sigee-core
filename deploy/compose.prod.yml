@@ -1,0 +1,97 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    env_file:
+      - ./.env.prod
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no --maxmemory 128mb --maxmemory-policy allkeys-lru
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn core.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 60"
+    env_file:
+      - ./.env.prod
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - static_volume:/code/staticfiles
+      - media_volume:/code/media
+    restart: unless-stopped
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import socket; s=socket.create_connection(('127.0.0.1',8000),2); s.close()\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  nginx:
+    build:
+      context: ..
+      dockerfile: ./deploy/nginx.Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_SCHOOL_NAME: ${VITE_SCHOOL_NAME:-SIGEE}
+        VITE_SCHOOL_LOGO_URL: ${VITE_SCHOOL_LOGO_URL:-}
+    env_file:
+      - ./.env.prod
+    environment:
+      NGINX_ENVSUBST_FILTER: "^(SERVER_NAME|TLS_CERT_NAME|CSP_HEADER_NAME|HSTS_HEADER)$$"
+      # Content Security Policy mode. Enforced in production.
+      # Override with CSP_HEADER_NAME=Content-Security-Policy-Report-Only in
+      # deploy/.env.prod only during initial rollout of a new policy change.
+      CSP_HEADER_NAME: ${CSP_HEADER_NAME:-Content-Security-Policy}
+      # HSTS rollout (see HSTS_HEADER in .env.prod.example for the full path).
+      HSTS_HEADER: ${HSTS_HEADER:-max-age=300}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - static_volume:/var/www/staticfiles:ro
+      - ./certbot/www:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+    restart: unless-stopped
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./certbot/www:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+    restart: "no"
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:

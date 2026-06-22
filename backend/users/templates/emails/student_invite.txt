@@ -1,0 +1,6 @@
+Foi convidado a aceder à plataforma de estágios.
+
+Aceitar convite:
+{{ invite_url }}
+
+{% if expires_at %}Validade: {{ expires_at }}{% endif %}

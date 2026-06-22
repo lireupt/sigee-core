@@ -1,0 +1,7 @@
+Olá {{ company_name }},
+
+O seu pedido está em análise pelo Diretor de Curso.
+{% if invited %}O convite foi aceite e o perfil encontra-se agora em avaliação.
+{% endif %}Irá receber novo email quando houver decisão.
+
+Obrigado pela submissão.

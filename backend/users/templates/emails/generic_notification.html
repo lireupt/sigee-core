@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+<p>Olá {{ recipient_name }},</p>
+<p><strong>{{ title }}</strong></p>
+<p>{{ message }}</p>
+{% if link %}
+<p><a href="{{ link }}">Abrir na plataforma</a></p>
+{% endif %}
+{% endblock %}

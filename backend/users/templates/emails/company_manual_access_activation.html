@@ -1,0 +1,15 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+  <p>Olá,</p>
+  <p>
+    A entidade <strong>{{ company.legal_name|default:company.nome_empresa }}</strong> foi adicionada pela escola à plataforma de gestão de estágios.
+  </p>
+  <p>
+    A escola pode continuar a gerir a informação operacional por telefone ou email. A ativação de acesso próprio é opcional e não condiciona a participação nos estágios.
+  </p>
+  <p>
+    <a href="{{ activation_url }}">Ativar acesso</a>
+  </p>
+  <p>Cumprimentos,<br>Equipa de estágios</p>
+{% endblock %}

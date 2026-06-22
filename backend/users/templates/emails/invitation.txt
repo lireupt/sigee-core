@@ -1,0 +1,15 @@
+Olá,
+
+{{ intro_text|default:"Foi convidado(a) a utilizar a Plataforma de Estágios." }}
+{% if position %}
+Função: {{ position }}
+{% endif %}
+{% if location_name %}
+Unidade: {{ location_name }}
+{% endif %}
+Para iniciar o processo de autenticação com a sua conta institucional, use o link abaixo:
+
+{{ invite_url }}
+
+Este convite é válido por 7 dias.
+Se não estava à espera deste convite, ignore esta mensagem.

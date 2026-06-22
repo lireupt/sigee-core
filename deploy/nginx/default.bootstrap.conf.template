@@ -1,0 +1,28 @@
+# SIGEE bootstrap Nginx template.
+# Use this template ONLY for the very first Let's Encrypt issuance, when no
+# certificates exist yet and Nginx cannot start with the SSL config.
+#
+# Procedure (see docs/production_deployment_runbook.md):
+#   1) cp deploy/nginx/default.bootstrap.conf.template deploy/nginx/default.conf.template
+#   2) docker compose --env-file deploy/.env.prod -f deploy/compose.prod.yml up -d nginx
+#   3) docker compose -f deploy/compose.prod.yml run --rm certbot certonly ...
+#   4) git checkout -- deploy/nginx/default.conf.template
+#   5) docker compose -f deploy/compose.prod.yml restart nginx
+
+server {
+    listen 80;
+    server_name ${SERVER_NAME};
+
+    client_max_body_size 20m;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    location / {
+        return 200 "SIGEE bootstrap mode: waiting for TLS certificate.\n";
+        add_header Content-Type text/plain;
+    }
+}

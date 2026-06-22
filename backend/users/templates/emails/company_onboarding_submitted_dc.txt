@@ -1,0 +1,1 @@
+A empresa {{ company_name }} (NIF {{ vat_number }}) submeteu os dados finais e aguarda validação.

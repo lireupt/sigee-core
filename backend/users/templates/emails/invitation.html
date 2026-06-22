@@ -1,0 +1,20 @@
+{% extends "emails/base.html" %}
+
+{% block headline %}{{ headline|default:"Convite para se registar" }}{% endblock %}
+
+{% block content %}
+<p>Olá,</p>
+<p>{{ intro_text|default:"Foi convidado(a) a utilizar a Plataforma de Estágios." }}</p>
+{% if position %}
+<p><strong>Função:</strong> {{ position }}</p>
+{% endif %}
+{% if location_name %}
+<p><strong>Unidade:</strong> {{ location_name }}</p>
+{% endif %}
+<p>Para iniciar o processo de autenticação com a sua conta institucional, clique no botão abaixo:</p>
+{% endblock %}
+
+{% block footer %}
+Este convite é válido por 7 dias.<br />
+Se não estava à espera deste convite, ignore esta mensagem.
+{% endblock %}

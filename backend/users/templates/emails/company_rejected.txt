@@ -1,0 +1,5 @@
+Olá {{ company_name }},
+
+O seu pedido foi recusado.
+{% if rejection_reason %}Motivo: {{ rejection_reason }}
+{% endif %}Se precisar de mais esclarecimentos, contacte o Diretor de Curso.
