@@ -1,36 +1,36 @@
 # SIGEE
 
-SIGEE is a generic internship management platform for schools, training providers, companies, and students. It centralizes the operational lifecycle of internships: institutional configuration, school years, courses, students, companies, internship offers, assignments, daily follow-up, documents, notifications, and final evaluation.
+O SIGEE é uma plataforma genérica de gestão de estágios para escolas, entidades formadoras, empresas e alunos. Centraliza o ciclo operacional dos estágios: configuração institucional, anos letivos, cursos, alunos, empresas, ofertas de estágio, atribuições, acompanhamento diário, documentos, notificações e avaliação final.
 
-The project is designed to be configured per institution through environment variables and persisted institutional settings. The default configuration uses neutral demo values such as `escola.example` and `sigee.example`.
+O projeto foi concebido para ser configurado por instituição através de variáveis de ambiente e definições institucionais persistidas. A configuração predefinida usa valores neutros de demonstração, como `escola.example` e `sigee.example`.
 
-## Main Features
+## Funcionalidades Principais
 
-- Institutional configuration for name, domain, branding, support contacts, and public URLs.
-- School-year management with active/planned/closed states.
-- Role-based workflows for students, course directors, super directors, companies, company tutors, and platform admins.
-- Invite-based onboarding for school users and companies.
-- Company catalog, course authorization, internship offers, applications, and assignments.
-- Daily logs, evidence, document templates, operational follow-up, and final evaluation.
-- Audit events, notifications, throttling, account lockout for password endpoints, and production security settings.
+- Configuração institucional de nome, domínio, marca, contactos de suporte e URLs públicas.
+- Gestão de anos letivos com estados ativo, planeado e fechado.
+- Fluxos por perfil para alunos, diretores de curso, super diretores, empresas, tutores de empresa e administradores da plataforma.
+- Integração inicial por convite para utilizadores escolares e empresas.
+- Catálogo de empresas, autorização por curso, ofertas de estágio, candidaturas e atribuições.
+- Registos diários, evidências, modelos de documentos, acompanhamento operacional e avaliação final.
+- Eventos de auditoria, notificações, limitação de pedidos, bloqueio de conta em endpoints de palavra-passe e definições de segurança para produção.
 
-## Architecture
+## Arquitetura
 
-- Backend API: Django, Django REST Framework, PostgreSQL, SimpleJWT, django-allauth, dj-rest-auth.
+- API backend: Django, Django REST Framework, PostgreSQL, SimpleJWT, django-allauth, dj-rest-auth.
 - Frontend: Vue 3, Vite, Vue Router, TypeScript, Nuxt UI for Vue, Vitest.
-- Runtime: Docker Compose for local development and production deployment.
-- Production edge: Nginx, Gunicorn, Certbot/Let's Encrypt, Redis for shared cache.
+- Execução: Docker Compose para desenvolvimento local e produção.
+- Camada de entrada em produção: Nginx, Gunicorn, Certbot/Let's Encrypt, Redis para cache partilhada.
 
-## Requirements
+## Requisitos
 
-- Docker and Docker Compose.
+- Docker e Docker Compose.
 - Node.js `>=22.12.0`.
 - pnpm `10.32.1`.
-- A PostgreSQL-compatible database, provided by Compose by default.
-- SMTP credentials for email delivery.
-- Google OAuth credentials if `AUTH_PROVIDER=google`.
+- Base de dados compatível com PostgreSQL, fornecida por Compose por predefinição.
+- Credenciais SMTP para envio de email.
+- Credenciais Google OAuth se `AUTH_PROVIDER=google`.
 
-## Quick Start
+## Arranque Rápido
 
 Backend:
 
@@ -51,14 +51,14 @@ pnpm install
 pnpm run dev
 ```
 
-Default local URLs:
+URLs locais predefinidos:
 
-- Backend API: `http://localhost:8000/api/`
-- Django admin: `http://localhost:8000/admin/`
-- API docs: `http://localhost:8000/api/docs/`
+- API backend: `http://localhost:8000/api/`
+- Administração Django: `http://localhost:8000/admin/`
+- Documentação da API: `http://localhost:8000/api/docs/`
 - Frontend: `http://localhost:5173/`
 
-## Validation
+## Validação
 
 ```bash
 docker compose exec web python manage.py check
@@ -70,17 +70,17 @@ pnpm run test:integrity
 pnpm run build
 ```
 
-## Documentation
+## Documentação
 
-- [Installation Runbook](docs/installation-runbook.md)
-- [Configuration](docs/configuration.md)
-- [Authentication](docs/authentication.md)
-- [Development](docs/development.md)
-- [Operations](docs/operations.md)
-- [Repository Extraction](docs/repository-extraction.md)
+- [Guia de Instalação](docs/installation-runbook.md)
+- [Configuração](docs/configuration.md)
+- [Autenticação](docs/authentication.md)
+- [Desenvolvimento](docs/development.md)
+- [Operações](docs/operations.md)
+- [Extração do Repositório](docs/repository-extraction.md)
 
-## Security Notes
+## Notas de Segurança
 
-Production deployments must use `DEBUG=false`, strong secret keys, strict allowed hosts/CORS/CSRF origins, HTTPS, secure cookies, HSTS, private media storage, and SMTP/OAuth credentials supplied outside Git.
+As implantações em produção devem usar `DEBUG=false`, chaves secretas fortes, hosts permitidos/CORS/CSRF estritos, HTTPS, cookies seguros, HSTS, armazenamento privado de media e credenciais SMTP/OAuth fornecidas fora do Git.
 
-Do not commit `.env` files, generated builds, media uploads, database dumps, thesis material, institutional deployment notes, or private academic documents.
+Não fazer commit de ficheiros `.env`, builds geradas, uploads de media, dumps de base de dados, material de tese, notas de implantação institucionais ou documentos académicos privados.

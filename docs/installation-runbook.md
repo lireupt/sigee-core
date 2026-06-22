@@ -1,25 +1,25 @@
-# Installation Runbook
+# Guia de Instalação
 
-This runbook describes a generic SIGEE installation using Docker Compose. It assumes a clean Linux server for production or a local machine for evaluation.
+Este guia descreve uma instalação genérica do SIGEE com Docker Compose. Assume um servidor Linux limpo para produção ou uma máquina local para avaliação.
 
-## Server Requirements
+## Requisitos do Servidor
 
-- Linux server with SSH access.
-- Docker Engine and Docker Compose plugin.
-- Public DNS record pointing to the server for production.
-- Ports `80` and `443` open for HTTP/HTTPS.
-- SMTP account for transactional email.
-- Google OAuth credentials if Google login is enabled.
-- At least 2 CPU cores, 4 GB RAM, and persistent disk for PostgreSQL, media, static files, and certificates.
+- Servidor Linux com acesso SSH.
+- Docker Engine e plugin Docker Compose.
+- Registo DNS público a apontar para o servidor em produção.
+- Portas `80` e `443` abertas para HTTP/HTTPS.
+- Conta SMTP para email transacional.
+- Credenciais Google OAuth se o login com Google estiver ativo.
+- Pelo menos 2 CPU cores, 4 GB de RAM e disco persistente para PostgreSQL, media, ficheiros estáticos e certificados.
 
-## Local Installation With Docker
+## Instalação Local com Docker
 
 ```bash
 cp backend/.env.example backend/.env
 docker compose up --build
 ```
 
-In another shell:
+Noutra shell:
 
 ```bash
 docker compose exec web python manage.py migrate
@@ -27,21 +27,21 @@ docker compose exec web python manage.py createsuperuser
 docker compose exec web python manage.py check
 ```
 
-The local stack exposes:
+A stack local expõe:
 
 - Backend: `http://localhost:8000`
 - API: `http://localhost:8000/api/`
-- Admin: `http://localhost:8000/admin/`
+- Administração: `http://localhost:8000/admin/`
 
-## Production Installation With Docker
+## Instalação em Produção com Docker
 
-Create production configuration:
+Criar a configuração de produção:
 
 ```bash
 cp deploy/.env.prod.example deploy/.env.prod
 ```
 
-Edit `deploy/.env.prod` before the first build. At minimum set:
+Editar `deploy/.env.prod` antes da primeira build. No mínimo, definir:
 
 - `DJANGO_SECRET_KEY`
 - `DJANGO_JWT_SIGNING_KEY`
@@ -61,57 +61,57 @@ Edit `deploy/.env.prod` before the first build. At minimum set:
 - `AUTH_ALLOWED_EMAIL_DOMAINS`
 - `SIGEE_SCHOOL_EMAIL_DOMAIN`
 - `VITE_API_BASE_URL`
-- `VITE_GOOGLE_CLIENT_ID` when Google login is enabled
+- `VITE_GOOGLE_CLIENT_ID` quando o login com Google estiver ativo
 
-Build and start:
+Construir e iniciar:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod build
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod up -d
 ```
 
-The production backend command runs migrations and `collectstatic` before Gunicorn starts.
+O comando do backend de produção executa migrações e `collectstatic` antes de iniciar o Gunicorn.
 
-## Initial Configuration
+## Configuração Inicial
 
-Create the first admin:
+Criar o primeiro administrador:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod exec backend python manage.py createsuperuser
 ```
 
-Open `/admin` and configure:
+Abrir `/admin` e configurar:
 
-- Institution profile.
-- School years.
-- Courses and curricular year requirements.
-- Initial platform administrators and operational roles.
-- Email and OAuth settings at provider level outside the application.
+- Perfil da instituição.
+- Anos letivos.
+- Cursos e requisitos por ano curricular.
+- Administradores iniciais da plataforma e perfis operacionais.
+- Definições de email e OAuth ao nível do provider fora da aplicação.
 
-## Demonstration Seed
+## Seed de Demonstração
 
-The development seed is intended for local/demo use only and requires `DEBUG=True`:
+A seed de desenvolvimento destina-se apenas a uso local/demo e requer `DEBUG=True`:
 
 ```bash
 docker compose exec web python manage.py seed_dev_operational_data
 ```
 
-Do not run demo seed commands in production unless the installation is explicitly a disposable demo environment.
+Não executar comandos de seed demo em produção, exceto se a instalação for explicitamente um ambiente demo descartável.
 
-## Verification Checklist
+## Lista de Verificação
 
-- `python manage.py check` passes.
-- `/admin` loads over HTTPS in production.
-- `/api/docs/` loads for API inspection.
-- Frontend loads and can reach the API.
-- Email delivery works.
-- OAuth redirect origins match the deployed domain.
-- Database volume is persistent.
-- Media volume is persistent and backed up.
-- `DEBUG=False` in production.
-- Secrets are not committed to Git.
+- `python manage.py check` passa.
+- `/admin` carrega por HTTPS em produção.
+- `/api/docs/` carrega para inspeção da API.
+- O frontend carrega e consegue contactar a API.
+- O envio de email funciona.
+- As origens de redirect OAuth correspondem ao domínio implantado.
+- O volume da base de dados é persistente.
+- O volume de media é persistente e tem backups.
+- `DEBUG=False` em produção.
+- Os segredos não estão em commit no Git.
 
-## Useful Commands
+## Comandos Úteis
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod ps

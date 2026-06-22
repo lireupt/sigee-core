@@ -1,24 +1,24 @@
-# Development
+# Desenvolvimento
 
-This document describes the local development workflow for SIGEE.
+Este documento descreve o fluxo de desenvolvimento local do SIGEE.
 
-## Project Structure
+## Estrutura do Projeto
 
 ```text
-backend/   Django API, domain services, management commands, tests
-frontend/  Vue 3 application, router, stores, views, frontend tests
-deploy/    Production Compose, Nginx template, Certbot wiring
-docs/      Generic technical documentation
+backend/   API Django, serviços de domínio, management commands, testes
+frontend/  Aplicação Vue 3, router, stores, views, testes de frontend
+deploy/    Compose de produção, template Nginx, integração Certbot
+docs/      Documentação técnica genérica
 ```
 
-## Backend Setup
+## Preparação do Backend
 
 ```bash
 cp backend/.env.example backend/.env
 docker compose up --build
 ```
 
-Run commands inside the backend container:
+Executar comandos dentro do container backend:
 
 ```bash
 docker compose exec web python manage.py migrate
@@ -27,13 +27,13 @@ docker compose exec web python manage.py check
 docker compose exec web pytest
 ```
 
-Run a focused test module:
+Executar um módulo de testes específico:
 
 ```bash
 docker compose exec web pytest users/tests/test_institutional_policy.py
 ```
 
-## Frontend Setup
+## Preparação do Frontend
 
 ```bash
 nvm use
@@ -42,7 +42,7 @@ pnpm install
 pnpm run dev
 ```
 
-Validation:
+Validação:
 
 ```bash
 pnpm run typecheck
@@ -50,24 +50,24 @@ pnpm run test:integrity
 pnpm run build
 ```
 
-## Local URLs
+## URLs Locais
 
 - Frontend: `http://localhost:5173/`
-- Backend API: `http://localhost:8000/api/`
-- Django admin: `http://localhost:8000/admin/`
-- API docs: `http://localhost:8000/api/docs/`
+- API backend: `http://localhost:8000/api/`
+- Administração Django: `http://localhost:8000/admin/`
+- Documentação da API: `http://localhost:8000/api/docs/`
 
-## Demo Data
+## Dados de Demonstração
 
-For local development only:
+Apenas para desenvolvimento local:
 
 ```bash
 docker compose exec web python manage.py seed_dev_operational_data
 ```
 
-The command requires debug mode and creates deterministic demo users, courses, companies, internships, assignments, and documents.
+O comando requer modo debug e cria utilizadores demo, cursos, empresas, estágios, atribuições e documentos de forma determinística.
 
-## Common Docker Commands
+## Comandos Docker Comuns
 
 ```bash
 docker compose ps
@@ -78,15 +78,15 @@ docker compose down
 docker compose up -d
 ```
 
-To rebuild after dependency or Dockerfile changes:
+Para reconstruir após alterações em dependências ou Dockerfile:
 
 ```bash
 docker compose up --build
 ```
 
-## Development Notes
+## Notas de Desenvolvimento
 
-- Keep `.env` files out of Git.
-- Prefer focused tests near changed behavior.
-- Do not change authentication, JWT/cookie, provider, invitation, or permission behavior without explicit scope.
-- Keep institution-specific data in environment variables or demo-only seed data.
+- Manter ficheiros `.env` fora do Git.
+- Preferir testes focados perto do comportamento alterado.
+- Não alterar autenticação, JWT/cookies, provider, convites ou permissões sem âmbito explícito.
+- Manter dados específicos da instituição em variáveis de ambiente ou dados de seed apenas para demo.

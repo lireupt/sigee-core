@@ -1,25 +1,25 @@
-# Repository Extraction
+# Extração do Repositório
 
-This document describes how to create a new generic SIGEE repository with a clean history.
+Este documento descreve como criar um novo repositório SIGEE genérico com histórico limpo.
 
-## Goal
+## Objetivo
 
-The generic repository should contain the reusable product code and generic technical documentation only. It should not contain institution-specific history, academic dissertation material, private deployment notes, generated archives, or local secrets.
+O repositório genérico deve conter apenas o código reutilizável do produto e documentação técnica genérica. Não deve conter histórico específico de instituições, material de dissertação académica, notas privadas de implantação, arquivos gerados ou segredos locais.
 
-## Exclude From The Generic Repository
+## Excluir do Repositório Genérico
 
 - `docs/thesis-support/`
 - `docs/thesis-support.zip`
-- private thesis or academic documents
-- institution-specific deployment runbooks
-- local `.env` files
-- media uploads
-- database dumps
-- generated frontend/backend build outputs
+- documentos privados de tese ou académicos
+- runbooks de implantação específicos de instituições
+- ficheiros `.env` locais
+- uploads de media
+- dumps de base de dados
+- outputs gerados de build frontend/backend
 
-## Checklist Before Export
+## Lista de Verificação Antes da Exportação
 
-Run:
+Executar:
 
 ```bash
 git status
@@ -27,15 +27,15 @@ find docs -maxdepth 3 -type f | sort
 git grep -n -i "aesilves\\|aesestagios\\|agrupamento de escolas de silves\\|escola.example\\|sigee.example\\|silves\\|algarve\\|faro\\|portim\\|helder" -- .
 ```
 
-Expected remaining matches should be limited to:
+As correspondências esperadas devem limitar-se a:
 
-- TLS cipher names such as `AES128`/`AES256`;
-- false positives inside generic words such as `infraestrutura`;
-- `escola.example` / `sigee.example` in tests and default config (these are the generic demo values, not institution-specific).
+- nomes de cifras TLS como `AES128`/`AES256`;
+- falsos positivos dentro de palavras genéricas como `infraestrutura`;
+- `escola.example` / `sigee.example` em testes e configuração predefinida, pois são valores demo genéricos e não específicos de uma instituição.
 
-## Clean-History Export
+## Exportação com Histórico Limpo
 
-From the source repository:
+A partir do repositório de origem:
 
 ```bash
 git switch product/generic-sigee-base
@@ -43,7 +43,7 @@ git status
 git archive --format=tar HEAD | mkdir -p /tmp/sigee-generic && tar -x -C /tmp/sigee-generic
 ```
 
-Create the new repository:
+Criar o novo repositório:
 
 ```bash
 cd /tmp/sigee-generic
@@ -55,8 +55,8 @@ git remote add origin <NEW_REPO_URL>
 git push -u origin main
 ```
 
-## Why Clean History
+## Porquê Histórico Limpo
 
-A clean initial commit avoids carrying institution-specific commit history into the generic product repository. It also makes future public maintenance simpler: the first commit is the generic baseline rather than an academic or institutional development timeline.
+Um commit inicial limpo evita transportar histórico de commits específico de instituições para o repositório genérico do produto. Também torna a manutenção pública futura mais simples: o primeiro commit passa a ser a base genérica, não uma cronologia de desenvolvimento académico ou institucional.
 
-Use `git filter-repo` only if preserving selected history is a hard requirement. For a generic public baseline, `git archive` plus a fresh initial commit is simpler and safer.
+Usar `git filter-repo` apenas se preservar histórico selecionado for um requisito rígido. Para uma base pública genérica, `git archive` mais um commit inicial novo é mais simples e seguro.

@@ -1,78 +1,52 @@
-# SIGEE Security Notes
+# Notas de Segurança do SIGEE
 
-This document gathers operational security guidance for SIGEE. For broader
-production posture (HSTS, secure cookies, secret generation, etc.) see also
-[README.md → Security Notes](README.md#security-notes).
+Este documento reúne orientação operacional de segurança para o SIGEE. Para a postura mais ampla de produção (HSTS, cookies seguros, geração de segredos, etc.), ver também [README.md -> Notas de Segurança](README.md#notas-de-seguranca).
 
 ## Content Security Policy (CSP)
 
-CSP is enforced at the **Nginx edge in production**, not in Django. Nginx is
-the only public ingress, and the Vue SPA is served directly as static files
-from Nginx — Django never participates in serving the SPA, so a Django
-middleware (e.g. `django-csp`) would miss the most critical surface and risk
-duplicating headers for `/api/`, `/admin/` and `/accounts/`. Keeping CSP in
-one place (Nginx) avoids that conflict.
+A CSP é aplicada na **camada Nginx em produção**, não no Django. O Nginx é o único ponto de entrada público, e a SPA Vue é servida diretamente como ficheiros estáticos a partir do Nginx. O Django nunca participa no serviço da SPA, pelo que um middleware Django (por exemplo `django-csp`) falharia a superfície mais crítica e arriscaria duplicar headers em `/api/`, `/admin/` e `/accounts/`. Manter a CSP num único local (Nginx) evita esse conflito.
 
-### Where it lives
+### Onde Está Definida
 
 - Template: [deploy/nginx/default.conf.template](deploy/nginx/default.conf.template)
-- Mode switch (Report-Only vs enforce): `CSP_HEADER_NAME` env var, rendered
-  via `envsubst` at container startup. Filter allow-list lives in
-  [deploy/compose.prod.yml](deploy/compose.prod.yml) (`NGINX_ENVSUBST_FILTER`).
-- Default mode: **`Content-Security-Policy-Report-Only`** (never blocks).
-- Example: [deploy/.env.prod.example](deploy/.env.prod.example).
-- Dev (`docker compose up`, `pnpm run dev`): no CSP is applied. Vite HMR
-  relies on `eval` and inline scripts, which any sane CSP forbids — adding
-  CSP in dev would break the developer loop without protecting anything.
+- Alternância de modo (Report-Only vs efetivo): variável de ambiente `CSP_HEADER_NAME`, renderizada por `envsubst` no arranque do container. A lista de permissão de filtros está em [deploy/compose.prod.yml](deploy/compose.prod.yml) (`NGINX_ENVSUBST_FILTER`).
+- Modo predefinido: **`Content-Security-Policy-Report-Only`** (nunca bloqueia).
+- Exemplo: [deploy/.env.prod.example](deploy/.env.prod.example).
+- Dev (`docker compose up`, `pnpm run dev`): não é aplicada CSP. O HMR do Vite depende de `eval` e scripts inline, que qualquer CSP razoável proíbe; adicionar CSP em dev quebraria o ciclo de desenvolvimento sem proteger nada.
 
-### Policy summary
+### Resumo da Política
 
-Three policies are emitted, one per location class:
+São emitidas três políticas, uma por classe de localização:
 
-1. **SPA (default at server level).** Strict baseline:
+1. **SPA (predefinição ao nível do servidor).** Base estrita:
    - `default-src 'self'`
-   - `script-src 'self' https://accounts.google.com` (no `'unsafe-inline'`,
-     no `'unsafe-eval'`; Vite emits ES module bundles)
-   - `style-src 'self' 'unsafe-inline'` (Vue/Nuxt UI injects scoped styles
-     at runtime; replacing this with hashes/nonces is tracked separately)
-   - `img-src 'self' data: blob: https:` (Google avatars, configurable
-     institution/company logos)
+   - `script-src 'self' https://accounts.google.com` (sem `'unsafe-inline'`, sem `'unsafe-eval'`; o Vite emite bundles ES module)
+   - `style-src 'self' 'unsafe-inline'` (Vue/Nuxt UI injeta estilos scoped em tempo de execução; substituir isto por hashes/nonces está acompanhado separadamente)
+   - `img-src 'self' data: blob: https:` (avatares Google, logos configuráveis de instituições/empresas)
    - `font-src 'self' data:`
    - `connect-src 'self' https://accounts.google.com https://www.googleapis.com`
-   - `frame-src https://accounts.google.com` (GSI sign-in iframe)
-   - `frame-ancestors 'none'`, `form-action 'self'`, `base-uri 'self'`,
-     `object-src 'none'`, `worker-src 'self' blob:`, `manifest-src 'self'`
+   - `frame-src https://accounts.google.com` (iframe de sign-in GSI)
+   - `frame-ancestors 'none'`, `form-action 'self'`, `base-uri 'self'`, `object-src 'none'`, `worker-src 'self' blob:`, `manifest-src 'self'`
 
-2. **`/api/docs/` and `/api/redoc/`.** Swagger UI and Redoc (drf-spectacular)
-   pull JS/CSS from `cdn.jsdelivr.net` and fonts from `fonts.gstatic.com`.
-   `unsafe-inline` for scripts is required by Swagger UI's runtime
-   bootstrap; it is scoped to these two routes only.
+2. **`/api/docs/` e `/api/redoc/`.** Swagger UI e Redoc (drf-spectacular) carregam JS/CSS de `cdn.jsdelivr.net` e fontes de `fonts.gstatic.com`. `unsafe-inline` em scripts é necessário pelo bootstrap em tempo de execução do Swagger UI; fica limitado apenas a estas duas rotas.
 
-3. **`/admin/`.** Django admin uses inline styles and same-origin assets.
-   No third-party origins are allowed.
+3. **`/admin/`.** A administração Django usa estilos inline e assets da mesma origem. Não são permitidas origens de terceiros.
 
-Companion headers set alongside CSP at each location: `X-Content-Type-Options`,
-`X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`,
-`Permissions-Policy` (camera/mic/geolocation/payment all denied).
+Cabeçalhos complementares definidos juntamente com a CSP em cada localização: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera/mic/geolocation/payment todos negados).
 
-> Nginx note: `add_header` inside a `location` block **replaces** every
-> `add_header` from the enclosing scope (it does not merge). Each location
-> that overrides CSP also re-declares the other security headers — keep
-> them in sync if you add a new header at server level.
+> Nota Nginx: `add_header` dentro de um bloco `location` **substitui** todos os `add_header` do âmbito envolvente; não faz merge. Cada localização que substitui a CSP também volta a declarar os outros headers de segurança. Mantê-los sincronizados se for adicionado um novo header ao nível do servidor.
 
-### How to test
+### Como Testar
 
-1. **Local template test** (runs in CI via pytest):
+1. **Teste local do template** (corre em CI via pytest):
 
    ```bash
    docker compose exec web pytest core/tests/test_csp_template.py
    ```
 
-   Asserts that the template pins the required directives, never allows
-   `'unsafe-eval'` or wildcard sources, and that the prod default is
-   Report-Only.
+   Confirma que o template fixa as diretivas obrigatórias, nunca permite `'unsafe-eval'` nem origens universais, e que a predefinição de produção é Report-Only.
 
-2. **In a deployed environment** (Report-Only or enforce):
+2. **Num ambiente implantado** (Report-Only ou efetivo):
 
    ```bash
    curl -sI https://<your-domain>/                  \
@@ -83,42 +57,26 @@ Companion headers set alongside CSP at each location: `X-Content-Type-Options`,
      | grep -i 'content-security-policy'
    ```
 
-   You should see `Content-Security-Policy-Report-Only` (or
-   `Content-Security-Policy` once enforced) with different policies for
-   `/`, `/api/docs/`, and `/admin/`.
+   Deve surgir `Content-Security-Policy-Report-Only` (ou `Content-Security-Policy` quando estiver efetivo) com políticas diferentes para `/`, `/api/docs/` e `/admin/`.
 
-3. **Browser**: open DevTools → Console while logging in and navigating
-   the app. In Report-Only mode, violations log as warnings; in enforce
-   mode they also block the resource.
+3. **Browser**: abrir DevTools -> Console durante login e navegação na app. Em modo Report-Only, as violações aparecem como avisos; em modo efetivo, também bloqueiam o recurso.
 
-### How to adjust if you see a blocked resource
+### Como Ajustar se Surgir um Recurso Bloqueado
 
-1. Reproduce the violation in DevTools (Console + Network tabs) and copy
-   the **blocked URI** and **violated directive** from the report.
-2. Decide whether the resource should be allowed:
-   - If it's a new vendor (analytics, CDN, fonts): add the **exact origin**
-     (scheme + host) to the relevant directive in
-     [deploy/nginx/default.conf.template](deploy/nginx/default.conf.template).
-     Never add `*` or `https:` as a blanket allow.
-   - If it's inline JS injected by code we own: refactor to an external file.
-     Do **not** add `'unsafe-inline'` to `script-src`.
-   - If it's inline CSS we own: prefer external CSS or scoped Vue `<style>`
-     (Vite extracts them at build time).
-3. Update the matching test in `backend/core/tests/test_csp_template.py`
-   so the new directive is pinned.
-4. Re-deploy in Report-Only first; verify the violation is gone; then
-   promote to enforce by changing `CSP_HEADER_NAME` in `deploy/.env.prod`.
+1. Reproduzir a violação em DevTools (separadores Console + Network) e copiar o **URI bloqueado** e a **diretiva violada** do relatório.
+2. Decidir se o recurso deve ser permitido:
+   - Se for um novo fornecedor (analytics, CDN, fontes): adicionar a **origem exata** (scheme + host) à diretiva relevante em [deploy/nginx/default.conf.template](deploy/nginx/default.conf.template). Nunca adicionar `*` ou `https:` como permissão genérica.
+   - Se for JS inline injetado por código nosso: refatorar para um ficheiro externo. **Não** adicionar `'unsafe-inline'` a `script-src`.
+   - Se for CSS inline nosso: preferir CSS externo ou `<style>` scoped do Vue (o Vite extrai-os em tempo de build).
+3. Atualizar o teste correspondente em `backend/core/tests/test_csp_template.py` para fixar a nova diretiva.
+4. Reimplantar primeiro em Report-Only; confirmar que a violação desapareceu; depois promover para modo efetivo alterando `CSP_HEADER_NAME` em `deploy/.env.prod`.
 
-### Rollout: Report-Only → enforce
+### Lançamento: Report-Only -> Efetivo
 
-1. Ship the policy in `CSP_HEADER_NAME=Content-Security-Policy-Report-Only`
-   (this is the default in [deploy/.env.prod.example](deploy/.env.prod.example)).
-2. Exercise the main flows (login w/ Google, student daily log submission,
-   director assignment review, super-director imports, company onboarding,
-   Django admin, `/api/docs/`).
-3. Collect violations from the browser console (and from any external
-   `report-uri` endpoint if you wire one up later).
-4. When clean for a full week of typical use, flip:
+1. Publicar a política com `CSP_HEADER_NAME=Content-Security-Policy-Report-Only` (esta é a predefinição em [deploy/.env.prod.example](deploy/.env.prod.example)).
+2. Exercitar os fluxos principais (login com Google, submissão de registo diário de aluno, revisão de atribuições pelo diretor, imports de super diretor, integração inicial de empresa, administração Django, `/api/docs/`).
+3. Recolher violações na consola do browser e em qualquer endpoint externo `report-uri` se for configurado mais tarde.
+4. Quando estiver limpo durante uma semana completa de uso típico, alterar:
 
    ```ini
    # deploy/.env.prod
@@ -129,178 +87,118 @@ Companion headers set alongside CSP at each location: `X-Content-Type-Options`,
    docker compose -f deploy/compose.prod.yml up -d nginx
    ```
 
-5. Re-test the curl checks above; confirm the new header name is present.
+5. Repetir os testes `curl` acima e confirmar que o novo nome do header está presente.
 
-## Brute-force protection (throttling + account lockout)
+## Proteção contra Força Bruta (throttling + bloqueio de conta)
 
-SIGEE defends password login with two independent layers that complement each
-other:
+O SIGEE defende login com palavra-passe com duas camadas independentes que se complementam:
 
-| Layer | Scope | Implemented by | Limits |
+| Camada | Âmbito | Implementado por | Limites |
 |---|---|---|---|
-| DRF rate throttle | Per IP (+ email) | `users/throttles.py`, `REST_FRAMEWORK.DEFAULT_THROTTLE_RATES` | e.g. `company_login: 5/minute`, `company_password_reset: 5/hour` |
-| Account lockout | Per submitted email | [backend/core/security/account_lockout.py](backend/core/security/account_lockout.py) | 5 failed attempts in 15 min → 15 min lockout |
+| Throttle DRF | Por IP (+ email) | `users/throttles.py`, `REST_FRAMEWORK.DEFAULT_THROTTLE_RATES` | por exemplo `company_login: 5/minute`, `company_password_reset: 5/hour` |
+| Bloqueio de conta | Por email submetido | [backend/core/security/account_lockout.py](backend/core/security/account_lockout.py) | 5 falhas em 15 min -> bloqueio de 15 min |
 
-**Why two layers.** A single-IP attacker is stopped by the throttle. A
-distributed attacker rotating IPs slips past the throttle (each IP only
-sends a few requests), so account lockout is the second gate that counts
-failures *by submitted email* and locks the account regardless of source IP.
+**Porquê duas camadas.** Um atacante de IP único é travado pelo throttle. Um atacante distribuído que roda IPs passa pelo throttle (cada IP envia poucos pedidos), pelo que o bloqueio de conta é a segunda barreira: conta falhas *por email submetido* e bloqueia a conta independentemente do IP de origem.
 
-### How it works (account lockout)
+### Como Funciona (bloqueio de conta)
 
-1. Every password failure on `/api/auth/company/login/`,
-   `/api/auth/business/login/`, and `/api/auth/school/login/` calls
-   `register_failed_attempt(email)`.
-2. The cache stores the count under a SHA-256 hash of the lowercased email,
-   so the cache backend never holds the email in plaintext.
-3. Once `ACCOUNT_LOCKOUT_MAX_ATTEMPTS` (default 5) fail within
-   `ACCOUNT_LOCKOUT_WINDOW_SECONDS` (default 15 min), the email is locked
-   for `ACCOUNT_LOCKOUT_DURATION_SECONDS` (default 15 min).
-4. While locked, every request to the password endpoints returns
-   `401 {"detail": "Credenciais inválidas."}` — **byte-identical** to the
-   "wrong password" and "unknown email" responses. The locked state never
-   leaks to the client.
-5. A successful login clears the counter; an active lockout is **not**
-   bypassed by a correct password (only the lockout expiry or an admin
-   reset can clear it).
+1. Cada falha de palavra-passe em `/api/auth/company/login/`, `/api/auth/business/login/` e `/api/auth/school/login/` chama `register_failed_attempt(email)`.
+2. A cache guarda a contagem sob um hash SHA-256 do email em minúsculas, para que o backend de cache nunca guarde o email em texto simples.
+3. Quando `ACCOUNT_LOCKOUT_MAX_ATTEMPTS` (predefinição 5) falha dentro de `ACCOUNT_LOCKOUT_WINDOW_SECONDS` (predefinição 15 min), o email fica bloqueado por `ACCOUNT_LOCKOUT_DURATION_SECONDS` (predefinição 15 min).
+4. Enquanto estiver bloqueado, todos os pedidos aos endpoints de palavra-passe devolvem `401 {"detail": "Credenciais inválidas."}` — **idêntica byte a byte** às respostas de "palavra-passe errada" e "email desconhecido". O estado bloqueado nunca é exposto ao cliente.
+5. Um login bem-sucedido limpa o contador; um bloqueio ativo **não** é contornado por uma palavra-passe correta. Só a expiração do bloqueio ou um reset por admin o limpa.
 
-### What is not locked (by design)
+### O que Não é Bloqueado (por desenho)
 
-- **Google OAuth (`/dj-rest-auth/google/`)** — Google is the identity
-  provider; we already trust their ID token verification.
-- **Refresh, logout, invite acceptance, password reset** — token-based, no
-  password to brute-force.
-- **Password reset request** — locking on reset requests would let an
-  attacker DoS a victim by spamming `forgot password` for their email.
-  The DRF throttle (`company_password_reset: 5/hour`) handles abuse here.
+- **Google OAuth (`/dj-rest-auth/google/`)** — a Google é o identity provider; já confiamos na verificação do ID token.
+- **Refresh, logout, aceitação de convite, reposição de palavra-passe** — fluxos baseados em token, sem palavra-passe para brute-force.
+- **Pedido de reposição de palavra-passe** — bloquear pedidos de reset permitiria a um atacante fazer DoS a uma vítima ao abusar de `forgot password` para o email dela. O throttle DRF (`company_password_reset: 5/hour`) trata abuso aqui.
 
-### Enumeration resistance
+### Resistência a Enumeração
 
-Failures for unknown emails count towards the same lockout bucket as failures
-for known emails. Without this, an attacker could distinguish
-"email exists / counter ticking" from "email does not exist / counter
-silent". With it, the two responses are indistinguishable by timing or by
-state transitions visible to the client.
+Falhas para emails desconhecidos contam para o mesmo bucket de bloqueio que falhas para emails conhecidos. Sem isto, um atacante poderia distinguir "email existe / contador avança" de "email não existe / contador silencioso". Com isto, as duas respostas são indistinguíveis por timing ou por transições de estado visíveis ao cliente.
 
-### Admin unlock
+### Desbloqueio por Admin
 
 ```bash
 docker compose exec web python manage.py unlock_account victim@example.com
 ```
 
-The command clears both the failure counter and the lockout flag, and
-audit-logs the reset under `account_lockout.admin_reset`. Optionally pass
-`--by-user-id 42` to tag the admin actor in the log.
+O comando limpa o contador de falhas e a flag de bloqueio, e regista a reposição em auditoria sob `account_lockout.admin_reset`. Opcionalmente, passar `--by-user-id 42` para marcar o admin responsável no log.
 
-### Tuning
+### Afinação
 
-All four knobs live in `core/settings.py` and accept env overrides:
+As quatro opções estão em `core/settings.py` e aceitam overrides por env:
 
-| Env var | Default | Effect |
+| Variável env | Predefinição | Efeito |
 |---|---|---|
-| `ACCOUNT_LOCKOUT_MAX_ATTEMPTS` | 5 | Threshold to trigger lockout |
-| `ACCOUNT_LOCKOUT_WINDOW_SECONDS` | 900 | Rolling failure window |
-| `ACCOUNT_LOCKOUT_DURATION_SECONDS` | 900 | How long the lockout sticks |
-| `DISABLE_ACCOUNT_LOCKOUT` | `False` in prod, `True` in tests | Kill switch |
+| `ACCOUNT_LOCKOUT_MAX_ATTEMPTS` | 5 | Limiar para acionar bloqueio |
+| `ACCOUNT_LOCKOUT_WINDOW_SECONDS` | 900 | Janela móvel de falhas |
+| `ACCOUNT_LOCKOUT_DURATION_SECONDS` | 900 | Duração do bloqueio |
+| `DISABLE_ACCOUNT_LOCKOUT` | `False` em prod, `True` em testes | Interruptor de desativação |
 
-Tests opt-in to lockout behaviour via
-`@override_settings(DISABLE_ACCOUNT_LOCKOUT=False, ...)` — same pattern as
-the existing throttling tests.
+Os testes ativam explicitamente o comportamento de bloqueio com `@override_settings(DISABLE_ACCOUNT_LOCKOUT=False, ...)`, seguindo o mesmo padrão dos testes de throttling existentes.
 
 ### Logging
 
-| Event | Level | Where |
+| Evento | Nível | Onde |
 |---|---|---|
-| `account_lockout.failed_attempt` | INFO | Each failed attempt below threshold |
-| `account_lockout.triggered` | WARNING | Lockout activated |
-| `account_lockout.admin_reset` | WARNING | Admin cleared a lockout |
-| `company_login_locked_out` / `dev_school_login_locked_out` | WARNING | Locked email tried to log in |
+| `account_lockout.failed_attempt` | INFO | Cada tentativa falhada abaixo do limiar |
+| `account_lockout.triggered` | WARNING | Bloqueio ativado |
+| `account_lockout.admin_reset` | WARNING | Admin limpou um bloqueio |
+| `company_login_locked_out` / `dev_school_login_locked_out` | WARNING | Email bloqueado tentou iniciar sessão |
 
-Emails are never logged in plaintext from the lockout layer — only a
-truncated SHA-256 hash (`email_hash`). The legacy login event log keeps the
-masked email (`u***@example.com`) for ops traceability.
+Os emails nunca são registados em texto simples pela camada de bloqueio, apenas um hash SHA-256 truncado (`email_hash`). O log legado de eventos de login mantém o email mascarado (`u***@example.com`) para rastreabilidade operacional.
 
-## Upload validation
+## Validação de Uploads
 
-All binary uploads (logos, daily-log evidences, assignment documents, document
-templates, final packages, etc.) are validated by a single module:
-[backend/core/security/uploads.py](backend/core/security/uploads.py).
+Todos os uploads binários (logos, evidências de registo diário, documentos de atribuição, modelos de documentos, pacotes finais, etc.) são validados por um único módulo: [backend/core/security/uploads.py](backend/core/security/uploads.py).
 
-### What the validator checks (in order)
+### O que o Validador Verifica (por ordem)
 
-1. **Existence** — `None` / empty payload rejected.
-2. **Size** — capped per category (10 MB for documents, 5 MB for logos).
-3. **Extension allow-list** — per category. Suffixes in `NEVER_ALLOWED_SUFFIXES`
-   (`.exe`, `.sh`, `.php`, `.js`, …) are flatly rejected even when accidentally
-   added elsewhere.
-4. **Declared MIME allow-list** — what the client sent in `Content-Type`,
-   compared against the kind's `declared_mimes`.
-5. **Magic-byte signature** — first bytes of the payload must match the
-   suffix (`%PDF-` for PDF, `\xff\xd8\xff` for JPEG, …).
-6. **libmagic real MIME** — `python-magic` reads the first 4 KB and asks
-   libmagic what the content really is. If libmagic disagrees with the
-   suffix the upload is rejected. libmagic is a soft dependency: if the
-   shared library is missing the validator still runs steps 1–5 and logs
-   the degradation under `upload_security.libmagic_unavailable`.
+1. **Existência** — `None` / payload vazio rejeitado.
+2. **Tamanho** — limitado por categoria (10 MB para documentos, 5 MB para logos).
+3. **Allow-list de extensões** — por categoria. Sufixos em `NEVER_ALLOWED_SUFFIXES` (`.exe`, `.sh`, `.php`, `.js`, etc.) são sempre rejeitados, mesmo que sejam acidentalmente adicionados noutro ponto.
+4. **Allow-list de MIME declarado** — o que o cliente enviou em `Content-Type`, comparado com `declared_mimes` do tipo.
+5. **Assinatura magic-byte** — os primeiros bytes do payload têm de corresponder ao sufixo (`%PDF-` para PDF, `\xff\xd8\xff` para JPEG, etc.).
+6. **MIME real por libmagic** — `python-magic` lê os primeiros 4 KB e pergunta à libmagic qual é o conteúdo real. Se a libmagic discordar do sufixo, o upload é rejeitado. A libmagic é uma dependência suave: se a biblioteca partilhada estiver em falta, o validador continua a executar os passos 1–5 e regista a degradação em `upload_security.libmagic_unavailable`.
 
-Together these gates reject a Windows PE renamed `report.pdf` with
-`Content-Type: application/pdf` (the magic-byte check fails at step 5)
-*and* a polyglot file whose prefix lies about its real format (step 6).
+Em conjunto, estas barreiras rejeitam um Windows PE renomeado para `report.pdf` com `Content-Type: application/pdf` (a verificação magic-byte falha no passo 5) *e* um ficheiro polyglot cujo prefixo mente sobre o formato real (passo 6).
 
-### Categories
+### Categorias
 
-Defined in `core.security.uploads`:
+Definidas em `core.security.uploads`:
 
-| Spec | Suffixes | Real MIMEs | Cap |
+| Spec | Sufixos | MIMEs reais | Limite |
 |---|---|---|---|
 | `DOCUMENT_KIND` | `.pdf .png .jpg .jpeg .webp` | pdf, jpeg, png, webp | 10 MB |
-| `OFFICE_DOCUMENT_KIND` | as above + `.doc .docx` | adds msword, docx, zip, ole | 10 MB |
+| `OFFICE_DOCUMENT_KIND` | anteriores + `.doc .docx` | adiciona msword, docx, zip, ole | 10 MB |
 | `IMAGE_KIND` | `.jpg .jpeg .png .webp` | jpeg, png, webp | 10 MB |
-| `LOGO_KIND` | as image + `.svg` | adds svg+xml, xml | 5 MB |
+| `LOGO_KIND` | como imagem + `.svg` | adiciona svg+xml, xml | 5 MB |
 
-### Where it is wired in
+### Onde Está Integrado
 
-Call sites all go through `core.security.uploads`:
+Os locais de chamada passam todos por `core.security.uploads`:
 
-- [internships/serializers.py](backend/internships/serializers.py)
-  re-exports `validate_document_upload` and `FileAttachmentValidationMixin`
-  for `DocumentTemplateSerializer`, `AssignmentDocumentCreateSerializer`,
-  `DailyLogEvidenceUploadSerializer`, `StudentExpectedDayExceptionAttachmentUploadSerializer`.
-- `CompanyProfileSerializer.validate_logo` calls `validate_logo_upload`.
-- For future endpoints accepting an array of files, call
-  `validate_multiple_uploads(files, KIND)` — it rejects the *whole batch*
-  if any single file is invalid (no half-stored uploads).
+- [internships/serializers.py](backend/internships/serializers.py) reexporta `validate_document_upload` e `FileAttachmentValidationMixin` para `DocumentTemplateSerializer`, `AssignmentDocumentCreateSerializer`, `DailyLogEvidenceUploadSerializer`, `StudentExpectedDayExceptionAttachmentUploadSerializer`.
+- `CompanyProfileSerializer.validate_logo` chama `validate_logo_upload`.
+- Para endpoints futuros que aceitem um array de ficheiros, chamar `validate_multiple_uploads(files, KIND)`. A função rejeita o *lote inteiro* se qualquer ficheiro individual for inválido; não há uploads parcialmente guardados.
 
-The Django admin is restricted to `platform_admin` users; admin uploads go
-through `FileExtensionValidator` on the model fields. The centralised
-validator is the security boundary for the public API surface.
+A administração Django está restringida a utilizadores `platform_admin`; os uploads de admin passam por `FileExtensionValidator` nos campos de modelo. O validador centralizado é a fronteira de segurança da superfície pública da API.
 
-### libmagic dependency
+### Dependência libmagic
 
-`libmagic1` is installed at the Debian layer in
-[backend/Dockerfile](backend/Dockerfile) and `python-magic` is pinned in
-[backend/requirements.txt](backend/requirements.txt). To temporarily disable
-libmagic (for an environment that lacks it), set
-`SIGEE_DISABLE_LIBMAGIC=true`; the magic-byte gate still runs.
+`libmagic1` é instalado na camada Debian em [backend/Dockerfile](backend/Dockerfile) e `python-magic` está fixado em [backend/requirements.txt](backend/requirements.txt). Para desativar temporariamente a libmagic (num ambiente que não a tenha), definir `SIGEE_DISABLE_LIBMAGIC=true`; a barreira magic-byte continua ativa.
 
-### Testing
+### Testes
 
 ```bash
 docker compose exec web pytest core/tests/test_upload_security.py
 ```
 
-26 tests covering: valid PDF/JPEG/PNG/WebP, fake-PDF with executable bytes,
-random-bytes-as-JPEG, empty file, MIME/extension mismatch, oversize, unknown
-extension, declared-MIME-not-in-allowlist, libmagic real-MIME cross-check,
-batched upload with one invalid file rejecting the entire batch, and the
-kind-spec sanity guards that prevent the allow-list from drifting.
+26 testes cobrem: PDF/JPEG/PNG/WebP válidos, PDF falso com bytes executáveis, bytes aleatórios como JPEG, ficheiro vazio, incompatibilidade MIME/extensão, excesso de tamanho, extensão desconhecida, MIME declarado fora da allow-list, verificação cruzada de MIME real por libmagic, lote de uploads com um ficheiro inválido a rejeitar o lote inteiro e guardas de sanidade de kind-spec que impedem deriva da allow-list.
 
-### What is intentionally **not** in CSP
+### O que Está Intencionalmente Fora da CSP
 
-- No `report-uri` / `report-to` endpoint is wired up yet. The browser
-  console is the only reporting surface during the initial rollout. If
-  noise becomes operationally relevant, add an internal endpoint or
-  forward to Sentry and update this document.
-- `django-csp` is not installed. Reintroduce it only if Django ever serves
-  pages that bypass Nginx (e.g. a separate admin host); otherwise the
-  Nginx layer is the single source of truth and avoids header duplication.
+- Ainda não existe endpoint `report-uri` / `report-to` configurado. A consola do browser é a única superfície de reporte durante o lançamento inicial. Se o ruído se tornar operacionalmente relevante, adicionar um endpoint interno ou encaminhar para Sentry e atualizar este documento.
+- `django-csp` não está instalado. Reintroduzi-lo apenas se o Django passar a servir páginas que contornem o Nginx (por exemplo, um host de admin separado); caso contrário, a camada Nginx é a fonte única de verdade e evita duplicação de headers.

@@ -1,32 +1,32 @@
-# Configuration
+# Configuração
 
-SIGEE is configured through environment variables and persisted institution data. Environment variables are the deployment baseline; persisted settings are used for public institution fields that administrators can edit after installation.
+O SIGEE é configurado através de variáveis de ambiente e dados institucionais persistidos. As variáveis de ambiente são a base da implantação; as definições persistidas são usadas para campos públicos da instituição que os administradores podem editar após a instalação.
 
-## Institution Variables
+## Variáveis da Instituição
 
-Common `SIGEE_*` variables:
+Variáveis `SIGEE_*` comuns:
 
-- `SIGEE_PRODUCT_NAME`: product name. Default: `SIGEE`.
-- `SIGEE_PLATFORM_NAME`: platform display name.
-- `SIGEE_INSTITUTION_NAME`: institution name.
-- `SIGEE_INSTITUTION_SHORT_NAME`: short name.
-- `SIGEE_SCHOOL_EMAIL_DOMAIN`: institutional email domain, for example `escola.example`.
-- `SIGEE_PUBLIC_DOMAIN`: public web domain, for example `sigee.example`.
-- `SIGEE_COUNTRY`: country code.
+- `SIGEE_PRODUCT_NAME`: nome do produto. Predefinição: `SIGEE`.
+- `SIGEE_PLATFORM_NAME`: nome apresentado da plataforma.
+- `SIGEE_INSTITUTION_NAME`: nome da instituição.
+- `SIGEE_INSTITUTION_SHORT_NAME`: nome curto.
+- `SIGEE_SCHOOL_EMAIL_DOMAIN`: domínio de email institucional, por exemplo `escola.example`.
+- `SIGEE_PUBLIC_DOMAIN`: domínio web público, por exemplo `sigee.example`.
+- `SIGEE_COUNTRY`: código do país.
 - `SIGEE_LANGUAGE`: locale.
-- `SIGEE_TIMEZONE`: Django timezone.
-- `SIGEE_SUPPORT_EMAIL`: public support email.
-- `SIGEE_PRIVACY_POLICY_URL`: public privacy policy URL.
-- `SIGEE_TERMS_URL`: public terms URL.
-- `SIGEE_STUDENT_EMAIL_TEMPLATE`: student email format, for example `a{process_number}@escola.example`.
-- `SIGEE_STUDENT_EMAIL_REGEX`: regex used to identify student emails.
-- `SIGEE_DIRECTOR_EMAIL_REGEX`: regex used to identify director emails.
-- `SIGEE_TECHNICIAN_EMAIL_REGEX`: regex used to identify technician emails.
-- `SIGEE_API_TITLE`: API documentation title.
+- `SIGEE_TIMEZONE`: timezone do Django.
+- `SIGEE_SUPPORT_EMAIL`: email público de suporte.
+- `SIGEE_PRIVACY_POLICY_URL`: URL pública da política de privacidade.
+- `SIGEE_TERMS_URL`: URL pública dos termos.
+- `SIGEE_STUDENT_EMAIL_TEMPLATE`: formato de email de aluno, por exemplo `a{process_number}@escola.example`.
+- `SIGEE_STUDENT_EMAIL_REGEX`: regex usada para identificar emails de alunos.
+- `SIGEE_DIRECTOR_EMAIL_REGEX`: regex usada para identificar emails de diretores.
+- `SIGEE_TECHNICIAN_EMAIL_REGEX`: regex usada para identificar emails de técnicos.
+- `SIGEE_API_TITLE`: título da documentação da API.
 
-## Domain And Email Policy
+## Política de Domínio e Email
 
-Set:
+Definir:
 
 ```env
 SIGEE_SCHOOL_EMAIL_DOMAIN=escola.example
@@ -37,15 +37,15 @@ SIGEE_DIRECTOR_EMAIL_REGEX=^[a-z]+(?:\.[a-z]+)+@escola\.example$
 SIGEE_TECHNICIAN_EMAIL_REGEX=^[a-z]+(?:-[a-z]+)+@escola\.example$
 ```
 
-Use comma-separated values for multiple allowed domains:
+Usar valores separados por vírgulas para permitir vários domínios:
 
 ```env
 AUTH_ALLOWED_EMAIL_DOMAINS=escola.example,staff.escola.example
 ```
 
-## Email Delivery
+## Envio de Email
 
-Required for invites, notifications, and password flows:
+Necessário para convites, notificações e fluxos de palavra-passe:
 
 ```env
 EMAIL_HOST=smtp.example.com
@@ -56,11 +56,11 @@ EMAIL_HOST_PASSWORD=smtp-password
 DEFAULT_FROM_EMAIL=no-reply@sigee.example
 ```
 
-Use application-specific SMTP passwords where supported.
+Usar palavras-passe SMTP específicas da aplicação quando o provider o suportar.
 
-## Authentication
+## Autenticação
 
-Current provider selection:
+Seleção atual de provider:
 
 ```env
 AUTH_PROVIDER=google
@@ -68,17 +68,17 @@ GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 ```
 
-Related frontend build variable:
+Variável relacionada da build do frontend:
 
 ```env
 VITE_GOOGLE_CLIENT_ID=your-google-client-id
 ```
 
-See [Authentication](authentication.md) for provider status and limitations.
+Ver [Autenticação](authentication.md) para o estado e limitações dos providers.
 
-## Feature Flags
+## Flags de Funcionalidade
 
-Common flags:
+Flags comuns:
 
 ```env
 FEATURE_SUPER_DIRECTOR=true
@@ -91,11 +91,11 @@ FEATURE_MICROSOFT_AUTH=false
 FEATURE_LDAP_AUTH=false
 ```
 
-Disabled provider flags should remain `false` unless the corresponding provider is implemented and validated.
+As flags de providers desativados devem permanecer `false` até o provider correspondente estar implementado e validado.
 
-## Security Settings
+## Definições de Segurança
 
-Production must set:
+Produção deve definir:
 
 ```env
 DJANGO_DEBUG=False
@@ -107,14 +107,14 @@ DJANGO_CSRF_TRUSTED_ORIGINS=https://sigee.example
 DJANGO_CACHE_URL=redis://redis:6379/1
 ```
 
-Generate secrets with:
+Gerar segredos com:
 
 ```bash
 python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 python3 -c "import secrets; print(secrets.token_hex(64))"
 ```
 
-## Example Local `.env`
+## Exemplo de `.env` Local
 
 ```env
 ENV=development

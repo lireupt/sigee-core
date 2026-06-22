@@ -35,7 +35,7 @@ Mínimo a ajustar:
 
 ## Construir e subir
 
-> A flag `--env-file deploy/.env.prod` é obrigatória no `build`/`up` para o Compose conseguir injetar `VITE_*` nos build args do frontend.
+> A flag `--env-file deploy/.env.prod` é obrigatória no `build`/`up` para o Compose conseguir injetar `VITE_*` nos argumentos de build do frontend.
 
 ```bash
 docker compose --env-file deploy/.env.prod -f deploy/compose.prod.yml build
@@ -84,7 +84,7 @@ docker compose -f deploy/compose.prod.yml exec backend python manage.py createsu
 
 Promover o utilizador a `platform_admin` — comando shell completo na secção 17 do runbook.
 
-Logs:
+Registos:
 
 ```bash
 docker compose -f deploy/compose.prod.yml logs -f backend
@@ -102,7 +102,7 @@ docker compose --env-file deploy/.env.prod -f deploy/compose.prod.yml build
 docker compose --env-file deploy/.env.prod -f deploy/compose.prod.yml up -d
 ```
 
-## Backups
+## Cópias de Segurança
 
 Script: `deploy/backup_db.sh` — `pg_dump` para `/opt/backups/postgres/`, retenção 7 dias, sync opcional para `gdrive:` via `rclone`.
 

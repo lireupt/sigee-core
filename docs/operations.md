@@ -1,8 +1,8 @@
-# Operations
+# Operações
 
-This document covers routine operational tasks for a deployed SIGEE instance.
+Este documento cobre tarefas operacionais de rotina para uma instância SIGEE implantada.
 
-## Service Status
+## Estado dos Serviços
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod ps
@@ -10,54 +10,54 @@ docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod logs -f ba
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod logs -f nginx
 ```
 
-## Migrations
+## Migrações
 
-The production backend command runs migrations on startup. To run manually:
+O comando do backend de produção executa migrações no arranque. Para executar manualmente:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod exec backend python manage.py migrate
 ```
 
-Check pending migrations before rollout:
+Verificar migrações pendentes antes do lançamento:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod exec backend python manage.py showmigrations
 ```
 
-## Backups
+## Cópias de Segurança
 
-Back up at minimum:
+Fazer backup, no mínimo, de:
 
-- PostgreSQL database.
-- Media volume.
-- `deploy/.env.prod` stored in a secure secret store.
-- Certbot certificates if not easily regenerated.
+- Base de dados PostgreSQL.
+- Volume de media.
+- `deploy/.env.prod` guardado num cofre de segredos seguro.
+- Certificados Certbot, se não forem facilmente regeneráveis.
 
-Database dump:
+Dump da base de dados:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod exec db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" > sigee-backup.sql
 ```
 
-Restore into a controlled environment first. Do not test restores directly on production.
+Restaurar primeiro num ambiente controlado. Não testar restauros diretamente em produção.
 
-## Logs
+## Registos
 
-Application logs:
+Registos da aplicação:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod logs --tail=200 backend
 ```
 
-Nginx logs:
+Registos do Nginx:
 
 ```bash
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod logs --tail=200 nginx
 ```
 
-## Version Update
+## Atualização de Versão
 
-Recommended rollout:
+Lançamento recomendado:
 
 ```bash
 git pull --ff-only
@@ -66,45 +66,45 @@ docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod up -d
 docker compose -f deploy/compose.prod.yml --env-file deploy/.env.prod exec backend python manage.py check
 ```
 
-Verify:
+Verificar:
 
-- Frontend loads.
-- API health path or API docs respond.
-- Admin login works.
-- Emails still send.
-- OAuth login still works.
+- O frontend carrega.
+- O endpoint de health da API ou a documentação da API responde.
+- O login na administração funciona.
+- Os emails continuam a ser enviados.
+- O login OAuth continua a funcionar.
 
-## Certificate Renewal
+## Renovação de Certificados
 
-Use the `certbot` service in `deploy/compose.prod.yml`. Keep ports `80` and `443` reachable and verify Nginx serves the ACME challenge path.
+Usar o serviço `certbot` em `deploy/compose.prod.yml`. Manter as portas `80` e `443` acessíveis e confirmar que o Nginx serve o caminho de challenge ACME.
 
-## Troubleshooting
+## Resolução de Problemas
 
-Frontend cannot reach API:
+O frontend não consegue contactar a API:
 
-- Check `VITE_API_BASE_URL` was set before frontend build.
-- Rebuild the `nginx` image.
-- Check CORS and CSRF origins.
+- Confirmar que `VITE_API_BASE_URL` foi definido antes da build do frontend.
+- Reconstruir a imagem `nginx`.
+- Verificar as origens CORS e CSRF.
 
-Google login fails:
+O login com Google falha:
 
-- Check `GOOGLE_CLIENT_ID` and `VITE_GOOGLE_CLIENT_ID`.
-- Check authorized origins in the Google Cloud Console.
-- Check `AUTH_ALLOWED_EMAIL_DOMAINS`.
+- Verificar `GOOGLE_CLIENT_ID` e `VITE_GOOGLE_CLIENT_ID`.
+- Verificar as origens autorizadas na Google Cloud Console.
+- Verificar `AUTH_ALLOWED_EMAIL_DOMAINS`.
 
-502 from Nginx:
+502 do Nginx:
 
-- Check backend container health.
-- Inspect backend logs.
-- Confirm Nginx upstream points to the backend service.
+- Verificar o estado do container backend.
+- Inspecionar os logs do backend.
+- Confirmar que o upstream do Nginx aponta para o serviço backend.
 
-Emails not sent:
+Emails não enviados:
 
-- Check SMTP host, port, TLS, username, password, and `DEFAULT_FROM_EMAIL`.
-- Check provider rate limits or blocked sender policies.
+- Verificar host SMTP, porta, TLS, utilizador, palavra-passe e `DEFAULT_FROM_EMAIL`.
+- Verificar rate limits do provider ou políticas de remetente bloqueado.
 
-Database connection errors:
+Erros de ligação à base de dados:
 
-- Confirm `DJANGO_DB_*` and `POSTGRES_*` values match.
-- Confirm the `db` service is healthy.
-- Check disk space on the database volume.
+- Confirmar que os valores `DJANGO_DB_*` e `POSTGRES_*` coincidem.
+- Confirmar que o serviço `db` está saudável.
+- Verificar o espaço em disco no volume da base de dados.
