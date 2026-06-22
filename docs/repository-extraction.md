@@ -24,7 +24,7 @@ Executar:
 ```bash
 git status
 find docs -maxdepth 3 -type f | sort
-git grep -n -i "aesilves\\|aesestagios\\|agrupamento de escolas de silves\\|escola.example\\|sigee.example\\|silves\\|algarve\\|faro\\|portim\\|helder" -- .
+git grep -n -i "<OLD_DOMAIN>\\|<OLD_PUBLIC_DOMAIN>\\|<OLD_INSTITUTION_NAME>\\|<OLD_LOCATION>\\|<OLD_PERSON_NAME>" -- .
 ```
 
 As correspondências esperadas devem limitar-se a:

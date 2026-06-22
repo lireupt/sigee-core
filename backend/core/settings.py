@@ -65,7 +65,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 # --- Ambiente base (desenv/prod) ---
 ENV = os.environ.get("ENV", "development")
 DEBUG = os.environ.get("DJANGO_DEBUG", str(ENV == "development")).lower() == "true"
-default_allowed_hosts = ["*"] if DEBUG else ["estagios.pt"]
+default_allowed_hosts = ["localhost", "127.0.0.1"] if DEBUG else []
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", default_allowed_hosts)
 SITE_DOMAIN = os.environ.get("DJANGO_SITE_DOMAIN")
 SITE_NAME = os.environ.get("DJANGO_SITE_NAME", SITE_DOMAIN or None)

@@ -81,7 +81,7 @@ def test_policy_does_not_change_google_login_hd_mismatch_behavior(monkeypatch):
             }
         }
 
-    # Explicitly configure AES domain so this test remains independent of defaults.
+    # Explicitly configure a generic institutional domain so this test remains independent of defaults.
     monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
     monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)

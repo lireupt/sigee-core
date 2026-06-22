@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>Bem-vindo à API ESS Estágios</title>
+  <title>Bem-vindo à API {{ platform_name|default:"Plataforma" }}</title>
   <style>
     body {
       background: #f9fafb;
@@ -65,7 +65,7 @@
   </style>
 </head>
 <body>
-  <h1>👋 Bem-vindo à API {{ platform_name }}</h1>
+  <h1>👋 Bem-vindo à API {{ platform_name|default:"Plataforma" }}</h1>
   <p>Esta é a interface backend da plataforma.</p>
   <div class="status-panel">
     <div class="status-row">

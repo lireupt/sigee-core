@@ -586,7 +586,7 @@ class DirectorManagedCompanyCreateSerializer(serializers.Serializer):
             raise serializers.ValidationError("O NIF deve ter 9 dígitos.")
         if CompanyProfile.objects.filter(nif=value).exists():
             raise serializers.ValidationError(
-                "Esta empresa já existe no SIGEE. Use o lookup por NIF para a localizar "
+                "Esta empresa já existe na plataforma. Use o lookup por NIF para a localizar "
                 "e, se necessário, solicite associação ao seu curso."
             )
         return value

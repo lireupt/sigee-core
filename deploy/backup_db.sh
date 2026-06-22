@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # Localizacao da raiz do repositorio no servidor. Ajustar se necessario.
-REPO_DIR="${REPO_DIR:-/home/deploy/apps/sigee/Code}"
+APP_DIR="${APP_DIR:-/home/deploy/apps/platform/Code}"
+REPO_DIR="${REPO_DIR:-$APP_DIR}"
 
 ENV_FILE="deploy/.env.prod"
 COMPOSE_FILE="deploy/compose.prod.yml"

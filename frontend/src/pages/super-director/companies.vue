@@ -186,15 +186,15 @@ async function lookupCompanyByVatNumber() {
   internalLookupLoading.value = true
 
   try {
-    // STEP 1: SIGEE internal lookup first. Always.
+    // STEP 1: internal lookup first. Always.
     let internalResult: CompanyInternalLookupResponse
     try {
       internalResult = await lookupCompanyByNifInternal(auth.state.accessToken, form.vat_number)
     } catch (caught) {
       setLookupWarning(
         caught instanceof HttpError
-          ? caught.message || 'Não foi possível verificar o NIF no SIGEE.'
-          : 'Não foi possível verificar o NIF no SIGEE.'
+          ? caught.message || 'Não foi possível verificar o NIF na plataforma.'
+          : 'Não foi possível verificar o NIF na plataforma.'
       )
       return
     }
@@ -203,7 +203,7 @@ async function lookupCompanyByVatNumber() {
       duplicateInfo.value = internalResult
       duplicateOpen.value = true
       lookupNoticeColor.value = 'warning'
-      lookupNotice.value = 'Esta empresa já se encontra registado no SIGEE. Consulte o detalhe antes de criar um novo registo.'
+      lookupNotice.value = 'Esta empresa já se encontra registada na plataforma. Consulte o detalhe antes de criar um novo registo.'
       return
     }
 
@@ -212,11 +212,11 @@ async function lookupCompanyByVatNumber() {
       const result = await lookupAndFillCompanyDataByNif(form, form.vat_number, auth.state.accessToken, 'super_director')
       Object.assign(form, result.form)
       lookupNoticeColor.value = 'primary'
-      lookupNotice.value = `Esta empresa ainda não existe no SIGEE. ${result.notice}`
+      lookupNotice.value = `Esta empresa ainda não existe na plataforma. ${result.notice}`
     } catch (caught) {
       form.lookup_meta = {}
       lookupNoticeColor.value = 'primary'
-      lookupNotice.value = `Esta empresa ainda não existe no SIGEE. ${summarizeCompanyLookupWarning(caught)}`
+      lookupNotice.value = `Esta empresa ainda não existe na plataforma. ${summarizeCompanyLookupWarning(caught)}`
     }
   } finally {
     lookupLoading.value = false
@@ -235,7 +235,7 @@ async function checkDuplicateNifBeforeSave() {
   duplicateInfo.value = result
   duplicateOpen.value = true
   lookupNoticeColor.value = 'warning'
-  lookupNotice.value = 'Esta empresa já se encontra registado no SIGEE. Consulte o detalhe antes de criar uma nova empresa.'
+  lookupNotice.value = 'Esta empresa já se encontra registada na plataforma. Consulte o detalhe antes de criar uma nova empresa.'
   return true
 }
 
@@ -551,14 +551,14 @@ onMounted(async () => {
           <UFormField label="Nome" required>
             <UInput v-model="form.legal_name" placeholder="Nome da empresa" />
           </UFormField>
-          <UFormField label="NIF" required help="Verifica primeiro o SIGEE; só depois consulta dados públicos.">
+          <UFormField label="NIF" required help="Verifica primeiro a plataforma; só depois consulta dados públicos.">
             <div class="flex gap-2">
               <UInput v-model="form.vat_number" maxlength="9" placeholder="123456789" class="min-w-0 flex-1" />
               <UButton
                 icon="i-lucide-search"
                 color="neutral"
                 variant="outline"
-                aria-label="Verificar NIF no SIGEE e preencher dados"
+                aria-label="Verificar NIF na plataforma e preencher dados"
                 :loading="lookupLoading || internalLookupLoading"
                 :disabled="!canLookupVatNumber || saving"
                 @click="lookupCompanyByVatNumber"
@@ -631,7 +631,7 @@ onMounted(async () => {
 
   <UModal
     v-model:open="duplicateOpen"
-    title="Esta empresa já existe no SIGEE"
+    title="Esta empresa já existe na plataforma"
     description="Não é possível duplicar o registo. Pode criar um pedido pendente de associação ao curso pretendido."
   >
     <template #body>

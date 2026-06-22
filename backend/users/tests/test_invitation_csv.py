@@ -97,7 +97,7 @@ class InvitationCSVTest(APITestCase):
         with override_settings(LEGACY_INVITES_ENABLED=True):
             self.client.force_authenticate(user=self.admin)
             file = self.make_file([
-                {"email": "a@aes.pt", "nome": "João", "numero": "123", "nipc": "999999999"}
+                {"email": "a@escola.example", "nome": "João", "numero": "123", "nipc": "999999999"}
             ], fieldnames=["email", "nome", "numero", "nipc"])
             response = self.client.post(self.url, {"file": file}, format="multipart")
             self.assertEqual(response.status_code, 400)

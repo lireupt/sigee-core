@@ -12,8 +12,8 @@ Nginx (SPA + proxy + TLS) → Django + Gunicorn → PostgreSQL. Tudo em `deploy/
 
 ## Caminho operacional no servidor
 
-```
-/home/deploy/apps/sigee/Code
+```text
+<APP_DIR>
 ```
 
 Todos os comandos `docker compose` correm a partir desse diretório.
@@ -73,7 +73,7 @@ O Compose monta `deploy/nginx/default.conf.template` em `/etc/nginx/templates/de
 Renovação (cron):
 
 ```cron
-0 3 * * * cd /home/deploy/apps/sigee/Code && docker compose -f deploy/compose.prod.yml run --rm certbot renew --webroot -w /var/www/certbot && docker compose -f deploy/compose.prod.yml restart nginx >> /home/deploy/apps/sigee/Code/logs/certbot-renew.log 2>&1
+0 3 * * * cd <APP_DIR> && docker compose -f deploy/compose.prod.yml run --rm certbot renew --webroot -w /var/www/certbot && docker compose -f deploy/compose.prod.yml restart nginx >> <APP_DIR>/logs/certbot-renew.log 2>&1
 ```
 
 ## Primeiros passos
@@ -93,11 +93,11 @@ docker compose -f deploy/compose.prod.yml logs -f nginx
 
 ## Atualizar versão
 
-Sparse checkout — o `git pull` corre na raiz `sigee/`, **não** em `Code/`:
+Sparse checkout — o `git pull` corre na raiz do checkout, **não** em `Code/`:
 
 ```bash
-cd /home/deploy/apps/sigee && git pull origin develop
-cd /home/deploy/apps/sigee/Code
+cd <CHECKOUT_ROOT> && git pull origin develop
+cd <APP_DIR>
 docker compose --env-file deploy/.env.prod -f deploy/compose.prod.yml build
 docker compose --env-file deploy/.env.prod -f deploy/compose.prod.yml up -d
 ```
@@ -109,7 +109,7 @@ Script: `deploy/backup_db.sh` — `pg_dump` para `/opt/backups/postgres/`, reten
 Cron diário (como `deploy`):
 
 ```cron
-0 2 * * * REPO_DIR=/home/deploy/apps/sigee/Code /home/deploy/apps/sigee/Code/deploy/backup_db.sh >> /home/deploy/apps/sigee/Code/logs/backup_db.log 2>&1
+0 2 * * * APP_DIR=<APP_DIR> <APP_DIR>/deploy/backup_db.sh >> <APP_DIR>/logs/backup_db.log 2>&1
 ```
 
 > ⚠️ **Volumes contêm os dados reais.** O Postgres vive no volume `postgres_data`. **Nunca** correr `docker compose down -v` em produção sem um backup recente verificado — `-v` apaga os volumes.
