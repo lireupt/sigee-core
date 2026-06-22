@@ -52,7 +52,7 @@ function updateField(field: keyof CompanyLocationFormState, value: string) {
     <UFormField label="Nome" required :error="errors.name">
       <UInput
         :model-value="modelValue.name"
-        placeholder="Por exemplo, Pestana Alvor"
+        placeholder="Por exemplo, Empresa Exemplo"
         :disabled="disabled"
         @update:model-value="updateField('name', String($event || ''))"
       />

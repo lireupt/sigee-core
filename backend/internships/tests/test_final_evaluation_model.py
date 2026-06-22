@@ -42,13 +42,13 @@ def _mk_assignment(*, status=InternshipAssignment.STATUS_COMPLETED):
     course = Course.objects.create(name="TIS", code=f"TIS-{Course.objects.count() + 1}")
     director = User.objects.create_user(
         username=f"director_{User.objects.count()}",
-        email=f"director_{User.objects.count()}@aesilves.pt",
+        email=f"director_{User.objects.count()}@escola.example",
         role="director",
         password="pass",
     )
     student = User.objects.create_user(
         username=f"student_{User.objects.count()}",
-        email=f"student_{User.objects.count()}@aesilves.pt",
+        email=f"student_{User.objects.count()}@escola.example",
         role="student",
         password="pass",
     )
@@ -70,7 +70,7 @@ def _mk_assignment(*, status=InternshipAssignment.STATUS_COMPLETED):
         title="Estágio Final",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_COMPLETED if status == InternshipAssignment.STATUS_COMPLETED else Internship.STATUS_ACTIVE,
         start_date=year.starts_on + timedelta(days=15),
         end_date=year.starts_on + timedelta(days=45),
@@ -207,7 +207,7 @@ def test_final_evaluation_uses_active_policy_snapshot_on_create():
     assignment = _mk_assignment()
     actor = User.objects.create_user(
         username="sup_policy_snapshot",
-        email="sup_policy_snapshot@aesilves.pt",
+        email="sup_policy_snapshot@escola.example",
         role="super_director",
         password="pass",
     )
@@ -236,7 +236,7 @@ def test_final_evaluation_snapshot_does_not_change_when_policy_is_edited_later()
     assignment = _mk_assignment()
     actor = User.objects.create_user(
         username="sup_policy_freeze",
-        email="sup_policy_freeze@aesilves.pt",
+        email="sup_policy_freeze@escola.example",
         role="super_director",
         password="pass",
     )

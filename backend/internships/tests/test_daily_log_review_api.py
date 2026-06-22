@@ -117,14 +117,14 @@ def _mk_scoped_entry(*, course_code="TIS", student_suffix="1", school_year_statu
     course = Course.objects.create(name=f"Curso {course_code}", code=f"{course_code}{student_suffix}")
     director = User.objects.create_user(
         username=f"dir_{course_code}_{student_suffix}",
-        email=f"dir_{course_code}_{student_suffix}@aesilves.pt",
+        email=f"dir_{course_code}_{student_suffix}@escola.example",
         role="director",
         password="pass",
     )
     _link_director_to_course(director, school_year, course)
     student = User.objects.create_user(
         username=f"stud_{course_code}_{student_suffix}",
-        email=f"stud_{course_code}_{student_suffix}@aesilves.pt",
+        email=f"stud_{course_code}_{student_suffix}@escola.example",
         role="student",
         password="pass",
     )
@@ -144,7 +144,7 @@ def _mk_scoped_entry(*, course_code="TIS", student_suffix="1", school_year_statu
         title=f"Estágio {course_code}",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=school_year.starts_on + timedelta(days=10),
         end_date=school_year.starts_on + timedelta(days=40),
@@ -223,7 +223,7 @@ def _mk_pending_exception(*, course_code="TIS", student_suffix="401", exception_
 def _mk_scoped_entry_for_existing_scope(*, director, course, school_year, student_suffix="501", curricular_year=3):
     student = User.objects.create_user(
         username=f"stud_existing_{student_suffix}",
-        email=f"stud_existing_{student_suffix}@aesilves.pt",
+        email=f"stud_existing_{student_suffix}@escola.example",
         role="student",
         password="pass",
     )
@@ -246,7 +246,7 @@ def _mk_scoped_entry_for_existing_scope(*, director, course, school_year, studen
         title=f"Estágio existente {student_suffix}",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=school_year.starts_on + timedelta(days=10),
         end_date=school_year.starts_on + timedelta(days=40),
@@ -344,7 +344,7 @@ def test_director_daily_logs_and_assignments_are_limited_to_curricular_year_scop
     course = Course.objects.create(name="Informática", code="INFO-CY")
     director = User.objects.create_user(
         username="dir_curricular_scope",
-        email="dir_curricular_scope@aesilves.pt",
+        email="dir_curricular_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -402,7 +402,7 @@ def test_director_curricular_year_scope_can_include_multiple_years():
     course = Course.objects.create(name="Informática Multi", code="INFO-MCY")
     director = User.objects.create_user(
         username="dir_curricular_multi",
-        email="dir_curricular_multi@aesilves.pt",
+        email="dir_curricular_multi@escola.example",
         role="director",
         password="pass",
     )
@@ -445,7 +445,7 @@ def test_empty_curricular_year_scope_keeps_director_course_wide_visibility():
     course = Course.objects.create(name="Informática All", code="INFO-ALLCY")
     director = User.objects.create_user(
         username="dir_curricular_all",
-        email="dir_curricular_all@aesilves.pt",
+        email="dir_curricular_all@escola.example",
         role="director",
         password="pass",
     )
@@ -494,7 +494,7 @@ def test_director_daily_log_list_is_isolated_to_effective_school_year():
     course = Course.objects.create(name="Curso Multi Ano", code="MULTI")
     director = User.objects.create_user(
         username="dir_multi_ano",
-        email="dir_multi_ano@aesilves.pt",
+        email="dir_multi_ano@escola.example",
         role="director",
         password="pass",
     )
@@ -542,7 +542,7 @@ def test_director_daily_log_list_is_isolated_to_effective_school_year():
 @pytest.mark.django_db
 def test_out_of_scope_director_cannot_see_or_review_entry():
     school_year, course, _director, _student, _company, _assignment, entry = _mk_scoped_entry(student_suffix="12")
-    outsider = User.objects.create_user(username="outsider", email="outsider@aesilves.pt", role="director", password="pass")
+    outsider = User.objects.create_user(username="outsider", email="outsider@escola.example", role="director", password="pass")
     other_course = Course.objects.create(name="Outro Curso", code="OTH12")
     _link_director_to_course(outsider, school_year, other_course)
 
@@ -729,7 +729,7 @@ def test_director_assignment_operational_detail_requires_matching_school_year_co
     course = Course.objects.create(name="Curso Operacional", code="OPMULTI")
     director = User.objects.create_user(
         username="dir_operational_multi",
-        email="dir_operational_multi@aesilves.pt",
+        email="dir_operational_multi@escola.example",
         role="director",
         password="pass",
     )
@@ -778,7 +778,7 @@ def test_out_of_scope_director_cannot_retrieve_assignment_operational_detail():
     school_year, _course, _director, _student, _company, assignment, _entry = _mk_scoped_entry(student_suffix="133")
     outsider = User.objects.create_user(
         username="outsider_assignment_operational",
-        email="outsider_assignment_operational@aesilves.pt",
+        email="outsider_assignment_operational@escola.example",
         role="director",
         password="pass",
     )
@@ -927,7 +927,7 @@ def test_out_of_scope_director_cannot_fetch_final_evaluation():
     )
     outsider = User.objects.create_user(
         username="outsider_final_eval_detail",
-        email="outsider_final_eval_detail@aesilves.pt",
+        email="outsider_final_eval_detail@escola.example",
         role="director",
         password="pass",
     )
@@ -1117,7 +1117,7 @@ def test_director_final_evaluation_detail_and_validate_respect_school_year_conte
     course = Course.objects.create(name="Curso Final Eval", code="FINALEV")
     director = User.objects.create_user(
         username="dir_final_eval_multi",
-        email="dir_final_eval_multi@aesilves.pt",
+        email="dir_final_eval_multi@escola.example",
         role="director",
         password="pass",
     )
@@ -1665,7 +1665,7 @@ def test_legacy_course_director_role_can_access_daily_log_endpoints_in_director_
     school_year, _course, _director, _student, _company, _assignment, _entry = _mk_scoped_entry(student_suffix="19")
     legacy_director = User.objects.create_user(
         username="legacy_course_director",
-        email="legacy_course_director@aesilves.pt",
+        email="legacy_course_director@escola.example",
         role="course_director",
         password="pass",
     )
@@ -1694,7 +1694,7 @@ def test_daily_log_endpoints_keep_forbidden_without_director_scope():
     school_year, course, _director, _student, _company, _assignment, _entry = _mk_scoped_entry(student_suffix="20")
     no_scope_user = User.objects.create_user(
         username="no_scope_course_director",
-        email="no_scope_course_director@aesilves.pt",
+        email="no_scope_course_director@escola.example",
         role="course_director",
         password="pass",
     )
@@ -1820,7 +1820,7 @@ def test_out_of_scope_director_cannot_review_expected_day_exception():
     )
     outsider = User.objects.create_user(
         username="outsider_exc",
-        email="outsider_exc@aesilves.pt",
+        email="outsider_exc@escola.example",
         role="director",
         password="pass",
     )
@@ -1936,7 +1936,7 @@ def test_out_of_scope_director_list_expected_day_exceptions_is_empty():
     )
     outsider = User.objects.create_user(
         username="outsider_exc_list",
-        email="outsider_exc_list@aesilves.pt",
+        email="outsider_exc_list@escola.example",
         role="director",
         password="pass",
     )
@@ -1961,7 +1961,7 @@ def test_out_of_scope_director_cannot_retrieve_expected_day_exception_detail():
     )
     outsider = User.objects.create_user(
         username="outsider_exc_detail",
-        email="outsider_exc_detail@aesilves.pt",
+        email="outsider_exc_detail@escola.example",
         role="director",
         password="pass",
     )

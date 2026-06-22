@@ -83,7 +83,7 @@ def _course(code: str):
 def _director(course: Course, *, suffix: str):
     user = User.objects.create_user(
         username=f"dir_{suffix}",
-        email=f"director.{suffix}@aesilves.pt",
+        email=f"director.{suffix}@escola.example",
         role="director",
         password="pass",
     )
@@ -138,7 +138,7 @@ def _internship(company, course):
         title="Estágio MVP",
         description="D",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=today - timedelta(days=10),
         end_date=today + timedelta(days=10),
@@ -150,7 +150,7 @@ def _internship(company, course):
 def _student(course, school_year, *, suffix: str):
     user = User.objects.create_user(
         username=f"stud_{suffix}",
-        email=f"a{suffix}@aesilves.pt",
+        email=f"a{suffix}@escola.example",
         role="student",
         password="pass",
     )
@@ -338,7 +338,7 @@ def test_final_daily_log_map_context_includes_tutor_and_location_when_set():
     director = _director(course, suffix="pdf1")
     company = _company(course, suffix="pdf1")
     tutor = _tutor(company, suffix="pdf1")
-    location = CompanyLocation.objects.create(company=company, name="Alvor")
+    location = CompanyLocation.objects.create(company=company, name="Localidade Exemplo")
     assignment = _completed_assignment(
         course=course,
         company=company,
@@ -349,7 +349,7 @@ def test_final_daily_log_map_context_includes_tutor_and_location_when_set():
         location=location,
     )
     context = build_assignment_final_daily_log_map_context(assignment)
-    assert context["company_location"] == "Alvor"
+    assert context["company_location"] == "Localidade Exemplo"
     assert context["company_tutor_name"]
     assert context["company_tutor_email"] == tutor.email
 
@@ -387,7 +387,7 @@ def test_final_evaluation_pdf_includes_tutor_section_when_submitted_by_tutor():
     director = _director(course, suffix="pdf3")
     company = _company(course, suffix="pdf3")
     tutor = _tutor(company, suffix="pdf3")
-    location = CompanyLocation.objects.create(company=company, name="Portimão")
+    location = CompanyLocation.objects.create(company=company, name="Cidade Exemplo")
     assignment = _completed_assignment(
         course=course,
         company=company,

@@ -99,7 +99,7 @@ def _mk_company(course):
 def _mk_director(course):
     user = User.objects.create_user(
         username=f"director_{course.code.lower()}",
-        email=f"director_{course.code.lower()}@aesilves.pt",
+        email=f"director_{course.code.lower()}@escola.example",
         role="director",
         password="pass",
     )
@@ -118,7 +118,7 @@ def _mk_director(course):
 def _mk_super_director(course):
     user = User.objects.create_user(
         username=f"super_{course.code.lower()}",
-        email=f"super_{course.code.lower()}@aesilves.pt",
+        email=f"super_{course.code.lower()}@escola.example",
         role="super_director",
         password="pass",
     )
@@ -149,7 +149,7 @@ def _mk_internship(course, company, status_value=Internship.STATUS_APPROVED):
         title=f"Estágio {course.code}",
         description="Desc",
         slots=2,
-        location="Silves",
+        location="Cidade Exemplo",
         status=status_value,
         start_date=timezone.now().date() - timedelta(days=1),
         end_date=timezone.now().date() + timedelta(days=30),
@@ -229,7 +229,7 @@ def _mk_ready_assignment_for_completion(*, slug, course_code):
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
     student, profile = _mk_student(
         f"stud_{slug}",
-        f"stud_{slug}@aesilves.pt",
+        f"stud_{slug}@escola.example",
         profile_course=course,
     )
     enrollment = _mk_enrollment(profile, year, course)
@@ -252,7 +252,7 @@ def test_assignment_create_prefers_student_enrollment_over_legacy_profile_course
     company = _mk_company(course_scoped)
     internship = _mk_internship(course_scoped, company)
 
-    student, profile = _mk_student("stud1", "stud1@aesilves.pt", profile_course=course_legacy)
+    student, profile = _mk_student("stud1", "stud1@escola.example", profile_course=course_legacy)
     _mk_enrollment(profile, year, course_scoped)
 
     client = APIClient()
@@ -280,7 +280,7 @@ def test_assignment_create_rejects_student_outside_scope():
     company = _mk_company(course_b)
     internship = _mk_internship(course_b, company)
 
-    student, profile = _mk_student("stud2", "stud2@aesilves.pt", profile_course=course_b)
+    student, profile = _mk_student("stud2", "stud2@escola.example", profile_course=course_b)
     _mk_enrollment(profile, year, course_b)
 
     client = APIClient()
@@ -302,7 +302,7 @@ def test_assignment_create_rejects_duplicate_pending_assignment():
     company = _mk_company(course)
     internship = _mk_internship(course, company)
 
-    student, profile = _mk_student("stud3", "stud3@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud3", "stud3@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     InternshipAssignment.objects.create(internship=internship, enrollment=enrollment, proposed_by=director)
 
@@ -325,7 +325,7 @@ def test_assignment_status_patch_cancels_assignment():
     company = _mk_company(course)
     internship = _mk_internship(course, company)
 
-    student, profile = _mk_student("stud4", "stud4@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud4", "stud4@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(internship=internship, enrollment=enrollment, proposed_by=director)
 
@@ -352,7 +352,7 @@ def test_assignment_status_patch_accepts_proposed_assignment():
     company = _mk_company(course)
     internship = _mk_internship(course, company)
 
-    student, profile = _mk_student("stud5", "stud5@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud5", "stud5@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(internship=internship, enrollment=enrollment, proposed_by=director)
 
@@ -379,7 +379,7 @@ def test_assignment_status_patch_declines_proposed_assignment():
     company = _mk_company(course)
     internship = _mk_internship(course, company)
 
-    student, profile = _mk_student("stud6", "stud6@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud6", "stud6@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(internship=internship, enrollment=enrollment, proposed_by=director)
 
@@ -404,7 +404,7 @@ def test_assignment_status_patch_allows_cancel_from_accepted():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud7", "stud7@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud7", "stud7@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -435,7 +435,7 @@ def test_director_can_approve_company_interruption_request_and_preserve_logs():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_interrupt_ok", "stud_interrupt_ok@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_interrupt_ok", "stud_interrupt_ok@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -481,7 +481,7 @@ def test_director_can_reject_company_interruption_request_and_assignment_continu
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_interrupt_no", "stud_interrupt_no@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_interrupt_no", "stud_interrupt_no@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -517,7 +517,7 @@ def test_super_director_cannot_decide_company_interruption_request():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_interrupt_sup", "stud_interrupt_sup@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_interrupt_sup", "stud_interrupt_sup@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -554,7 +554,7 @@ def test_assignment_status_patch_completes_accepted_assignment_with_enough_appro
     internship.required_total_minutes = 120
     internship.save(update_fields=["required_total_minutes"])
 
-    student, profile = _mk_student("stud8", "stud8@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud8", "stud8@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course, required_total_minutes=120)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -596,7 +596,7 @@ def test_assignment_complete_endpoint_allows_in_scope_director_from_accepted():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_ok", "stud_complete_ok@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_ok", "stud_complete_ok@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -628,7 +628,7 @@ def test_assignment_complete_endpoint_blocks_zero_approved_hours():
     internship.required_total_minutes = 290 * 60
     internship.save(update_fields=["required_total_minutes"])
 
-    student, profile = _mk_student("stud_complete_zero", "stud_complete_zero@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_zero", "stud_complete_zero@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -657,7 +657,7 @@ def test_assignment_complete_endpoint_blocks_approved_hours_below_required():
     internship.required_total_minutes = 120
     internship.save(update_fields=["required_total_minutes"])
 
-    student, profile = _mk_student("stud_complete_below", "stud_complete_below@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_below", "stud_complete_below@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -696,7 +696,7 @@ def test_assignment_complete_endpoint_blocks_out_of_scope_director():
     company = _mk_company(course_a)
     internship = _mk_internship(course_a, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_scope", "stud_complete_scope@aesilves.pt", profile_course=course_a)
+    student, profile = _mk_student("stud_complete_scope", "stud_complete_scope@escola.example", profile_course=course_a)
     enrollment = _mk_enrollment(profile, year, course_a)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -720,7 +720,7 @@ def test_assignment_complete_endpoint_rejects_already_completed_assignment():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_COMPLETED)
 
-    student, profile = _mk_student("stud_complete_done", "stud_complete_done@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_done", "stud_complete_done@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -746,7 +746,7 @@ def test_assignment_complete_endpoint_rejects_invalid_status():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_APPROVED)
 
-    student, profile = _mk_student("stud_complete_bad", "stud_complete_bad@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_bad", "stud_complete_bad@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -772,7 +772,7 @@ def test_assignment_complete_endpoint_allows_super_director():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_super", "stud_complete_super@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_super", "stud_complete_super@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -803,7 +803,7 @@ def test_assignment_complete_endpoint_blocks_missing_expected_days():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_missing", "stud_complete_missing@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_missing", "stud_complete_missing@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -830,7 +830,7 @@ def test_assignment_complete_endpoint_blocks_submitted_unreviewed_daily_logs():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_submitted", "stud_complete_submitted@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_submitted", "stud_complete_submitted@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -876,7 +876,7 @@ def test_assignment_complete_endpoint_blocks_pending_expected_day_exception():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_exc", "stud_complete_exc@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_exc", "stud_complete_exc@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -913,7 +913,7 @@ def test_assignment_complete_endpoint_does_not_require_final_evaluation_or_docum
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_min", "stud_complete_min@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_min", "stud_complete_min@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1071,7 +1071,7 @@ def test_assignment_close_early_endpoint_allows_in_scope_director_from_accepted(
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_close_early_ok", "stud_close_early_ok@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_close_early_ok", "stud_close_early_ok@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1103,7 +1103,7 @@ def test_assignment_close_early_endpoint_allows_in_scope_director_from_interrupt
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_close_early_interrupt", "stud_close_early_interrupt@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_close_early_interrupt", "stud_close_early_interrupt@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1133,7 +1133,7 @@ def test_assignment_close_early_endpoint_rejects_invalid_state():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_COMPLETED)
 
-    student, profile = _mk_student("stud_close_early_done", "stud_close_early_done@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_close_early_done", "stud_close_early_done@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1161,7 +1161,7 @@ def test_assignment_close_early_endpoint_requires_reason():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_close_early_reason", "stud_close_early_reason@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_close_early_reason", "stud_close_early_reason@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1187,7 +1187,7 @@ def test_assignment_close_early_endpoint_blocks_out_of_scope_director():
     company = _mk_company(course_a)
     internship = _mk_internship(course_a, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_close_early_scope", "stud_close_early_scope@aesilves.pt", profile_course=course_a)
+    student, profile = _mk_student("stud_close_early_scope", "stud_close_early_scope@escola.example", profile_course=course_a)
     enrollment = _mk_enrollment(profile, year, course_a)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1217,7 +1217,7 @@ def test_assignment_status_patch_rejects_completion_without_enough_approved_minu
     internship.required_total_minutes = 180
     internship.save(update_fields=["required_total_minutes"])
 
-    student, profile = _mk_student("stud9", "stud9@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud9", "stud9@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course, required_total_minutes=180)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1259,7 +1259,7 @@ def test_assignment_status_patch_completion_prefers_daily_log_over_legacy_timesh
     internship.required_total_minutes = 600
     internship.save(update_fields=["required_total_minutes"])
 
-    student, profile = _mk_student("stud_overlap", "stud_overlap@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_overlap", "stud_overlap@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course, required_total_minutes=600)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1306,7 +1306,7 @@ def test_assignment_status_patch_rejects_invalid_completion_transition():
     company = _mk_company(course)
     internship = _mk_internship(course, company)
 
-    student, profile = _mk_student("stud10", "stud10@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud10", "stud10@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1334,7 +1334,7 @@ def test_assignment_status_patch_rejects_invalid_transition():
     company = _mk_company(course)
     internship = _mk_internship(course, company)
 
-    student, profile = _mk_student("stud8", "stud8@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud8", "stud8@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1369,7 +1369,7 @@ def test_director_in_scope_can_complete_assignment_via_complete_endpoint():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_endpoint", "stud_complete_endpoint@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_endpoint", "stud_complete_endpoint@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1401,7 +1401,7 @@ def test_director_out_of_scope_cannot_complete_assignment_via_complete_endpoint(
     company = _mk_company(course_b)
     internship = _mk_internship(course_b, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_scope", "stud_complete_scope@aesilves.pt", profile_course=course_b)
+    student, profile = _mk_student("stud_complete_scope", "stud_complete_scope@escola.example", profile_course=course_b)
     enrollment = _mk_enrollment(profile, year, course_b)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1425,7 +1425,7 @@ def test_complete_endpoint_rejects_already_completed_assignment_with_conflict():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_COMPLETED)
 
-    student, profile = _mk_student("stud_complete_done", "stud_complete_done@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_done", "stud_complete_done@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1449,7 +1449,7 @@ def test_complete_endpoint_rejects_invalid_status_with_conflict():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_APPROVED)
 
-    student, profile = _mk_student("stud_complete_invalid", "stud_complete_invalid@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_invalid", "stud_complete_invalid@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1473,7 +1473,7 @@ def test_super_director_can_complete_assignment_via_complete_endpoint():
     company = _mk_company(course)
     internship = _mk_internship(course, company, status_value=Internship.STATUS_ACTIVE)
 
-    student, profile = _mk_student("stud_complete_super", "stud_complete_super@aesilves.pt", profile_course=course)
+    student, profile = _mk_student("stud_complete_super", "stud_complete_super@escola.example", profile_course=course)
     enrollment = _mk_enrollment(profile, year, course)
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -1507,7 +1507,7 @@ def test_assignment_status_patch_rejects_out_of_scope_user():
     company = _mk_company(course_a)
     internship = _mk_internship(course_a, company)
 
-    student, profile = _mk_student("stud9", "stud9@aesilves.pt", profile_course=course_a)
+    student, profile = _mk_student("stud9", "stud9@escola.example", profile_course=course_a)
     enrollment = _mk_enrollment(profile, year, course_a)
     assignment = InternshipAssignment.objects.create(internship=internship, enrollment=enrollment, proposed_by=scoped_director)
 
@@ -1534,7 +1534,7 @@ def test_assignment_status_patch_rejects_completed_for_out_of_scope_user():
     internship.required_total_minutes = 60
     internship.save(update_fields=["required_total_minutes"])
 
-    student, profile = _mk_student("stud11", "stud11@aesilves.pt", profile_course=course_a)
+    student, profile = _mk_student("stud11", "stud11@escola.example", profile_course=course_a)
     enrollment = _mk_enrollment(profile, year, course_a, required_total_minutes=60)
     assignment = InternshipAssignment.objects.create(
         internship=internship,

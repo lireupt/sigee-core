@@ -52,7 +52,7 @@ def _company_for_course(course, school_year):
 def _student_for_course(course, school_year, *, username="student-school-assignment"):
     student = User.objects.create_user(
         username=username,
-        email=f"{username}@aesilves.pt",
+        email=f"{username}@escola.example",
         role="student",
         password="pass",
     )
@@ -129,10 +129,10 @@ def test_super_director_creates_opportunity_only_without_student():
     school_year = _active_year()
     course = Course.objects.create(name="Informática", code="INF")
     company = _company_for_course(course, school_year)
-    location = CompanyLocation.objects.create(company=company, name="Portimão", city="Portimão")
+    location = CompanyLocation.objects.create(company=company, name="Cidade Exemplo", city="Cidade Exemplo")
     actor = User.objects.create_user(
         username="super-school-opportunity",
-        email="super-school-opportunity@aesilves.pt",
+        email="super-school-opportunity@escola.example",
         role="super_director",
         password="pass",
     )
@@ -167,7 +167,7 @@ def test_school_created_company_proposal_without_student_is_immediately_approved
     student = _student_for_course(course, school_year, username="student-approved-proposal")
     actor = User.objects.create_user(
         username="super-school-company-proposal",
-        email="super-school-company-proposal@aesilves.pt",
+        email="super-school-company-proposal@escola.example",
         role="super_director",
         password="pass",
     )
@@ -207,10 +207,10 @@ def test_super_director_creates_opportunity_and_assigns_student_in_one_call():
     course = Course.objects.create(name="Informática", code="INF")
     company = _company_for_course(course, school_year)
     student = _student_for_course(course, school_year)
-    location = CompanyLocation.objects.create(company=company, name="Portimão", city="Portimão")
+    location = CompanyLocation.objects.create(company=company, name="Cidade Exemplo", city="Cidade Exemplo")
     actor = User.objects.create_user(
         username="super-school-assignment",
-        email="super-school-assignment@aesilves.pt",
+        email="super-school-assignment@escola.example",
         role="super_director",
         password="pass",
     )
@@ -248,11 +248,11 @@ def test_super_director_can_create_assignment_for_parent_company_without_locatio
     school_year = _active_year()
     course = Course.objects.create(name="Informática", code="INF")
     company = _company_for_course(course, school_year)
-    CompanyLocation.objects.create(company=company, name="Portimão", city="Portimão")
+    CompanyLocation.objects.create(company=company, name="Cidade Exemplo", city="Cidade Exemplo")
     student = _student_for_course(course, school_year, username="student-parent-company")
     actor = User.objects.create_user(
         username="super-parent-company",
-        email="super-parent-company@aesilves.pt",
+        email="super-parent-company@escola.example",
         role="super_director",
         password="pass",
     )
@@ -300,10 +300,10 @@ def test_super_director_assigns_student_to_existing_school_opportunity():
     course = Course.objects.create(name="Informática", code="INF")
     company = _company_for_course(course, school_year)
     student = _student_for_course(course, school_year, username="student-later")
-    location = CompanyLocation.objects.create(company=company, name="Portimão", city="Portimão")
+    location = CompanyLocation.objects.create(company=company, name="Cidade Exemplo", city="Cidade Exemplo")
     actor = User.objects.create_user(
         username="super-school-later",
-        email="super-school-later@aesilves.pt",
+        email="super-school-later@escola.example",
         role="super_director",
         password="pass",
     )
@@ -342,7 +342,7 @@ def test_super_director_updates_existing_school_opportunity_before_assignment():
     student = _student_for_course(course, school_year, username="student-updated-opportunity")
     actor = User.objects.create_user(
         username="super-school-edit",
-        email="super-school-edit@aesilves.pt",
+        email="super-school-edit@escola.example",
         role="super_director",
         password="pass",
     )
@@ -401,7 +401,7 @@ def test_assign_student_promotes_legacy_draft_school_opportunity_to_active():
     student = _student_for_course(course, school_year, username="student-legacy-draft")
     actor = User.objects.create_user(
         username="super-legacy-draft",
-        email="super-legacy-draft@aesilves.pt",
+        email="super-legacy-draft@escola.example",
         role="super_director",
         password="pass",
     )
@@ -445,10 +445,10 @@ def test_multi_slot_school_opportunity_fills_blocks_and_frees_on_cancellation():
     school_year = _active_year()
     course = Course.objects.create(name="Informática", code="INF")
     company = _company_for_course(course, school_year)
-    location = CompanyLocation.objects.create(company=company, name="Silves", city="Silves")
+    location = CompanyLocation.objects.create(company=company, name="Cidade Exemplo", city="Cidade Exemplo")
     actor = User.objects.create_user(
         username="super-multi-slot",
-        email="super-multi-slot@aesilves.pt",
+        email="super-multi-slot@escola.example",
         role="super_director",
         password="pass",
     )
@@ -513,7 +513,7 @@ def test_assigning_student_to_non_school_internship_is_rejected():
     student = _student_for_course(course, school_year, username="student-company-internship")
     actor = User.objects.create_user(
         username="super-cross-source",
-        email="super-cross-source@aesilves.pt",
+        email="super-cross-source@escola.example",
         role="super_director",
         password="pass",
     )
@@ -548,7 +548,7 @@ def test_school_managed_assignment_rejects_student_from_other_course():
     student = _student_for_course(other_course, school_year, username="student-other-course")
     actor = User.objects.create_user(
         username="super-school-other-course",
-        email="super-school-other-course@aesilves.pt",
+        email="super-school-other-course@escola.example",
         role="super_director",
         password="pass",
     )
@@ -600,7 +600,7 @@ def test_school_managed_assignment_ignores_tutor_field_if_sent():
     course = Course.objects.create(name="Informática", code="INF")
     company = _company_for_course(course, school_year)
     student = _student_for_course(course, school_year)
-    location = CompanyLocation.objects.create(company=company, name="Portimão", city="Portimão")
+    location = CompanyLocation.objects.create(company=company, name="Cidade Exemplo", city="Cidade Exemplo")
     tutor_user = User.objects.create_user(
         username="tutor-noop",
         email="tutor-noop@example.com",
@@ -610,7 +610,7 @@ def test_school_managed_assignment_ignores_tutor_field_if_sent():
     CompanyTutor.objects.create(user=tutor_user, company=company, is_active=True, default_location=location)
     actor = User.objects.create_user(
         username="super-tutor-noop",
-        email="super-tutor-noop@aesilves.pt",
+        email="super-tutor-noop@escola.example",
         role="super_director",
         password="pass",
     )

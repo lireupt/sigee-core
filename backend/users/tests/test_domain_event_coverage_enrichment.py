@@ -24,7 +24,7 @@ def _mk_user(username: str, email: str, role: str) -> User:
 
 @pytest.mark.django_db
 def test_invite_accept_creates_domain_event():
-    actor = _mk_user("student_accept", "student_accept@aesilves.pt", "student")
+    actor = _mk_user("student_accept", "student_accept@escola.example", "student")
     course = Course.objects.create(name="TIS", code="TIS")
     Invite.objects.create(
         email=actor.email,
@@ -56,14 +56,14 @@ def test_invite_accept_creates_domain_event():
 @pytest.mark.django_db
 def test_invite_accept_failure_does_not_create_domain_event():
     Invite.objects.create(
-        email="expected@aesilves.pt",
+        email="expected@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
         token_hash=Invite.hash_token("tok-fail-evt"),
         expires_at=timezone.now() + timedelta(days=7),
     )
-    wrong_actor = _mk_user("student_wrong", "other@aesilves.pt", "student")
+    wrong_actor = _mk_user("student_wrong", "other@escola.example", "student")
     client = APIClient()
     client.force_authenticate(wrong_actor)
 
@@ -75,12 +75,12 @@ def test_invite_accept_failure_does_not_create_domain_event():
 
 @pytest.mark.django_db
 def test_invite_revoke_creates_domain_event():
-    director = _mk_user("dir_revoke_evt", "dir_revoke_evt@aesilves.pt", "director")
+    director = _mk_user("dir_revoke_evt", "dir_revoke_evt@escola.example", "director")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="GPSI", code="GPSI")
     DirectorCourse.objects.create(director=director_profile, course=course, is_active=True)
     invite = Invite.objects.create(
-        email="a12345@aesilves.pt",
+        email="a12345@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -109,12 +109,12 @@ def test_invite_revoke_creates_domain_event():
 
 @pytest.mark.django_db
 def test_invite_revoke_failure_does_not_create_domain_event():
-    director = _mk_user("dir_revoke_fail", "dir_revoke_fail@aesilves.pt", "director")
+    director = _mk_user("dir_revoke_fail", "dir_revoke_fail@escola.example", "director")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="ENG", code="ENG")
     DirectorCourse.objects.create(director=director_profile, course=course, is_active=True)
     invite = Invite.objects.create(
-        email="a99999@aesilves.pt",
+        email="a99999@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_REVOKED,
@@ -142,8 +142,8 @@ def test_company_validation_creates_domain_event():
         ends_on=date(2026, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("super_company_evt", "super_company_evt@aesilves.pt", "super_director")
-    director = _mk_user("dir_company_evt", "dir_company_evt@aesilves.pt", "director")
+    super_director = _mk_user("super_company_evt", "super_company_evt@escola.example", "super_director")
+    director = _mk_user("dir_company_evt", "dir_company_evt@escola.example", "director")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="TIS", code="TIS")
     DirectorCourse.objects.create(director=director_profile, course=course, school_year=year, is_active=True)
@@ -184,7 +184,7 @@ def test_company_validation_forbidden_does_not_create_domain_event():
         status=CompanyProfile.STATUS_PENDING,
         tipo_validacao="manual",
     )
-    student = _mk_user("student_forbidden", "student_forbidden@aesilves.pt", "student")
+    student = _mk_user("student_forbidden", "student_forbidden@escola.example", "student")
     client = APIClient()
     client.force_authenticate(student)
 

@@ -41,7 +41,7 @@ class UserSocialLoginTest(APITestCase):
         self.assertIn("access", resp.data)
 
     def test_me_returns_actual_role_even_for_superuser(self):
-        admin = User.objects.create_superuser(username="admin", email="admin@aesilves.pt", password="pass")
+        admin = User.objects.create_superuser(username="admin", email="admin@escola.example", password="pass")
         admin.role = "company"
         admin.first_name = "Ana"
         admin.last_name = "Silva"
@@ -71,7 +71,7 @@ class UserSocialLoginTest(APITestCase):
         )
         user = User.objects.create_user(
             username="supdual",
-            email="supdual@aesilves.pt",
+            email="supdual@escola.example",
             password="pass",
             role="super_director",
             first_name="Joana",
@@ -139,7 +139,7 @@ class UserSocialLoginTest(APITestCase):
         )
         user = User.objects.create_user(
             username="legacydir",
-            email="legacydir@aesilves.pt",
+            email="legacydir@escola.example",
             password="pass",
             role="director",
         )
@@ -176,7 +176,7 @@ class UserSocialLoginTest(APITestCase):
         )
         user = User.objects.create_user(
             username="legacycoursedir",
-            email="legacycoursedir@aesilves.pt",
+            email="legacycoursedir@escola.example",
             password="pass",
             role="course_director",
         )
@@ -211,7 +211,7 @@ class UserSocialLoginTest(APITestCase):
         )
         user = User.objects.create_user(
             username="prefdir",
-            email="prefdir@aesilves.pt",
+            email="prefdir@escola.example",
             password="pass",
             role="super_director",
             preferred_staff_context="director",
@@ -247,7 +247,7 @@ class UserSocialLoginTest(APITestCase):
         )
         user = User.objects.create_user(
             username="stalepref",
-            email="stalepref@aesilves.pt",
+            email="stalepref@escola.example",
             password="pass",
             role="super_director",
             preferred_staff_context="director",
@@ -282,7 +282,7 @@ class UserSocialLoginTest(APITestCase):
         )
         user = User.objects.create_user(
             username="switcher",
-            email="switcher@aesilves.pt",
+            email="switcher@escola.example",
             password="pass",
             role="super_director",
         )
@@ -317,7 +317,7 @@ class UserSocialLoginTest(APITestCase):
     def test_preferred_staff_context_endpoint_rejects_unauthorized_context(self):
         user = User.objects.create_user(
             username="justdirector",
-            email="justdirector@aesilves.pt",
+            email="justdirector@escola.example",
             password="pass",
             role="director",
         )

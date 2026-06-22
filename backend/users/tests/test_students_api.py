@@ -160,7 +160,7 @@ def test_students_list_exposes_and_filters_internship_status():
         title="Proposta pendente",
         description="Descricao",
         slots=3,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_APPROVED,
     )
     InternshipAssignment.objects.create(
@@ -182,7 +182,7 @@ def test_students_list_exposes_and_filters_internship_status():
         title="Atribuído",
         description="Descricao",
         slots=3,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         final_start_date=timezone.localdate() + timedelta(days=7),
     )
@@ -199,7 +199,7 @@ def test_students_list_exposes_and_filters_internship_status():
         title="Em curso",
         description="Descricao",
         slots=3,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         final_start_date=timezone.localdate() - timedelta(days=1),
     )
@@ -216,7 +216,7 @@ def test_students_list_exposes_and_filters_internship_status():
         title="Concluído",
         description="Descricao",
         slots=3,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_COMPLETED,
     )
     InternshipAssignment.objects.create(
@@ -259,7 +259,7 @@ def test_students_detail_returns_clean_display_name():
     )
     course = Course.objects.create(name="GPSI", code="GPSI")
     director = User.objects.create_user(username="dir_detail_name", email="dir_detail_name@example.com", role="director", password="pass")
-    student = User.objects.create_user(username="stud_detail_name", email="a10555@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud_detail_name", email="a10555@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, student_number="10555", curso=course.name, school_year=year.code)
     StudentDetails.objects.create(profile=profile, full_name="a10555 Soraia Rafaela", student_number="10555", curso=course.name)
     assignment = _assign_dc(director, course, year, class_group_code="A", curricular_year=2)
@@ -287,7 +287,7 @@ def test_normalize_student_names_dry_run_lists_without_mutating():
     course = Course.objects.create(name="GPSI", code="GPSI")
     student = User.objects.create_user(
         username="stud_command_name",
-        email="a10555@aesilves.pt",
+        email="a10555@escola.example",
         role="student",
         first_name="a10555",
         last_name="Soraia Rafaela",
@@ -300,7 +300,7 @@ def test_normalize_student_names_dry_run_lists_without_mutating():
 
     output = stdout.getvalue()
     assert "id=" in output
-    assert "a10555@aesilves.pt" in output
+    assert "a10555@escola.example" in output
     assert "a10555 Soraia Rafaela" in output
     assert "10555 Soraia Rafaela" in output
     assert "Soraia Rafaela" in output
@@ -324,7 +324,7 @@ def test_students_list_is_global_for_super_director_regardless_of_supervisor_mem
     course_b = Course.objects.create(name="MEC", code="MEC")
     super_director = User.objects.create_user(
         username="sup_students_scope",
-        email="sup_students_scope@aesilves.pt",
+        email="sup_students_scope@escola.example",
         role="super_director",
         password="pass",
     )
@@ -364,7 +364,7 @@ def test_dual_role_student_list_respects_selected_acting_context():
     course_other = Course.objects.create(name="MEC", code="MEC")
     user = User.objects.create_user(
         username="luisa_dual_students",
-        email="luisa_dual_students@aesilves.pt",
+        email="luisa_dual_students@escola.example",
         role="super_director",
         password="pass",
     )
@@ -423,7 +423,7 @@ def test_student_list_without_header_uses_valid_preferred_context_for_dual_role_
     course_other = Course.objects.create(name="MEC", code="MEC")
     user = User.objects.create_user(
         username="luisa_preferred_students",
-        email="luisa_preferred_students@aesilves.pt",
+        email="luisa_preferred_students@escola.example",
         role="super_director",
         preferred_staff_context="director",
         password="pass",
@@ -479,7 +479,7 @@ def test_student_detail_does_not_leak_invites_from_other_scopes():
     course_b = Course.objects.create(name="MEC", code="MEC")
     super_director = User.objects.create_user(
         username="sup_students_detail",
-        email="sup_students_detail@aesilves.pt",
+        email="sup_students_detail@escola.example",
         role="super_director",
         password="pass",
     )
@@ -540,7 +540,7 @@ def test_director_with_scope_can_update_student_nif():
     )
     course = Course.objects.create(name="GPSI", code="GPSI")
     director = User.objects.create_user(username="dir_update", email="dir_update@example.com", role="director", password="pass")
-    student = User.objects.create_user(username="stud_update", email="a10555@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud_update", email="a10555@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, student_number="10555", curso=course.name, school_year=year.code)
     StudentDetails.objects.create(profile=profile, full_name="a10555 Soraia Rafaela", student_number="10555", nif="", curso=course.name)
     assignment = _assign_dc(director, course, year, class_group_code="A", curricular_year=2)
@@ -578,7 +578,7 @@ def test_director_without_scope_cannot_update_student():
     course_a = Course.objects.create(name="GPSI", code="GPSI")
     course_b = Course.objects.create(name="MEC", code="MEC")
     director = User.objects.create_user(username="dir_no_scope", email="dir_no_scope@example.com", role="director", password="pass")
-    student = User.objects.create_user(username="stud_no_scope", email="a10556@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud_no_scope", email="a10556@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course_b, student_number="10556", curso=course_b.name, school_year=year.code)
     StudentDetails.objects.create(profile=profile, full_name="Aluno Fora", student_number="10556", nif="", curso=course_b.name)
     _assign_dc(director, course_a, year, class_group_code="A", curricular_year=2)
@@ -646,7 +646,7 @@ def test_students_list_marks_reassignment_and_exposes_remaining_workload():
         title="Estágio Interrompido",
         description="Descricao",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         required_total_minutes=600,
         start_date=timezone.localdate() - timedelta(days=10),
@@ -730,7 +730,7 @@ def test_student_detail_exposes_canonical_reassignment_context():
         title="Estágio de Continuação",
         description="Descricao",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         required_total_minutes=720,
         start_date=timezone.localdate() - timedelta(days=10),

@@ -57,7 +57,7 @@ def _mk_company(course, slug="base"):
 def _mk_director(course, school_year, slug="base"):
     user = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"director_{slug}@aesilves.pt",
+        email=f"director_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -76,7 +76,7 @@ def _mk_director(course, school_year, slug="base"):
 def _mk_super_director(course, school_year, slug="base"):
     user = User.objects.create_user(
         username=f"super_{slug}",
-        email=f"super_{slug}@aesilves.pt",
+        email=f"super_{slug}@escola.example",
         role="super_director",
         password="pass",
     )
@@ -89,7 +89,7 @@ def _mk_super_director(course, school_year, slug="base"):
 def _mk_student(course, school_year, slug="base"):
     user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Ana",
@@ -116,7 +116,7 @@ def _mk_internship(course, company, school_year):
         title=f"Estágio {course.code}",
         description="Descrição",
         slots=2,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_APPROVED,
         start_date=timezone.now().date() - timedelta(days=1),
         end_date=timezone.now().date() + timedelta(days=30),
@@ -250,7 +250,7 @@ def test_company_evaluation_creates_notifications_for_student_and_scope_managers
         title="Estágio Eval",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=timezone.localdate() - timedelta(days=10),
         end_date=timezone.localdate() + timedelta(days=10),

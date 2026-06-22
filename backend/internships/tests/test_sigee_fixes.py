@@ -99,7 +99,7 @@ def _build_assignment(course, company, school_year, director):
     )
     student_user = User.objects.create_user(
         username="stud_fix",
-        email="a12345@aesilves.pt",
+        email="a12345@escola.example",
         role="student",
         password="pass",
     )

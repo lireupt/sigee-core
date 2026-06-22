@@ -48,8 +48,8 @@ def _mk_company(email: str, nif: str) -> CompanyProfile:
 def test_unique_active_assignment_per_enrollment_blocks_second_accepted():
     year = _mk_school_year("2025/2026", SchoolYear.STATUS_ACTIVE)
     course = Course.objects.create(name="TIS", code="TIS")
-    director = User.objects.create_user(username="dirc", email="dirc@aesilves.pt", role="director", password="pass")
-    student = User.objects.create_user(username="studc", email="studc@aesilves.pt", role="student", password="pass")
+    director = User.objects.create_user(username="dirc", email="dirc@escola.example", role="director", password="pass")
+    student = User.objects.create_user(username="studc", email="studc@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(student_profile=profile, school_year=year, course=course)
     company = _mk_company("compc@company.com", "555555555")
@@ -75,8 +75,8 @@ def test_unique_active_assignment_per_enrollment_blocks_second_accepted():
 def test_unique_active_assignment_per_enrollment_allows_non_active_states():
     year = _mk_school_year("2025/2026", SchoolYear.STATUS_ACTIVE)
     course = Course.objects.create(name="ENG", code="ENG")
-    director = User.objects.create_user(username="dird", email="dird@aesilves.pt", role="director", password="pass")
-    student = User.objects.create_user(username="studd", email="studd@aesilves.pt", role="student", password="pass")
+    director = User.objects.create_user(username="dird", email="dird@escola.example", role="director", password="pass")
+    student = User.objects.create_user(username="studd", email="studd@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(student_profile=profile, school_year=year, course=course)
     company = _mk_company("compd@company.com", "666666666")
@@ -100,7 +100,7 @@ def test_unique_active_assignment_per_enrollment_allows_non_active_states():
 def test_assign_blocked_for_closed_school_year():
     closed_year = _mk_school_year("2025/2026", SchoolYear.STATUS_CLOSED)
     course = Course.objects.create(name="MEC", code="MEC")
-    director = User.objects.create_user(username="dirx", email="dirx@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dirx", email="dirx@escola.example", role="director", password="pass")
     DirectorProfile.objects.create(user=director)
     assign_director_to_course(
         director,
@@ -109,7 +109,7 @@ def test_assign_blocked_for_closed_school_year():
         curricular_year=2,
         class_group_code=f"2A-{course.code}",
     )
-    student = User.objects.create_user(username="studx", email="studx@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="studx", email="studx@escola.example", role="student", password="pass")
     StudentProfile.objects.create(user=student, course=course, curso=course.name)
     company = _mk_company("compx@company.com", "777777777")
     CompanyCourse.objects.create(company=company, course=course, is_active=True)
@@ -136,8 +136,8 @@ def test_assign_blocked_for_closed_school_year():
 def test_timesheet_create_blocked_for_closed_school_year():
     closed_year = _mk_school_year("2025/2026", SchoolYear.STATUS_CLOSED)
     course = Course.objects.create(name="ARC", code="ARC")
-    director = User.objects.create_user(username="diry", email="diry@aesilves.pt", role="director", password="pass")
-    student = User.objects.create_user(username="study", email="study@aesilves.pt", role="student", password="pass")
+    director = User.objects.create_user(username="diry", email="diry@escola.example", role="director", password="pass")
+    student = User.objects.create_user(username="study", email="study@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(student_profile=profile, school_year=closed_year, course=course)
     company = _mk_company("compy@company.com", "888888888")
@@ -178,7 +178,7 @@ def test_timesheet_create_blocked_for_closed_school_year():
 def test_timesheet_create_requires_accepted_assignment():
     year = _mk_school_year("2025/2026", SchoolYear.STATUS_ACTIVE)
     course = Course.objects.create(name="TIM", code="TIM")
-    student = User.objects.create_user(username="studz", email="studz@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="studz", email="studz@escola.example", role="student", password="pass")
     StudentProfile.objects.create(user=student, course=course, curso=course.name)
     company = _mk_company("compz@company.com", "999999999")
     internship = Internship.objects.create(
@@ -212,8 +212,8 @@ def test_timesheet_create_requires_accepted_assignment():
 def test_timesheet_update_blocked_without_accepted_assignment():
     year = _mk_school_year("2025/2026", SchoolYear.STATUS_ACTIVE)
     course = Course.objects.create(name="UPD", code="UPD")
-    director = User.objects.create_user(username="diru", email="diru@aesilves.pt", role="director", password="pass")
-    student = User.objects.create_user(username="studu", email="studu@aesilves.pt", role="student", password="pass")
+    director = User.objects.create_user(username="diru", email="diru@escola.example", role="director", password="pass")
+    student = User.objects.create_user(username="studu", email="studu@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(student_profile=profile, school_year=year, course=course)
     company = _mk_company("compu@company.com", "121212121")

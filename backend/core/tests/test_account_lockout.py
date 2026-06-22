@@ -270,13 +270,13 @@ def test_google_oauth_is_not_account_locked(mock_verify):
     sign-in for the same email must still work (provided Google has
     authenticated them). Lockout applies only to the password endpoints.
     """
-    _make_company("googler@aesilves.pt", password="Whatever-Pass1!")
+    _make_company("googler@escola.example", password="Whatever-Pass1!")
     # Burn the password lockout for this email.
     for _ in range(3):
-        register_failed_attempt("googler@aesilves.pt")
-    assert is_locked_out("googler@aesilves.pt")
+        register_failed_attempt("googler@escola.example")
+    assert is_locked_out("googler@escola.example")
 
-    mock_verify.return_value = {"raw": {"email": "googler@aesilves.pt", "email_verified": True, "hd": "aesilves.pt"}}
+    mock_verify.return_value = {"raw": {"email": "googler@escola.example", "email_verified": True, "hd": "escola.example"}}
     client = APIClient()
     resp = client.post(GOOGLE_LOGIN, {"id_token": "fake"}, format="json")
     # Either 200 (login) or 403 (role mismatch) — but never 401 from lockout.

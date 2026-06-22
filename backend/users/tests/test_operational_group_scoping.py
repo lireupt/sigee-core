@@ -129,7 +129,7 @@ def _mk_class_group(course, school_year, curricular_year, code):
 def _mk_enrollment(course, school_year, slug, curricular_year, class_group_code=None, class_group_ref=None):
     user = User.objects.create_user(
         username=f"student_scope_{slug}",
-        email=f"student_scope_{slug}@aesilves.pt",
+        email=f"student_scope_{slug}@escola.example",
         password="pass",
         role="student",
     )
@@ -158,12 +158,12 @@ def test_super_director_without_groups_still_has_global_scope():
     )
     super_director = User.objects.create_user(
         username="sup_empty",
-        email="sup_empty@aesilves.pt",
+        email="sup_empty@escola.example",
         password="pass",
         role="super_director",
     )
     course = Course.objects.create(name="TGPSI", code="GPSI")
-    student = User.objects.create_user(username="stu_empty", email="a90001@aesilves.pt", password="pass", role="student")
+    student = User.objects.create_user(username="stu_empty", email="a90001@escola.example", password="pass", role="student")
     profile = StudentProfile.objects.create(user=student, course=course)
     StudentEnrollment.objects.create(student_profile=profile, school_year=school_year, course=course)
 
@@ -190,7 +190,7 @@ def test_super_director_sees_all_operational_endpoints_globally():
     )
     super_director = User.objects.create_user(
         username="sup_scope",
-        email="sup_scope@aesilves.pt",
+        email="sup_scope@escola.example",
         password="pass",
         role="super_director",
     )
@@ -212,8 +212,8 @@ def test_super_director_sees_all_operational_endpoints_globally():
     CompanyCourse.objects.create(company=company, course=course_a, is_active=True)
     CompanyCourse.objects.create(company=company, course=course_b, is_active=True)
 
-    student_a = User.objects.create_user(username="stu_scope_a", email="a91001@aesilves.pt", password="pass", role="student")
-    student_b = User.objects.create_user(username="stu_scope_b", email="a91002@aesilves.pt", password="pass", role="student")
+    student_a = User.objects.create_user(username="stu_scope_a", email="a91001@escola.example", password="pass", role="student")
+    student_b = User.objects.create_user(username="stu_scope_b", email="a91002@escola.example", password="pass", role="student")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a)
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b)
     enrollment_a = StudentEnrollment.objects.create(student_profile=profile_a, school_year=school_year, course=course_a)
@@ -304,7 +304,7 @@ def test_director_group_scope_is_used_when_available():
         ends_on=date(2026, 7, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    director = User.objects.create_user(username="dir_scope", email="dir_scope@aesilves.pt", password="pass", role="director")
+    director = User.objects.create_user(username="dir_scope", email="dir_scope@escola.example", password="pass", role="director")
     DirectorProfile.objects.create(user=director)
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
@@ -314,8 +314,8 @@ def test_director_group_scope_is_used_when_available():
     # there so the strict per-class scope returns it. enrollment_b stays
     # outside the director's class scope.
     class_group_a = ClassGroup.objects.get(course=course_a, school_year=school_year, turma__code=f"A-{course_a.code}-{director.username}")
-    student_a = User.objects.create_user(username="stu_dir_a", email="a92001@aesilves.pt", password="pass", role="student")
-    student_b = User.objects.create_user(username="stu_dir_b", email="a92002@aesilves.pt", password="pass", role="student")
+    student_a = User.objects.create_user(username="stu_dir_a", email="a92001@escola.example", password="pass", role="student")
+    student_b = User.objects.create_user(username="stu_dir_b", email="a92002@escola.example", password="pass", role="student")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a)
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b)
     StudentEnrollment.objects.create(
@@ -365,7 +365,7 @@ def test_director_group_scope_is_permanent_across_school_years():
     )
     director = User.objects.create_user(
         username="dir_year_scope",
-        email="dir_year_scope@aesilves.pt",
+        email="dir_year_scope@escola.example",
         password="pass",
         role="director",
     )
@@ -390,7 +390,7 @@ def test_permission_helpers_follow_group_first_director_resolution():
     )
     director = User.objects.create_user(
         username="dir_perm_scope",
-        email="dir_perm_scope@aesilves.pt",
+        email="dir_perm_scope@escola.example",
         password="pass",
         role="director",
     )
@@ -422,14 +422,14 @@ def test_super_director_group_scope_unions_multiple_courses():
     )
     super_director = User.objects.create_user(
         username="sup_union",
-        email="sup_union@aesilves.pt",
+        email="sup_union@escola.example",
         password="pass",
         role="super_director",
     )
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
     course_c = Course.objects.create(name="C", code="C")
-    director = User.objects.create_user(username="dir_union", email="dir_union@aesilves.pt", password="pass", role="director")
+    director = User.objects.create_user(username="dir_union", email="dir_union@escola.example", password="pass", role="director")
 
     _mk_group("Coord A", year, super_director=super_director, directors=[director], courses=[course_a])
     _mk_group("Coord B", year, super_director=super_director, directors=[director], courses=[course_b])
@@ -450,11 +450,11 @@ def test_director_can_belong_to_multiple_groups_without_duplicate_listing():
     )
     super_director = User.objects.create_user(
         username="sup_dirs",
-        email="sup_dirs@aesilves.pt",
+        email="sup_dirs@escola.example",
         password="pass",
         role="super_director",
     )
-    director = User.objects.create_user(username="dir_multi", email="dir_multi@aesilves.pt", password="pass", role="director")
+    director = User.objects.create_user(username="dir_multi", email="dir_multi@escola.example", password="pass", role="director")
     DirectorProfile.objects.create(user=director)
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
@@ -475,7 +475,7 @@ def test_dual_responsibility_user_can_switch_backend_scope_with_valid_acting_con
     course_director = Course.objects.create(name="GPSI", code="GPSI")
     user = User.objects.create_user(
         username="dual_scope",
-        email="dual_scope@aesilves.pt",
+        email="dual_scope@escola.example",
         password="pass",
         role="super_director",
     )
@@ -528,13 +528,13 @@ def test_dual_responsibility_user_can_switch_backend_scope_with_valid_acting_con
 
     student_super = User.objects.create_user(
         username="stu_super",
-        email="a93001@aesilves.pt",
+        email="a93001@escola.example",
         password="pass",
         role="student",
     )
     student_director = User.objects.create_user(
         username="stu_director",
-        email="a93002@aesilves.pt",
+        email="a93002@escola.example",
         password="pass",
         role="student",
     )
@@ -640,7 +640,7 @@ def test_invalid_acting_context_header_falls_back_to_legacy_scope_without_escala
     course = Course.objects.create(name="Turismo", code="TUR")
     user = User.objects.create_user(
         username="sup_fallback",
-        email="sup_fallback@aesilves.pt",
+        email="sup_fallback@escola.example",
         password="pass",
         role="super_director",
     )
@@ -689,7 +689,7 @@ def test_dual_responsibility_timesheets_follow_selected_acting_context_without_u
     course_director = Course.objects.create(name="GPSI", code="GPSI")
     user = User.objects.create_user(
         username="dual_timesheets",
-        email="dual_timesheets@aesilves.pt",
+        email="dual_timesheets@escola.example",
         password="pass",
         role="super_director",
     )
@@ -718,8 +718,8 @@ def test_dual_responsibility_timesheets_follow_selected_acting_context_without_u
     CompanyCourse.objects.create(company=company, course=course_super, is_active=True)
     CompanyCourse.objects.create(company=company, course=course_director, is_active=True)
 
-    student_super = User.objects.create_user(username="stu_ts_super", email="a93003@aesilves.pt", password="pass", role="student")
-    student_director = User.objects.create_user(username="stu_ts_dir", email="a93004@aesilves.pt", password="pass", role="student")
+    student_super = User.objects.create_user(username="stu_ts_super", email="a93003@escola.example", password="pass", role="student")
+    student_director = User.objects.create_user(username="stu_ts_dir", email="a93004@escola.example", password="pass", role="student")
     profile_super = StudentProfile.objects.create(user=student_super, course=course_super)
     profile_director = StudentProfile.objects.create(user=student_director, course=course_director)
     enrollment_super = StudentEnrollment.objects.create(student_profile=profile_super, school_year=school_year, course=course_super)
@@ -808,7 +808,7 @@ def test_director_cannot_access_super_director_endpoint_with_forged_header():
     )
     director = User.objects.create_user(
         username="dir_no_escalate",
-        email="dir_no_escalate@aesilves.pt",
+        email="dir_no_escalate@escola.example",
         password="pass",
         role="director",
     )
@@ -840,7 +840,7 @@ def test_empty_course_curricular_year_scope_allows_director_all_years_of_schooli
     )
     director = User.objects.create_user(
         username="dir_all_schooling_years",
-        email="dir_all_schooling_years@aesilves.pt",
+        email="dir_all_schooling_years@escola.example",
         password="pass",
         role="director",
     )
@@ -876,7 +876,7 @@ def test_director_curricular_year_scope_with_single_year_allows_only_that_year()
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     director = User.objects.create_user(
         username="dir_second_year_only",
-        email="dir_second_year_only@aesilves.pt",
+        email="dir_second_year_only@escola.example",
         password="pass",
         role="director",
     )
@@ -914,7 +914,7 @@ def test_director_curricular_year_scope_with_multiple_years_allows_only_those_ye
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     director = User.objects.create_user(
         username="dir_first_second_year",
-        email="dir_first_second_year@aesilves.pt",
+        email="dir_first_second_year@escola.example",
         password="pass",
         role="director",
     )
@@ -946,7 +946,7 @@ def test_super_director_keeps_course_wide_access_even_when_course_has_curricular
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     super_director = User.objects.create_user(
         username="sup_course_wide_schooling_years",
-        email="sup_course_wide_schooling_years@aesilves.pt",
+        email="sup_course_wide_schooling_years@escola.example",
         password="pass",
         role="super_director",
     )
@@ -975,7 +975,7 @@ def test_explicit_course_year_assignment_limits_director_to_assigned_year():
     )
     director = User.objects.create_user(
         username="dir_explicit_first",
-        email="dir_explicit_first@aesilves.pt",
+        email="dir_explicit_first@escola.example",
         password="pass",
         role="director",
     )
@@ -1005,13 +1005,13 @@ def test_explicit_course_year_assignments_split_different_directors():
     )
     first_director = User.objects.create_user(
         username="dir_explicit_y1",
-        email="dir_explicit_y1@aesilves.pt",
+        email="dir_explicit_y1@escola.example",
         password="pass",
         role="director",
     )
     second_director = User.objects.create_user(
         username="dir_explicit_y2",
-        email="dir_explicit_y2@aesilves.pt",
+        email="dir_explicit_y2@escola.example",
         password="pass",
         role="director",
     )
@@ -1050,13 +1050,13 @@ def test_explicit_class_group_assignments_split_same_curricular_year_directors()
     )
     first_director = User.objects.create_user(
         username="dir_class_a",
-        email="dir_class_a@aesilves.pt",
+        email="dir_class_a@escola.example",
         password="pass",
         role="director",
     )
     second_director = User.objects.create_user(
         username="dir_class_b",
-        email="dir_class_b@aesilves.pt",
+        email="dir_class_b@escola.example",
         password="pass",
         role="director",
     )
@@ -1093,13 +1093,13 @@ def test_director_membership_without_explicit_assignment_does_not_inherit_other_
     )
     assigned_director = User.objects.create_user(
         username="dir_assigned_scope",
-        email="dir_assigned_scope@aesilves.pt",
+        email="dir_assigned_scope@escola.example",
         password="pass",
         role="director",
     )
     unassigned_director = User.objects.create_user(
         username="dir_unassigned_scope",
-        email="dir_unassigned_scope@aesilves.pt",
+        email="dir_unassigned_scope@escola.example",
         password="pass",
         role="director",
     )

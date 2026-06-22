@@ -35,7 +35,7 @@ def _mk_file(name: str = "template.pdf"):
 
 @pytest.mark.django_db
 def test_director_can_list_document_templates_but_cannot_create_or_update():
-    director = _mk_user("director_docs", "director_docs@aesilves.pt", "director")
+    director = _mk_user("director_docs", "director_docs@escola.example", "director")
     template = DocumentTemplate.objects.create(
         code="report",
         name="Report",
@@ -72,7 +72,7 @@ def test_director_can_list_document_templates_but_cannot_create_or_update():
 
 @pytest.mark.django_db
 def test_super_director_can_create_and_patch_document_template():
-    super_director = _mk_user("super_docs", "super_docs@aesilves.pt", "super_director")
+    super_director = _mk_user("super_docs", "super_docs@escola.example", "super_director")
     course = Course.objects.create(name="TGPSI", code="GPSI")
     school_year = _mk_school_year("2030/2031", status_value=SchoolYear.STATUS_ACTIVE)
 
@@ -117,7 +117,7 @@ def test_super_director_can_create_and_patch_document_template():
 
 @pytest.mark.django_db
 def test_document_templates_filter_course_and_school_year_include_globals():
-    super_director = _mk_user("super_filter_docs", "super_filter_docs@aesilves.pt", "super_director")
+    super_director = _mk_user("super_filter_docs", "super_filter_docs@escola.example", "super_director")
     target_course = Course.objects.create(name="Turismo", code="TUR")
     other_course = Course.objects.create(name="Eletronica", code="ELE")
     target_year = _mk_school_year("2031/2032", status_value=SchoolYear.STATUS_ACTIVE)
@@ -180,8 +180,8 @@ def test_document_templates_filter_course_and_school_year_include_globals():
 
 @pytest.mark.django_db
 def test_document_templates_is_active_filter_and_other_roles_are_blocked():
-    admin = _mk_user("platform_docs", "platform_docs@aesilves.pt", "platform_admin", is_staff=True)
-    student = _mk_user("student_docs", "student_docs@aesilves.pt", "student")
+    admin = _mk_user("platform_docs", "platform_docs@escola.example", "platform_admin", is_staff=True)
+    student = _mk_user("student_docs", "student_docs@escola.example", "student")
     active_template = DocumentTemplate.objects.create(
         code="active",
         name="Active",

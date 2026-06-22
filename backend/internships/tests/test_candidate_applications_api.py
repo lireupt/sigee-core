@@ -52,7 +52,7 @@ def _mk_company(course, slug="base"):
 def _mk_director(course, slug="base"):
     user = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"director_{slug}@aesilves.pt",
+        email=f"director_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -75,7 +75,7 @@ def _mk_director(course, slug="base"):
 def _mk_student(course, school_year, slug="base"):
     user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"a{10000 + len(slug)}@aesilves.pt",
+        email=f"a{10000 + len(slug)}@escola.example",
         role="student",
         password="pass",
     )
@@ -105,7 +105,7 @@ def _mk_internship(course, company, status_value=Internship.STATUS_APPROVED):
         title=f"Estágio {course.code}",
         description="Descrição",
         slots=2,
-        location="Silves",
+        location="Cidade Exemplo",
         status=status_value,
         start_date=timezone.now().date() - timedelta(days=1),
         end_date=timezone.now().date() + timedelta(days=30),

@@ -101,7 +101,7 @@ def _mk_assignment_scope(*, slug: str, course: Course, school_year: SchoolYear, 
     today = timezone.localdate()
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -124,7 +124,7 @@ def _mk_assignment_scope(*, slug: str, course: Course, school_year: SchoolYear, 
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_ACTIVE if status_value != InternshipAssignment.STATUS_COMPLETED else Internship.STATUS_COMPLETED,
         start_date=today - timedelta(days=10),
@@ -187,7 +187,7 @@ def test_director_can_fetch_completion_checklist_for_in_scope_assignment():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TGPSI", code="GPSI")
-    director = User.objects.create_user(username="dir_check_1", email="dir_check_1@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_1", email="dir_check_1@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="check1", course=course, school_year=school_year, director=director)
 
@@ -218,8 +218,8 @@ def test_director_out_of_scope_gets_404_on_completion_checklist():
     )
     course_a = Course.objects.create(name="TGPSI", code="GPSI")
     course_b = Course.objects.create(name="Turismo", code="TUR")
-    director_a = User.objects.create_user(username="dir_check_a", email="dir_check_a@aesilves.pt", role="director", password="pass")
-    director_b = User.objects.create_user(username="dir_check_b", email="dir_check_b@aesilves.pt", role="director", password="pass")
+    director_a = User.objects.create_user(username="dir_check_a", email="dir_check_a@escola.example", role="director", password="pass")
+    director_b = User.objects.create_user(username="dir_check_b", email="dir_check_b@escola.example", role="director", password="pass")
     _link_user_to_course(director_a, school_year, course_a)
     _link_user_to_course(director_b, school_year, course_b)
     assignment_b = _mk_assignment_scope(slug="check2", course=course_b, school_year=school_year, director=director_b)
@@ -240,7 +240,7 @@ def test_completed_assignment_returns_stable_completion_checklist_response():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informática", code="INF")
-    director = User.objects.create_user(username="dir_check_done", email="dir_check_done@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_done", email="dir_check_done@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(
         slug="check3",
@@ -276,7 +276,7 @@ def test_closed_early_assignment_is_reflected_as_final_state_in_checklist():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informática", code="INF")
-    director = User.objects.create_user(username="dir_check_closed_early", email="dir_check_closed_early@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_closed_early", email="dir_check_closed_early@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(
         slug="check_closed_early",
@@ -310,7 +310,7 @@ def test_completion_checklist_is_informational_even_with_pending_areas():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Gestão", code="GST")
-    director = User.objects.create_user(username="dir_check_pending", email="dir_check_pending@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_pending", email="dir_check_pending@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="check4", course=course, school_year=school_year, director=director)
 
@@ -357,7 +357,7 @@ def test_completion_checklist_marks_ready_assignment_as_completable_even_without
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Eletrónica", code="ELT")
-    director = User.objects.create_user(username="dir_check_ready", email="dir_check_ready@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_ready", email="dir_check_ready@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="check6", course=course, school_year=school_year, director=director)
     _approve_all_expected_days(assignment)
@@ -383,7 +383,7 @@ def test_completing_assignment_notifies_company_about_pending_final_evaluation()
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Eletrónica Notificações", code="ELTN")
-    director = User.objects.create_user(username="dir_final_pending", email="dir_final_pending@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_final_pending", email="dir_final_pending@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="final_pending", course=course, school_year=school_year, director=director)
     _approve_all_expected_days(assignment)
@@ -422,7 +422,7 @@ def test_completion_checklist_reports_missing_and_present_required_documents():
     )
     course = Course.objects.create(name="Multimédia", code="MM")
     other_course = Course.objects.create(name="Turismo", code="TUR")
-    director = User.objects.create_user(username="dir_check_docs", email="dir_check_docs@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_docs", email="dir_check_docs@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="check_docs", course=course, school_year=school_year, director=director)
     _approve_all_expected_days(assignment)
@@ -519,7 +519,7 @@ def test_completion_checklist_marks_documents_ok_when_all_required_are_present()
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Comércio", code="COM")
-    director = User.objects.create_user(username="dir_check_docs_ok", email="dir_check_docs_ok@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_docs_ok", email="dir_check_docs_ok@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="check_docs_ok", course=course, school_year=school_year, director=director)
     _approve_all_expected_days(assignment)
@@ -564,7 +564,7 @@ def test_student_can_fetch_own_completion_checklist_but_company_is_blocked():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Design", code="DSG")
-    director = User.objects.create_user(username="dir_check_roles", email="dir_check_roles@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_check_roles", email="dir_check_roles@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="check5", course=course, school_year=school_year, director=director)
 
@@ -596,7 +596,7 @@ def test_director_assignment_overview_groups_visible_assignments_by_checklist_st
         ends_on=date(2050, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    director = User.objects.create_user(username="dir_overview", email="dir_overview@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_overview", email="dir_overview@escola.example", role="director", password="pass")
     ready_course = Course.objects.create(name="Ready", code="RDY")
     logs_course = Course.objects.create(name="Logs", code="LOG")
     exceptions_course = Course.objects.create(name="Exceptions", code="EXC")
@@ -699,7 +699,7 @@ def test_director_assignment_overview_limits_and_orders_recently_completed():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Recentes", code="REC")
-    director = User.objects.create_user(username="dir_overview_recent", email="dir_overview_recent@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_overview_recent", email="dir_overview_recent@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     base_time = timezone.now() - timedelta(days=20)
     assignments = []

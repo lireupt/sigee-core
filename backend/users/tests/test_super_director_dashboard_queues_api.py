@@ -43,9 +43,9 @@ def test_super_director_dashboard_queues_requires_super_director_role():
         ends_on=date(2026, 7, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_dash", "sup_dash@aesilves.pt", "super_director")
-    director = _mk_user("dir_dash", "dir_dash@aesilves.pt", "director")
-    platform_admin = _mk_user("pa_dash", "pa_dash@aesilves.pt", "platform_admin")
+    super_director = _mk_user("sup_dash", "sup_dash@escola.example", "super_director")
+    director = _mk_user("dir_dash", "dir_dash@escola.example", "director")
+    platform_admin = _mk_user("pa_dash", "pa_dash@escola.example", "platform_admin")
 
     client = APIClient()
 
@@ -70,12 +70,12 @@ def test_super_director_dashboard_queues_returns_unassigned_students_and_pending
         ends_on=date(2026, 7, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_data", "sup_data@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_data", "sup_data@escola.example", "super_director")
     course = Course.objects.create(name="TGPSI", code="GPSI")
     _link_super_director_to_course(super_director, school_year, course)
 
-    student_unassigned = _mk_user("stu_unassigned", "a50001@aesilves.pt", "student")
-    student_assigned = _mk_user("stu_assigned", "a50002@aesilves.pt", "student")
+    student_unassigned = _mk_user("stu_unassigned", "a50001@escola.example", "student")
+    student_assigned = _mk_user("stu_assigned", "a50002@escola.example", "student")
     profile_unassigned = StudentProfile.objects.create(user=student_unassigned, course=course)
     profile_assigned = StudentProfile.objects.create(user=student_assigned, course=course)
     enrollment_unassigned = StudentEnrollment.objects.create(

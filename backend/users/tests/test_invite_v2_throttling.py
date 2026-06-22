@@ -17,13 +17,13 @@ from users.models import DirectorProfile, Invite, SchoolYear, User
 def test_invite_resend_throttled_after_limit(_send_email, throttle_cache, settings):
     director = User.objects.create_user(
         username="dir_thr",
-        email="dir_thr@aesilves.pt",
+        email="dir_thr@escola.example",
         role="director",
         password="pass",
     )
     DirectorProfile.objects.create(user=director)
     invite = Invite.objects.create(
-        email="a11111@aesilves.pt",
+        email="a11111@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -72,7 +72,7 @@ def test_invite_resend_throttled_after_limit(_send_email, throttle_cache, settin
 def test_invite_throttling_does_not_affect_context_endpoint(throttle_cache, settings):
     director = User.objects.create_user(
         username="dir_ctx_thr",
-        email="dir_ctx_thr@aesilves.pt",
+        email="dir_ctx_thr@escola.example",
         role="director",
         password="pass",
     )

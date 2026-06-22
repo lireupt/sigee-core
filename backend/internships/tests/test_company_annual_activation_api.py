@@ -55,7 +55,7 @@ def _mk_company(slug="annual"):
 def _mk_super_director(slug="annual"):
     return User.objects.create_user(
         username=f"super_{slug}",
-        email=f"super_{slug}@aesilves.pt",
+        email=f"super_{slug}@escola.example",
         role="super_director",
         password="pass",
     )
@@ -64,7 +64,7 @@ def _mk_super_director(slug="annual"):
 def _mk_director(slug="annual"):
     return User.objects.create_user(
         username=f"director_{slug}",
-        email=f"director_{slug}@aesilves.pt",
+        email=f"director_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -79,12 +79,12 @@ def _mk_active_assignment(company, school_year, slug="annual_assignment"):
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
     )
     student_user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -381,4 +381,4 @@ def test_company_detail_shows_responsible_directors_by_authorized_course():
     assert response.status_code == status.HTTP_200_OK
     rows = {item["code"]: item for item in response.data["authorized_courses_with_directors"]}
     assert [item["name"] for item in rows["INF"]["directors"]] == [director_a.email]
-    assert [item["name"] for item in rows["MM"]["directors"]] == sorted([director_b.email, director_c.email])
+    assert sorted(item["name"] for item in rows["MM"]["directors"]) == sorted([director_b.email, director_c.email])

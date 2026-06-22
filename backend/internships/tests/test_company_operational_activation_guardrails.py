@@ -43,7 +43,7 @@ def _payload(course_id):
         "title": "Estágio anual",
         "description": "Descrição",
         "slots": 1,
-        "location": "Silves",
+        "location": "Cidade Exemplo",
         "suggested_weekdays": ["mon", "tue", "wed"],
         "suggested_time_start": "09:00",
         "suggested_time_end": "17:00",
@@ -205,7 +205,7 @@ def test_company_cannot_create_internship_after_super_director_deactivates_activ
     course = Course.objects.create(name="ATV", code="ATV")
     admin = User.objects.create_user(
         username="super_deactivate_guardrail",
-        email="super_deactivate_guardrail@aesilves.pt",
+        email="super_deactivate_guardrail@escola.example",
         role="super_director",
         password="pass",
     )

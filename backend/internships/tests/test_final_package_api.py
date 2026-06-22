@@ -39,7 +39,7 @@ def _active_year():
 def test_student_can_download_final_package_zip_with_manifest_and_validated_files():
     school_year = _active_year()
     course = Course.objects.create(name="Informatica", code="INFZIP")
-    director = User.objects.create_user(username="dir_zip_1", email="dir_zip_1@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_zip_1", email="dir_zip_1@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="zip1", course=course, school_year=school_year, director=director)
     _mark_assignment_completed(assignment)
@@ -107,7 +107,7 @@ def test_student_can_download_final_package_zip_with_manifest_and_validated_file
 def test_final_package_blocks_active_assignment():
     school_year = _active_year()
     course = Course.objects.create(name="Gestao", code="GSTZIP")
-    director = User.objects.create_user(username="dir_zip_2", email="dir_zip_2@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_zip_2", email="dir_zip_2@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="zip2", course=course, school_year=school_year, director=director)
 
@@ -122,7 +122,7 @@ def test_final_package_blocks_active_assignment():
 def test_final_package_blocks_student_from_other_assignment():
     school_year = _active_year()
     course = Course.objects.create(name="Multimedia", code="MMZIP")
-    director = User.objects.create_user(username="dir_zip_3", email="dir_zip_3@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_zip_3", email="dir_zip_3@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="zip3", course=course, school_year=school_year, director=director)
     other_assignment = _mk_assignment_scope(slug="zip4", course=course, school_year=school_year, director=director)
@@ -139,7 +139,7 @@ def test_final_package_blocks_student_from_other_assignment():
 def test_director_in_scope_can_download_final_package_but_company_cannot():
     school_year = _active_year()
     course = Course.objects.create(name="Design", code="DSGZIP")
-    director = User.objects.create_user(username="dir_zip_4", email="dir_zip_4@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_zip_4", email="dir_zip_4@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="zip5", course=course, school_year=school_year, director=director)
     _mark_assignment_completed(assignment)

@@ -74,8 +74,8 @@ def test_super_director_lists_every_group_globally():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    me = _mk_user("sup_groups", "sup_groups@aesilves.pt", "super_director")
-    other = _mk_user("sup_other", "sup_other@aesilves.pt", "super_director")
+    me = _mk_user("sup_groups", "sup_groups@escola.example", "super_director")
+    other = _mk_user("sup_other", "sup_other@escola.example", "super_director")
     _mk_group("Meu Grupo", year, me)
     _mk_group("Outro Grupo", year, other)
 
@@ -97,8 +97,8 @@ def test_super_director_can_create_group_and_becomes_supervisor_automatically():
         ends_on=date(2028, 8, 31),
         status=SchoolYear.STATUS_PLANNED,
     )
-    super_director = _mk_user("sup_create_group", "sup_create_group@aesilves.pt", "super_director")
-    director = _mk_director("dir_create_group", "dir_create_group@aesilves.pt")
+    super_director = _mk_user("sup_create_group", "sup_create_group@escola.example", "super_director")
+    director = _mk_director("dir_create_group", "dir_create_group@escola.example")
     course = Course.objects.create(name="TGPSI", code="GPSI")
 
     client = APIClient()
@@ -140,8 +140,8 @@ def test_super_director_can_create_group_with_multiple_curricular_years():
     )
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     CurricularYear.objects.update_or_create(value=3, defaults={"label": "3.º ano", "ordering": 3})
-    super_director = _mk_user("sup_create_year_scope", "sup_create_year_scope@aesilves.pt", "super_director")
-    director = _mk_director("dir_create_year_scope", "dir_create_year_scope@aesilves.pt")
+    super_director = _mk_user("sup_create_year_scope", "sup_create_year_scope@escola.example", "super_director")
+    director = _mk_director("dir_create_year_scope", "dir_create_year_scope@escola.example")
     course = Course.objects.create(name="Informática", code="INF")
 
     client = APIClient()
@@ -172,7 +172,7 @@ def test_empty_group_curricular_year_scope_means_all_years_and_preserves_existin
         ends_on=date(2030, 8, 31),
         status=SchoolYear.STATUS_PLANNED,
     )
-    super_director = _mk_user("sup_all_year_scope", "sup_all_year_scope@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_all_year_scope", "sup_all_year_scope@escola.example", "super_director")
     course = Course.objects.create(name="Informática", code="INF")
     group = _mk_group("Informática todos", year, super_director, courses=[course])
 
@@ -196,7 +196,7 @@ def test_group_creation_blocks_course_already_used_in_another_active_group_same_
         ends_on=date(2028, 8, 31),
         status=SchoolYear.STATUS_PLANNED,
     )
-    super_director = _mk_user("sup_conflict_group", "sup_conflict_group@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_conflict_group", "sup_conflict_group@escola.example", "super_director")
     course = Course.objects.create(name="TGPSI", code="GPSI")
     _mk_group("Área A", year, super_director, courses=[course], is_active=True)
 
@@ -229,7 +229,7 @@ def test_group_creation_allows_same_course_same_school_year_for_disjoint_curricu
     )
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     CurricularYear.objects.update_or_create(value=3, defaults={"label": "3.º ano", "ordering": 3})
-    super_director = _mk_user("sup_disjoint_years", "sup_disjoint_years@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_disjoint_years", "sup_disjoint_years@escola.example", "super_director")
     course = Course.objects.create(name="Informática", code="INF")
     existing = _mk_group("Informática 2.º ano", year, super_director, courses=[course], is_active=True)
     _set_course_curricular_years(existing, course, [2])
@@ -260,7 +260,7 @@ def test_group_creation_blocks_same_course_when_curricular_year_scopes_overlap()
         status=SchoolYear.STATUS_PLANNED,
     )
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
-    super_director = _mk_user("sup_overlap_years", "sup_overlap_years@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_overlap_years", "sup_overlap_years@escola.example", "super_director")
     course = Course.objects.create(name="Informática", code="INF")
     existing = _mk_group("Informática 2.º ano A", year, super_director, courses=[course], is_active=True)
     _set_course_curricular_years(existing, course, [2])
@@ -291,7 +291,7 @@ def test_group_creation_blocks_same_course_regardless_of_school_year():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_cross_year", "sup_cross_year@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_cross_year", "sup_cross_year@escola.example", "super_director")
     course = Course.objects.create(name="TUR", code="TUR")
     _mk_group("Área permanente", year_a, super_director, courses=[course], is_active=True)
 
@@ -323,8 +323,8 @@ def test_super_director_can_edit_any_group_globally():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    me = _mk_user("sup_forbidden", "sup_forbidden@aesilves.pt", "super_director")
-    owner = _mk_user("sup_owner", "sup_owner@aesilves.pt", "super_director")
+    me = _mk_user("sup_forbidden", "sup_forbidden@escola.example", "super_director")
+    owner = _mk_user("sup_owner", "sup_owner@escola.example", "super_director")
     group = _mk_group("Grupo Fechado", year, owner)
 
     client = APIClient()
@@ -345,7 +345,7 @@ def test_group_metadata_update_and_active_toggle_work():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_update_group", "sup_update_group@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_update_group", "sup_update_group@escola.example", "super_director")
     group = _mk_group("Grupo Original", year, super_director, is_active=True)
 
     client = APIClient()
@@ -372,7 +372,7 @@ def test_super_director_can_update_group_courses_from_edit_modal():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_edit_courses", "sup_edit_courses@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_edit_courses", "sup_edit_courses@escola.example", "super_director")
     course_a = Course.objects.create(name="Informática", code="INF")
     course_b = Course.objects.create(name="Turismo", code="TUR")
     group = _mk_group("Área Técnica", year, super_director, courses=[course_a], is_active=True)
@@ -403,8 +403,8 @@ def test_super_director_cannot_remove_group_course_with_operational_history():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1, "is_active": True})
-    super_director = _mk_user("sup_block_remove", "sup_block_remove@aesilves.pt", "super_director")
-    director = _mk_director("dir_block_remove", "dir_block_remove@aesilves.pt")
+    super_director = _mk_user("sup_block_remove", "sup_block_remove@escola.example", "super_director")
+    director = _mk_director("dir_block_remove", "dir_block_remove@escola.example")
     course_a = Course.objects.create(name="Informática", code="INF")
     course_b = Course.objects.create(name="Turismo", code="TUR")
     group = _mk_group("Área Técnica", year, super_director, courses=[course_a, course_b], is_active=True)
@@ -447,7 +447,7 @@ def test_group_reactivation_is_blocked_when_courses_conflict_with_another_active
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_reactivate_group", "sup_reactivate_group@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_reactivate_group", "sup_reactivate_group@escola.example", "super_director")
     course = Course.objects.create(name="A", code="A")
     _mk_group("Área Ativa", year, super_director, courses=[course], is_active=True)
     inactive_group = _mk_group("Área Inativa", year, super_director, courses=[course], is_active=False)
@@ -475,9 +475,9 @@ def test_director_membership_update_and_course_assignment_update_work():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_scope_group", "sup_scope_group@aesilves.pt", "super_director")
-    director_a = _mk_director("dir_scope_a", "dir_scope_a@aesilves.pt")
-    director_b = _mk_director("dir_scope_b", "dir_scope_b@aesilves.pt")
+    super_director = _mk_user("sup_scope_group", "sup_scope_group@escola.example", "super_director")
+    director_a = _mk_director("dir_scope_a", "dir_scope_a@escola.example")
+    director_b = _mk_director("dir_scope_b", "dir_scope_b@escola.example")
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
     group = _mk_group("Grupo Scope", year, super_director, directors=[director_a], courses=[course_a])
@@ -522,7 +522,7 @@ def test_course_assignment_update_accepts_curricular_year_scope_payload():
     )
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     CurricularYear.objects.update_or_create(value=3, defaults={"label": "3.º ano", "ordering": 3})
-    super_director = _mk_user("sup_courses_year_scope", "sup_courses_year_scope@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_courses_year_scope", "sup_courses_year_scope@escola.example", "super_director")
     course = Course.objects.create(name="Informática", code="INF")
     group = _mk_group("Grupo Informática", year, super_director, courses=[course])
 
@@ -551,9 +551,9 @@ def test_course_assignment_update_accepts_explicit_directors_per_curricular_year
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1})
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
-    super_director = _mk_user("sup_explicit_assign", "sup_explicit_assign@aesilves.pt", "super_director")
-    first_director = _mk_director("dir_explicit_assign_1", "dir_explicit_assign_1@aesilves.pt")
-    second_director = _mk_director("dir_explicit_assign_2", "dir_explicit_assign_2@aesilves.pt")
+    super_director = _mk_user("sup_explicit_assign", "sup_explicit_assign@escola.example", "super_director")
+    first_director = _mk_director("dir_explicit_assign_1", "dir_explicit_assign_1@escola.example")
+    second_director = _mk_director("dir_explicit_assign_2", "dir_explicit_assign_2@escola.example")
     course = Course.objects.create(name="Informática", code="INF-ASSIGN")
     group = _mk_group("Grupo Informática explícito", year, super_director, courses=[course])
     DirectorCourse.objects.create(
@@ -624,8 +624,8 @@ def test_scope_update_rejects_empty_director_ids_for_class_group_assignment():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1})
-    super_director = _mk_user("sup_end_scope", "sup_end_scope@aesilves.pt", "super_director")
-    director = _mk_director("dir_end_scope", "dir_end_scope@aesilves.pt")
+    super_director = _mk_user("sup_end_scope", "sup_end_scope@escola.example", "super_director")
+    director = _mk_director("dir_end_scope", "dir_end_scope@escola.example")
     course = Course.objects.create(name="Informática", code="INF-END")
     group = _mk_group("Grupo Informática terminar", year, super_director, directors=[director], courses=[course])
     DirectorCourse.objects.create(
@@ -681,9 +681,9 @@ def test_scope_update_replaces_class_group_assignment_with_new_director():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1})
-    super_director = _mk_user("sup_replace_scope", "sup_replace_scope@aesilves.pt", "super_director")
-    old_director = _mk_director("dir_replace_old", "dir_replace_old@aesilves.pt")
-    new_director = _mk_director("dir_replace_new", "dir_replace_new@aesilves.pt")
+    super_director = _mk_user("sup_replace_scope", "sup_replace_scope@escola.example", "super_director")
+    old_director = _mk_director("dir_replace_old", "dir_replace_old@escola.example")
+    new_director = _mk_director("dir_replace_new", "dir_replace_new@escola.example")
     course = Course.objects.create(name="Informática", code="INF-REP")
     group = _mk_group("Grupo Informática substituir", year, super_director, directors=[old_director], courses=[course])
     for director in [old_director, new_director]:
@@ -749,8 +749,8 @@ def test_replace_director_endpoint_suspends_without_replacement_and_requires_jus
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1})
-    super_director = _mk_user("sup_suspend_endpoint", "sup_suspend_endpoint@aesilves.pt", "super_director")
-    director = _mk_director("dir_suspend_endpoint", "dir_suspend_endpoint@aesilves.pt")
+    super_director = _mk_user("sup_suspend_endpoint", "sup_suspend_endpoint@escola.example", "super_director")
+    director = _mk_director("dir_suspend_endpoint", "dir_suspend_endpoint@escola.example")
     course = Course.objects.create(name="Informática", code="INF-SUSP")
     group = _mk_group("Grupo suspensão endpoint", year, super_director, directors=[director], courses=[course])
     DirectorCourse.objects.create(
@@ -825,8 +825,8 @@ def test_assign_director_endpoint_initial_assign_succeeds_without_reason():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1})
-    super_director = _mk_user("sup_first_assign", "sup_first_assign@aesilves.pt", "super_director")
-    director = _mk_director("dir_first_assign", "dir_first_assign@aesilves.pt")
+    super_director = _mk_user("sup_first_assign", "sup_first_assign@escola.example", "super_director")
+    director = _mk_director("dir_first_assign", "dir_first_assign@escola.example")
     course = Course.objects.create(name="Informática", code="INF-FIRST")
     group = _mk_group("Grupo atribuição inicial", year, super_director, courses=[course])
     DirectorCourse.objects.create(
@@ -875,9 +875,9 @@ def test_replace_director_endpoint_replaces_and_reactivation_can_restore_origina
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=1, defaults={"label": "1.º ano", "ordering": 1})
-    super_director = _mk_user("sup_replace_endpoint", "sup_replace_endpoint@aesilves.pt", "super_director")
-    original = _mk_director("dir_replace_original", "dir_replace_original@aesilves.pt")
-    substitute = _mk_director("dir_replace_substitute", "dir_replace_substitute@aesilves.pt")
+    super_director = _mk_user("sup_replace_endpoint", "sup_replace_endpoint@escola.example", "super_director")
+    original = _mk_director("dir_replace_original", "dir_replace_original@escola.example")
+    substitute = _mk_director("dir_replace_substitute", "dir_replace_substitute@escola.example")
     course = Course.objects.create(name="Informática", code="INF-ACT")
     group = _mk_group("Grupo substituição endpoint", year, super_director, directors=[original], courses=[course])
     for director in [original, substitute]:
@@ -969,8 +969,8 @@ def test_scope_update_rejects_class_group_from_another_course():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
-    super_director = _mk_user("sup_wrong_class", "sup_wrong_class@aesilves.pt", "super_director")
-    director = _mk_director("dir_wrong_class", "dir_wrong_class@aesilves.pt")
+    super_director = _mk_user("sup_wrong_class", "sup_wrong_class@escola.example", "super_director")
+    director = _mk_director("dir_wrong_class", "dir_wrong_class@escola.example")
     course = Course.objects.create(name="Informática", code="INF-WRONG")
     other_course = Course.objects.create(name="Mecânica", code="MEC-WRONG")
     group = _mk_group("Grupo INF wrong class", year, super_director, courses=[course])
@@ -1019,8 +1019,8 @@ def test_scope_update_rejects_director_not_associated_with_group_course():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
-    super_director = _mk_user("sup_wrong_dir", "sup_wrong_dir@aesilves.pt", "super_director")
-    director = _mk_director("dir_wrong_dir", "dir_wrong_dir@aesilves.pt")
+    super_director = _mk_user("sup_wrong_dir", "sup_wrong_dir@escola.example", "super_director")
+    director = _mk_director("dir_wrong_dir", "dir_wrong_dir@escola.example")
     course = Course.objects.create(name="Informática", code="INF-DIR")
     other_course = Course.objects.create(name="Mecânica", code="MEC-DIR")
     group = _mk_group("Grupo INF wrong director", year, super_director, courses=[course])
@@ -1068,8 +1068,8 @@ def test_course_assignment_update_rejects_unsupported_curricular_year():
         status=SchoolYear.STATUS_ACTIVE,
     )
     CurricularYear.objects.update_or_create(value=4, defaults={"label": "4.º ano", "ordering": 4, "is_active": True})
-    super_director = _mk_user("sup_unsupported_year", "sup_unsupported_year@aesilves.pt", "super_director")
-    director = _mk_director("dir_unsupported_year", "dir_unsupported_year@aesilves.pt")
+    super_director = _mk_user("sup_unsupported_year", "sup_unsupported_year@escola.example", "super_director")
+    director = _mk_director("dir_unsupported_year", "dir_unsupported_year@escola.example")
     course = Course.objects.create(name="Informática", code="INF-UNSUPPORTED")
     group = _mk_group("Grupo ano não suportado", year, super_director)
 
@@ -1097,7 +1097,7 @@ def test_course_assignment_update_blocks_conflict_with_active_group_same_year():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_courses_conflict", "sup_courses_conflict@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_courses_conflict", "sup_courses_conflict@escola.example", "super_director")
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
     _mk_group("Área A", year, super_director, courses=[course_a], is_active=True)
@@ -1126,7 +1126,7 @@ def test_inactive_group_course_assignment_does_not_block_same_course_in_active_g
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_inactive_scope", "sup_inactive_scope@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_inactive_scope", "sup_inactive_scope@escola.example", "super_director")
     course = Course.objects.create(name="A", code="A")
     _mk_group("Área Ativa", year, super_director, courses=[course], is_active=True)
     inactive_group = _mk_group("Área Inativa", year, super_director, courses=[course], is_active=False)
@@ -1152,9 +1152,9 @@ def test_multiple_courses_in_one_group_are_rejected():
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_multi_scope", "sup_multi_scope@aesilves.pt", "super_director")
-    director_a = _mk_director("dir_multi_a", "dir_multi_a@aesilves.pt")
-    director_b = _mk_director("dir_multi_b", "dir_multi_b@aesilves.pt")
+    super_director = _mk_user("sup_multi_scope", "sup_multi_scope@escola.example", "super_director")
+    director_a = _mk_director("dir_multi_a", "dir_multi_a@escola.example")
+    director_b = _mk_director("dir_multi_b", "dir_multi_b@escola.example")
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
 
@@ -1184,7 +1184,7 @@ def test_non_super_director_roles_cannot_access_group_management(role):
         ends_on=date(2027, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    actor = _mk_user(f"{role}_groups", f"{role}_groups@aesilves.pt", role)
+    actor = _mk_user(f"{role}_groups", f"{role}_groups@escola.example", role)
     client = APIClient()
     client.force_authenticate(actor)
 

@@ -20,13 +20,13 @@ from users.models import (
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -113,7 +113,7 @@ def test_invitation_create_role_matrix(user_role, invite_role, expected_status):
         if user_role == "super_director":
             _link_super_director_to_course(user, course, school_year)
         payload = {
-            "email": f"a{str(uuid.uuid4().int)[:5]}@aesilves.pt",
+            "email": f"a{str(uuid.uuid4().int)[:5]}@escola.example",
             "role": "student",
             "meta": {
                 "course_id": str(course.id),
@@ -128,7 +128,7 @@ def test_invitation_create_role_matrix(user_role, invite_role, expected_status):
         return
 
     with override_settings(LEGACY_INVITES_ENABLED=True):
-        email = "joao.silva@aesilves.pt" if invite_role == "director" else f"invite_{uuid.uuid4().hex[:6]}@aesilves.pt"
+        email = "joao.silva@escola.example" if invite_role == "director" else f"invite_{uuid.uuid4().hex[:6]}@escola.example"
         payload = {"email": email, "role": invite_role}
         resp = client.post("/api/invitations/", payload, format="json")
         assert resp.status_code == expected_status

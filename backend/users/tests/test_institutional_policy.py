@@ -32,7 +32,7 @@ def test_allowed_domains_env_override_is_used(monkeypatch):
 
     assert get_auth_allowed_domains() == ["school.example", "staff.example"]
     assert is_allowed_school_email("teacher@staff.example") is True
-    assert is_allowed_school_email("teacher@aesilves.pt") is False
+    assert is_allowed_school_email("teacher@escola.example") is False
 
 
 def test_role_email_regex_wrappers_use_neutral_demo_defaults(monkeypatch):
@@ -62,7 +62,7 @@ def test_classify_institutional_email_uses_neutral_demo_defaults(monkeypatch):
     assert classify_institutional_email("nome-apelido@escola.example") == "technician"
     assert classify_institutional_email("secretaria@escola.example") == "institutional"
     assert classify_institutional_email("user@example.com") == "external"
-    assert classify_institutional_email("user@aesilves.pt") == "external"
+    assert classify_institutional_email("user@other.example") == "external"
 
 
 @pytest.mark.django_db
@@ -73,7 +73,7 @@ def test_policy_does_not_change_google_login_hd_mismatch_behavior(monkeypatch):
     def fake_verify(_provider, _token):
         return {
             "raw": {
-                "email": "a24680@aesilves.pt",
+                "email": "a24680@escola.example",
                 "email_verified": True,
                 "hd": "other-workspace.example",
                 "given_name": "Aluno",
@@ -82,8 +82,8 @@ def test_policy_does_not_change_google_login_hd_mismatch_behavior(monkeypatch):
         }
 
     # Explicitly configure AES domain so this test remains independent of defaults.
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
     monkeypatch.setattr("users.utils.external_auth.verify_external_id_token", fake_verify)
 
@@ -94,4 +94,4 @@ def test_policy_does_not_change_google_login_hd_mismatch_behavior(monkeypatch):
     )
 
     assert response.status_code == status.HTTP_200_OK
-    assert User.objects.filter(email="a24680@aesilves.pt", role="student").exists()
+    assert User.objects.filter(email="a24680@escola.example", role="student").exists()

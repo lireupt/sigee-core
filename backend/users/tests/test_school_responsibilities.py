@@ -25,7 +25,7 @@ from users.utils.course_scopes import get_director_course_ids
 def test_backfill_adds_director_responsibility_for_director_role():
     user = User.objects.create_user(
         username="dir_resp",
-        email="dir_resp@aesilves.pt",
+        email="dir_resp@escola.example",
         password="pass",
         role="director",
     )
@@ -41,7 +41,7 @@ def test_backfill_adds_director_responsibility_for_director_role():
 def test_backfill_adds_super_director_responsibility_for_super_director_role():
     user = User.objects.create_user(
         username="sup_resp",
-        email="sup_resp@aesilves.pt",
+        email="sup_resp@escola.example",
         password="pass",
         role="super_director",
     )
@@ -57,7 +57,7 @@ def test_backfill_adds_super_director_responsibility_for_super_director_role():
 def test_backfill_adds_both_responsibilities_for_super_director_with_director_evidence():
     user = User.objects.create_user(
         username="sup_dual",
-        email="sup_dual@aesilves.pt",
+        email="sup_dual@escola.example",
         password="pass",
         role="super_director",
     )
@@ -81,7 +81,7 @@ def test_backfill_adds_both_responsibilities_for_super_director_with_director_ev
 def test_backfill_is_idempotent_and_creates_no_duplicate_responsibilities():
     user = User.objects.create_user(
         username="sup_idem",
-        email="sup_idem@aesilves.pt",
+        email="sup_idem@escola.example",
         password="pass",
         role="super_director",
     )
@@ -107,7 +107,7 @@ def test_runtime_behavior_remains_single_role_after_backfill():
     course = Course.objects.create(name="Turismo", code="TUR")
     user = User.objects.create_user(
         username="sup_runtime",
-        email="sup_runtime@aesilves.pt",
+        email="sup_runtime@escola.example",
         password="pass",
         role="super_director",
     )
@@ -136,7 +136,7 @@ def test_director_group_membership_is_conservative_director_evidence_for_super_d
     course = Course.objects.create(name="TIS", code="TIS")
     user = User.objects.create_user(
         username="sup_group_evidence",
-        email="sup_group_evidence@aesilves.pt",
+        email="sup_group_evidence@escola.example",
         password="pass",
         role="super_director",
     )

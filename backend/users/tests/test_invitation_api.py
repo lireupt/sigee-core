@@ -9,13 +9,13 @@ from tests.helpers.api_errors import assert_field_error
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -29,30 +29,30 @@ class InvitationApiTest(APITestCase):
 
     def test_admin_can_create_invitation(self):
         self.client.force_authenticate(user=self.admin)
-        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+        data = {"email": "joao.silva@escola.example", "target_role": "course_director"}
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertTrue(Invitation.objects.filter(email="joao.silva@aesilves.pt").exists())
+        self.assertTrue(Invitation.objects.filter(email="joao.silva@escola.example").exists())
 
     def test_invitation_requires_role(self):
         self.client.force_authenticate(user=self.admin)
-        data = {"email": "semrole@aesilves.pt"}
+        data = {"email": "semrole@escola.example"}
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         assert_field_error(response, "role")
 
     def test_invitation_duplicate_email_returns_409(self):
         self.client.force_authenticate(user=self.admin)
-        User.objects.create_user(username="existing", email="joao.silva@aesilves.pt", password="pass", role="director")
-        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+        User.objects.create_user(username="existing", email="joao.silva@escola.example", password="pass", role="director")
+        data = {"email": "joao.silva@escola.example", "target_role": "course_director"}
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
         self.assertIn("Já existe uma conta com este email", response.data.get("detail", ""))
 
     def test_invitation_active_exists_returns_409(self):
         self.client.force_authenticate(user=self.admin)
-        Invitation.objects.create(email="ana.santos@aesilves.pt", role="director")
-        data = {"email": "ana.santos@aesilves.pt", "target_role": "course_director"}
+        Invitation.objects.create(email="ana.santos@escola.example", role="director")
+        data = {"email": "ana.santos@escola.example", "target_role": "course_director"}
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
         self.assertIn("Já existe um convite ativo", response.data.get("detail", ""))
@@ -62,7 +62,7 @@ class InvitationApiTest(APITestCase):
             username="normal", email="user@example.com", password="1234", role="company"
         )
         self.client.force_authenticate(user=user)
-        data = {"email": "aluno@aesilves.pt", "role": "student"}
+        data = {"email": "aluno@escola.example", "role": "student"}
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
@@ -71,13 +71,13 @@ class InvitationApiTest(APITestCase):
             username="dir", email="dir@example.com", password="dirpass", role="director"
         )
         self.client.force_authenticate(user=director)
-        data = {"email": "maria.silva@aesilves.pt", "target_role": "course_director"}
+        data = {"email": "maria.silva@escola.example", "target_role": "course_director"}
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_410_GONE)
 
     def test_invitation_token_is_unique(self):
         self.client.force_authenticate(user=self.admin)
-        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+        data = {"email": "joao.silva@escola.example", "target_role": "course_director"}
         r1 = self.client.post(self.url, data)
         r2 = self.client.post(self.url, data)
         self.assertEqual(r1.status_code, 201)
@@ -86,14 +86,14 @@ class InvitationApiTest(APITestCase):
     def test_super_director_can_invite_director(self):
         sd = User.objects.create_user(username="sup", email="sup@example.com", password="1234", role="super_director")
         self.client.force_authenticate(user=sd)
-        data = {"email": "ana.santos@aesilves.pt", "target_role": "course_director"}
+        data = {"email": "ana.santos@escola.example", "target_role": "course_director"}
         resp = self.client.post(self.url, data)
         self.assertEqual(resp.status_code, status.HTTP_410_GONE)
 
     def test_director_cannot_invite_director(self):
         director = User.objects.create_user(username="dir2", email="dir2@example.com", password="1234", role="director")
         self.client.force_authenticate(user=director)
-        data = {"email": "maria.santos@aesilves.pt", "target_role": "course_director"}
+        data = {"email": "maria.santos@escola.example", "target_role": "course_director"}
         resp = self.client.post(self.url, data)
         self.assertEqual(resp.status_code, status.HTTP_410_GONE)
 
@@ -106,7 +106,7 @@ class InvitationApiBlockedTest(APITestCase):
         )
         self.client.force_authenticate(user=admin)
         url = reverse("invitation-create")
-        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+        data = {"email": "joao.silva@escola.example", "target_role": "course_director"}
         response = self.client.post(url, data)
         self.assertEqual(response.status_code, status.HTTP_410_GONE)
 

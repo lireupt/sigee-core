@@ -46,9 +46,9 @@ def _mk_user(username, email, role, **extra):
 
 @pytest.fixture
 def history_data():
-    super_director = _mk_user("super_history", "super.history@aesilves.pt", "super_director")
-    director = _mk_user("director_history", "director.history@aesilves.pt", "director")
-    student = _mk_user("student_history", "student.history@aesilves.pt", "student", first_name="João", last_name="Silva")
+    super_director = _mk_user("super_history", "super.history@escola.example", "super_director")
+    director = _mk_user("director_history", "director.history@escola.example", "director")
+    student = _mk_user("student_history", "student.history@escola.example", "student", first_name="João", last_name="Silva")
     company_user = _mk_user("company_history", "company.history@example.com", "company")
     company = CompanyProfile.objects.create(
         user=company_user,
@@ -191,7 +191,7 @@ def test_super_director_student_history_list_searches_by_name_process_email_and_
     client = APIClient()
     client.force_authenticate(history_data["super_director"])
 
-    for query in ["João", "25001", "student.history@aesilves.pt", "123456789"]:
+    for query in ["João", "25001", "student.history@escola.example", "123456789"]:
         response = client.get("/api/super-director/student-history/", {"search": query})
 
         assert response.status_code == status.HTTP_200_OK
@@ -249,7 +249,7 @@ def test_super_director_student_history_pdf_alias_returns_pdf(history_data):
 def test_dual_context_super_director_with_director_class_group_scope_can_read_student_history_as_supervisor():
     super_director = _mk_user(
         "dual_history",
-        "dual.history@aesilves.pt",
+        "dual.history@escola.example",
         "super_director",
         preferred_staff_context=SchoolResponsibility.RESPONSIBILITY_DIRECTOR,
     )
@@ -300,8 +300,8 @@ def test_dual_context_super_director_with_director_class_group_scope_can_read_st
         director=super_director,
     )
 
-    first = _mk_user("hist_first", "hist.first@aesilves.pt", "student", first_name="Ana")
-    second = _mk_user("hist_second", "hist.second@aesilves.pt", "student", first_name="Bruno")
+    first = _mk_user("hist_first", "hist.first@escola.example", "student", first_name="Ana")
+    second = _mk_user("hist_second", "hist.second@escola.example", "student", first_name="Bruno")
     first_profile = StudentProfile.objects.create(user=first, course=course, curso=course.name)
     second_profile = StudentProfile.objects.create(user=second, course=course, curso=course.name)
     StudentEnrollment.objects.create(
@@ -334,7 +334,7 @@ def test_dual_context_super_director_with_director_class_group_scope_can_read_st
     assert list_response.status_code == status.HTTP_200_OK
     assert list_response.data["count"] == 2
     assert detail_response.status_code == status.HTTP_200_OK
-    assert detail_response.data["student"]["email"] == "hist.first@aesilves.pt"
+    assert detail_response.data["student"]["email"] == "hist.first@escola.example"
 
 
 @pytest.mark.django_db

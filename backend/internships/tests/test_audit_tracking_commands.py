@@ -59,7 +59,7 @@ def _mk_assignment(*, slug: str):
 
     director = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"director_{slug}@aesilves.pt",
+        email=f"director_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -69,7 +69,7 @@ def _mk_assignment(*, slug: str):
 
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -87,7 +87,7 @@ def _mk_assignment(*, slug: str):
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         final_start_date=date(2025, 10, 6),

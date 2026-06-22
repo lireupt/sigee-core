@@ -94,8 +94,8 @@ def test_google_login_company_domain_blocked(mock_verify):
 @patch("users.utils.external_auth.verify_external_id_token")
 def test_google_login_company_not_allowed_reason(mock_verify):
     # Email passes domain check but role company should be blocked
-    User.objects.create_user(username="comp", email="comp@aesilves.pt", role="company", password="pass")
-    mock_verify.return_value = {"raw": {"email": "comp@aesilves.pt", "email_verified": True, "hd": "aesilves.pt"}}
+    User.objects.create_user(username="comp", email="comp@escola.example", role="company", password="pass")
+    mock_verify.return_value = {"raw": {"email": "comp@escola.example", "email_verified": True, "hd": "escola.example"}}
     client = APIClient()
     resp = client.post("/dj-rest-auth/google/", {"id_token": "fake"}, format="json")
     assert resp.status_code == status.HTTP_403_FORBIDDEN
@@ -106,11 +106,11 @@ def test_google_login_company_not_allowed_reason(mock_verify):
 @override_settings(LEGACY_INVITES_ENABLED=True)
 def test_company_invite_conflict_existing_school_user(xsrf_headers):
     inv = Invitation.objects.create(
-        email="school@aesilves.pt",
+        email="school@escola.example",
         role="company",
         expires_at=timezone.now() + timedelta(days=1),
     )
-    User.objects.create_user(username="school", email="school@aesilves.pt", role="student", password="pass")
+    User.objects.create_user(username="school", email="school@escola.example", role="student", password="pass")
 
     client = APIClient()
     headers = xsrf_headers(client)

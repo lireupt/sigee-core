@@ -33,7 +33,7 @@ class PlacementPreparationApiTest(APITestCase):
         self.url = reverse("super-director-placement-preparation")
         self.super_director = User.objects.create_user(
             username="sd_prep",
-            email="sd_prep@aesilves.pt",
+            email="sd_prep@escola.example",
             password="pass",
             role="super_director",
         )
@@ -171,7 +171,7 @@ class PlacementPreparationApiTest(APITestCase):
 
     def test_director_cannot_access_preview(self):
         director = User.objects.create_user(
-            username="reg_dir2", email="d2@aesilves.pt", password="pass", role="director"
+            username="reg_dir2", email="d2@escola.example", password="pass", role="director"
         )
         self.client.force_authenticate(user=director)
         resp = self.client.get(self.url, {

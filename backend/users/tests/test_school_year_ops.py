@@ -17,7 +17,7 @@ def test_school_year_registered_in_admin():
 @pytest.mark.django_db
 def test_context_endpoint_returns_active_school_year():
     ensure_active_school_year()
-    user = User.objects.create_user(username="ctx", email="ctx@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="ctx", email="ctx@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -42,7 +42,7 @@ def test_context_endpoint_returns_setup_payload_when_no_resolvable_year():
         ends_on="2031-08-31",
         status=SchoolYear.STATUS_PLANNED,
     )
-    user = User.objects.create_user(username="ctx2", email="ctx2@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="ctx2", email="ctx2@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -63,7 +63,7 @@ def test_context_endpoint_returns_setup_payload_when_no_active_even_if_today_fal
         ends_on=today.replace(month=12, day=31),
         status=SchoolYear.STATUS_PLANNED,
     )
-    user = User.objects.create_user(username="ctx3", email="ctx3@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="ctx3", email="ctx3@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -83,7 +83,7 @@ def test_context_endpoint_uses_fallback_when_no_active_and_setting_disabled():
         ends_on=today.replace(month=12, day=31),
         status=SchoolYear.STATUS_PLANNED,
     )
-    user = User.objects.create_user(username="ctx4", email="ctx4@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="ctx4", email="ctx4@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -98,7 +98,7 @@ def test_context_endpoint_uses_fallback_when_no_active_and_setting_disabled():
 def test_context_endpoint_on_fresh_install_returns_setup_flag_for_admin():
     admin_user = User.objects.create_user(
         username="fresh_admin",
-        email="admin@aesilves.pt",
+        email="admin@escola.example",
         role="platform_admin",
         password="pass",
     )
@@ -125,7 +125,7 @@ def test_school_years_list_returns_active_year_for_authenticated_user():
         ends_on="2025-08-31",
         status=SchoolYear.STATUS_CLOSED,
     )
-    user = User.objects.create_user(username="years", email="years@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="years", email="years@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -150,7 +150,7 @@ def test_school_years_list_orders_active_first_then_start_desc():
         status=SchoolYear.STATUS_PLANNED,
     )
     ensure_active_school_year()
-    user = User.objects.create_user(username="ordering", email="ordering@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="ordering", email="ordering@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(user=user)
 

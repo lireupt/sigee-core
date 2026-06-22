@@ -36,13 +36,13 @@ def _mk_assignment(*, status=InternshipAssignment.STATUS_ACCEPTED, required_minu
     course = Course.objects.create(name="TIS", code=f"TIS-{User.objects.count()}")
     director = User.objects.create_user(
         username=f"director_{User.objects.count()}",
-        email=f"director_{User.objects.count()}@aesilves.pt",
+        email=f"director_{User.objects.count()}@escola.example",
         role="director",
         password="pass",
     )
     student = User.objects.create_user(
         username=f"student_{User.objects.count()}",
-        email=f"student_{User.objects.count()}@aesilves.pt",
+        email=f"student_{User.objects.count()}@escola.example",
         role="student",
         password="pass",
     )
@@ -61,7 +61,7 @@ def _mk_assignment(*, status=InternshipAssignment.STATUS_ACCEPTED, required_minu
         title="Estágio Teste",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE if status == InternshipAssignment.STATUS_ACCEPTED else Internship.STATUS_APPROVED,
         start_date=year.starts_on + timedelta(days=15),
         end_date=year.starts_on + timedelta(days=45),

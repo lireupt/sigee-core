@@ -56,7 +56,7 @@ def _build(*, final_start, final_end, sy_start, sy_end, slug="retro"):
     director = _mk_director(course=course, school_year=school_year, slug=slug)
     super_director = User.objects.create_user(
         username=f"sup_{slug}",
-        email=f"sup_{slug}@aesilves.pt",
+        email=f"sup_{slug}@escola.example",
         role="super_director",
         password="pass",
     )
@@ -68,7 +68,7 @@ def _build(*, final_start, final_end, sy_start, sy_end, slug="retro"):
         school_year=school_year,
         title="Estágio retroativo",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         final_start_date=final_start,

@@ -58,12 +58,12 @@ def test_director_manages_research_consent_only_within_scope():
     year = _make_year()
     course_a = Course.objects.create(name="GPSI", code="GPSI")
     course_b = Course.objects.create(name="MEC", code="MEC")
-    director = make_user("dir_rc_scope", "dir_rc_scope@aesilves.pt", "director")
+    director = make_user("dir_rc_scope", "dir_rc_scope@escola.example", "director")
     assignment = assign_director_to_course(director, course_a, school_year=year, curricular_year=2, class_group_code="A")
 
-    student_in = make_user("stud_rc_in", "stud_rc_in@aesilves.pt", "student")
+    student_in = make_user("stud_rc_in", "stud_rc_in@escola.example", "student")
     _enroll(student_in, course_a, year, class_group_ref=assignment.class_group, class_group="A")
-    student_out = make_user("stud_rc_out", "stud_rc_out@aesilves.pt", "student")
+    student_out = make_user("stud_rc_out", "stud_rc_out@escola.example", "student")
     _enroll(student_out, course_b, year, class_group="B")
 
     client = APIClient()
@@ -96,7 +96,7 @@ def test_super_director_manages_research_consent_globally():
     year = _make_year()
     course_a = Course.objects.create(name="GPSI", code="GPSI")
     course_b = Course.objects.create(name="MEC", code="MEC")
-    super_director = make_user("sup_rc", "sup_rc@aesilves.pt", "super_director")
+    super_director = make_user("sup_rc", "sup_rc@escola.example", "super_director")
     group = OperationalGroup.objects.create(name="Grupo SDC RC", is_active=True)
     OperationalGroupMembership.objects.create(
         group=group, user=super_director, role_in_group=OperationalGroupMembership.ROLE_SUPERVISOR
@@ -104,7 +104,7 @@ def test_super_director_manages_research_consent_globally():
     OperationalGroupCourse.objects.create(group=group, course=course_a)
 
     # Student in a course the SuperDC does not explicitly supervise.
-    student = make_user("stud_rc_global", "stud_rc_global@aesilves.pt", "student")
+    student = make_user("stud_rc_global", "stud_rc_global@escola.example", "student")
     _enroll(student, course_b, year, class_group="B")
 
     client = APIClient()
@@ -125,7 +125,7 @@ def test_student_cannot_alter_own_guardian_authorization():
     make_guardian_document()
     year = _make_year()
     course = Course.objects.create(name="GPSI", code="GPSI")
-    student = make_user("stud_rc_self", "stud_rc_self@aesilves.pt", "student")
+    student = make_user("stud_rc_self", "stud_rc_self@escola.example", "student")
     _enroll(student, course, year, class_group="A")
 
     client = APIClient()
@@ -159,9 +159,9 @@ def test_signed_document_upload_validates_type():
     make_guardian_document()
     year = _make_year()
     course = Course.objects.create(name="GPSI", code="GPSI")
-    director = make_user("dir_rc_upload", "dir_rc_upload@aesilves.pt", "director")
+    director = make_user("dir_rc_upload", "dir_rc_upload@escola.example", "director")
     assignment = assign_director_to_course(director, course, school_year=year, curricular_year=2, class_group_code="A")
-    student = make_user("stud_rc_upload", "stud_rc_upload@aesilves.pt", "student")
+    student = make_user("stud_rc_upload", "stud_rc_upload@escola.example", "student")
     _enroll(student, course, year, class_group_ref=assignment.class_group, class_group="A")
 
     client = APIClient()
@@ -196,9 +196,9 @@ def test_research_consent_does_not_block_student_dashboard_or_me():
     make_guardian_document()
     year = _make_year()
     course = Course.objects.create(name="GPSI", code="GPSI")
-    director = make_user("dir_rc_block", "dir_rc_block@aesilves.pt", "director")
+    director = make_user("dir_rc_block", "dir_rc_block@escola.example", "director")
     assignment = assign_director_to_course(director, course, school_year=year, curricular_year=2, class_group_code="A")
-    student = make_user("stud_rc_block", "stud_rc_block@aesilves.pt", "student")
+    student = make_user("stud_rc_block", "stud_rc_block@escola.example", "student")
     _enroll(student, course, year, class_group_ref=assignment.class_group, class_group="A")
 
     # DC marks it as still pending — the student must remain unblocked.

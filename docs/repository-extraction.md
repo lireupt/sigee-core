@@ -24,15 +24,14 @@ Run:
 ```bash
 git status
 find docs -maxdepth 3 -type f | sort
-git grep -n -i "aes\\|aesilves\\|aesestagios\\|agrupamento de escolas de silves\\|helder\\|silves\\|algarve\\|faro\\|portim" -- .
+git grep -n -i "aesilves\\|aesestagios\\|agrupamento de escolas de silves\\|escola.example\\|sigee.example\\|silves\\|algarve\\|faro\\|portim\\|helder" -- .
 ```
 
 Expected remaining matches should be limited to:
 
-- tests intentionally kept as legacy fixtures;
-- historical migrations that must not be rewritten;
 - TLS cipher names such as `AES128`/`AES256`;
-- false positives inside generic words such as `infraestrutura`.
+- false positives inside generic words such as `infraestrutura`;
+- `escola.example` / `sigee.example` in tests and default config (these are the generic demo values, not institution-specific).
 
 ## Clean-History Export
 

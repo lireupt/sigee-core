@@ -47,7 +47,7 @@ def test_super_director_proposal_detail_is_restricted_and_read_only():
         school_year=school_year,
         title="Proposta visível",
         description="Detalhes completos",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=2,
     )
     client = APIClient()
@@ -61,7 +61,7 @@ def test_super_director_proposal_detail_is_restricted_and_read_only():
     )
     assert response.status_code == status.HTTP_200_OK
     assert response.data["title"] == "Proposta visível"
-    assert response.data["location"] == "Silves"
+    assert response.data["location"] == "Cidade Exemplo"
 
     response = client.patch(
         f"/api/super-director/internships/{visible.pk}/",

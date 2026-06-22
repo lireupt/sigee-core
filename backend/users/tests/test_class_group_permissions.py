@@ -92,7 +92,7 @@ class ClassGroupPermissionsTest(APITestCase):
 
         self.super_director = User.objects.create_user(
             username="cg_super",
-            email="cg_super@aesilves.pt",
+            email="cg_super@escola.example",
             password="pass",
             role="super_director",
         )
@@ -100,7 +100,7 @@ class ClassGroupPermissionsTest(APITestCase):
 
         self.director = User.objects.create_user(
             username="cg_dir",
-            email="cg_dir@aesilves.pt",
+            email="cg_dir@escola.example",
             password="pass",
             role="director",
         )
@@ -252,7 +252,7 @@ class ClassGroupPermissionsTest(APITestCase):
     def test_director_does_not_see_other_directors_class_groups(self):
         other_director = User.objects.create_user(
             username="other_dir",
-            email="other_dir@aesilves.pt",
+            email="other_dir@escola.example",
             password="pass",
             role="director",
         )
@@ -307,7 +307,7 @@ class DirectorInviteClassGroupTest(APITestCase):
         self.course = Course.objects.create(name="Multimedia", code="MM")
         self.director = User.objects.create_user(
             username="invdir",
-            email="invdir@aesilves.pt",
+            email="invdir@escola.example",
             password="pass",
             role="director",
         )

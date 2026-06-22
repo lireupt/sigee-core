@@ -52,7 +52,7 @@ def test_director_placements_scoped_by_course():
         ends_on="2026-08-31",
         status=SchoolYear.STATUS_ACTIVE,
     )
-    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir", email="dir@escola.example", role="director", password="pass")
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
     _link_director_to_course(director, school_year, course_a)
@@ -90,8 +90,8 @@ def test_director_placements_scoped_by_course():
         status=InternshipOffer.STATUS_PUBLISHED,
     )
 
-    student_a = User.objects.create_user(username="a1", email="a1@aesilves.pt", role="student", password="pass")
-    student_b = User.objects.create_user(username="a2", email="a2@aesilves.pt", role="student", password="pass")
+    student_a = User.objects.create_user(username="a1", email="a1@escola.example", role="student", password="pass")
+    student_b = User.objects.create_user(username="a2", email="a2@escola.example", role="student", password="pass")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a, curso=course_a.name, class_group="12A")
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b, curso=course_b.name, class_group="12B")
 
@@ -145,7 +145,7 @@ def test_director_timesheets_scoped_by_course():
         ends_on="2026-08-31",
         status=SchoolYear.STATUS_ACTIVE,
     )
-    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir2", email="dir2@escola.example", role="director", password="pass")
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
     _link_director_to_course(director, school_year, course_a)
@@ -164,8 +164,8 @@ def test_director_timesheets_scoped_by_course():
     CompanyCourse.objects.create(company=profile, course=course_a, is_active=True)
     CompanyCourse.objects.create(company=profile, course=course_b, is_active=True)
 
-    student_a = User.objects.create_user(username="sa", email="sa@aesilves.pt", role="student", password="pass")
-    student_b = User.objects.create_user(username="sb", email="sb@aesilves.pt", role="student", password="pass")
+    student_a = User.objects.create_user(username="sa", email="sa@escola.example", role="student", password="pass")
+    student_b = User.objects.create_user(username="sb", email="sb@escola.example", role="student", password="pass")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a, curso=course_a.name, class_group="12A")
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b, curso=course_b.name, class_group="12B")
 
@@ -239,7 +239,7 @@ def test_director_timesheets_scope_prefers_enrollment_course_over_profile_course
         ends_on="2026-08-31",
         status=SchoolYear.STATUS_ACTIVE,
     )
-    director = User.objects.create_user(username="dir_enr", email="dir_enr@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_enr", email="dir_enr@escola.example", role="director", password="pass")
     course_a = Course.objects.create(name="A", code="AENR")
     course_b = Course.objects.create(name="B", code="BENR")
     _link_director_to_course(director, school_year, course_a)
@@ -256,7 +256,7 @@ def test_director_timesheets_scope_prefers_enrollment_course_over_profile_course
         activation_status=CompanyProfile.ACTIVATION_ACTIVE,
     )
     CompanyCourse.objects.create(company=profile, course=course_a, is_active=True)
-    student = User.objects.create_user(username="s_enr", email="s_enr@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="s_enr", email="s_enr@escola.example", role="student", password="pass")
     student_profile = StudentProfile.objects.create(user=student, course=course_b, curso=course_b.name, class_group="12X")
 
     internship = Internship.objects.create(
@@ -309,7 +309,7 @@ def test_director_timesheet_object_scope_falls_back_to_profile_course_when_no_en
         ends_on="2026-08-31",
         status=SchoolYear.STATUS_ACTIVE,
     )
-    director = User.objects.create_user(username="dir_fb", email="dir_fb@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_fb", email="dir_fb@escola.example", role="director", password="pass")
     course_a = Course.objects.create(name="AFB", code="AFB")
     _link_director_to_course(director, school_year, course_a)
 
@@ -325,7 +325,7 @@ def test_director_timesheet_object_scope_falls_back_to_profile_course_when_no_en
         activation_status=CompanyProfile.ACTIVATION_ACTIVE,
     )
     CompanyCourse.objects.create(company=profile, course=course_a, is_active=True)
-    student = User.objects.create_user(username="s_fb", email="s_fb@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="s_fb", email="s_fb@escola.example", role="student", password="pass")
     student_profile = StudentProfile.objects.create(
         user=student,
         course=course_a,

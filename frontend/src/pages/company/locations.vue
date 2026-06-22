@@ -449,7 +449,7 @@ onMounted(loadData)
         />
 
         <UFormField label="Nome" required :error="formErrors.name">
-          <UInput v-model="form.name" placeholder="Por exemplo, Pestana Alvor" />
+          <UInput v-model="form.name" placeholder="Por exemplo, Empresa Exemplo" />
         </UFormField>
 
         <UFormField label="Morada" :error="formErrors.address_line">

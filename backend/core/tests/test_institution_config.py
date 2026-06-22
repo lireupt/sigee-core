@@ -61,7 +61,7 @@ def test_institution_config_defaults_are_neutral(monkeypatch):
     assert get_student_email_example() == "a12345@escola.example"
     assert extract_student_process_number_from_email("a12345@escola.example") == "12345"
     assert is_allowed_email_domain("user@escola.example") is True
-    assert is_allowed_email_domain("user@aesilves.pt") is False
+    assert is_allowed_email_domain("user@other.example") is False
     assert is_allowed_email_domain("user@example.com") is False
     assert get_auth_provider() == "google"
 

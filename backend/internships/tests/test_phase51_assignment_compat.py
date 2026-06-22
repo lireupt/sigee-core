@@ -28,7 +28,7 @@ def test_assignment_payload_keeps_student_display_fields_after_legacy_removal():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TIS", code="TIS")
-    director = User.objects.create_user(username="dir51", email="dir51@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir51", email="dir51@escola.example", role="director", password="pass")
     DirectorProfile.objects.create(user=director)
     assign_director_to_course(
         director,
@@ -39,7 +39,7 @@ def test_assignment_payload_keeps_student_display_fields_after_legacy_removal():
     )
     student = User.objects.create_user(
         username="stud51",
-        email="stud51@aesilves.pt",
+        email="stud51@escola.example",
         role="student",
         password="pass",
         first_name="Ana",
@@ -76,7 +76,7 @@ def test_assignment_payload_keeps_student_display_fields_after_legacy_removal():
     assert resp.status_code == status.HTTP_201_CREATED
     payload = resp.data
     assert payload["student"] == student.id
-    assert payload["student_email"] == "stud51@aesilves.pt"
+    assert payload["student_email"] == "stud51@escola.example"
     assert "Ana" in payload["student_label"]
     assert payload["academic_year"] == "2025/2026"
     assert payload["internship"]["title"] == "Stage 51"
@@ -91,8 +91,8 @@ def test_timesheet_payload_academic_year_is_derived_from_assignment_enrollment()
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="ENG", code="ENG")
-    director = User.objects.create_user(username="dir52", email="dir52@aesilves.pt", role="director", password="pass")
-    student = User.objects.create_user(username="stud52", email="stud52@aesilves.pt", role="student", password="pass")
+    director = User.objects.create_user(username="dir52", email="dir52@escola.example", role="director", password="pass")
+    student = User.objects.create_user(username="stud52", email="stud52@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, school_year=school_year.code)
     enrollment = StudentEnrollment.objects.create(student_profile=profile, school_year=school_year, course=course)
     company_user = User.objects.create_user(username="comp52", email="comp52@company.com", role="company", password="pass")

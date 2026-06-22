@@ -15,7 +15,7 @@ def _mk_school_year(code, start, end, status_value):
 
 
 def _mk_director(course, school_year):
-    user = User.objects.create_user(username=f"dir_{course.code}", email=f"dir_{course.code}@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username=f"dir_{course.code}", email=f"dir_{course.code}@escola.example", role="director", password="pass")
     DirectorProfile.objects.create(user=user)
     for year in SchoolYear.objects.all():
         assign_director_to_course(
@@ -47,7 +47,7 @@ def _mk_company(course, slug):
 def _mk_student(course, school_year, slug):
     user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Ana",
@@ -82,7 +82,7 @@ def test_student_list_unassigned_filter_and_csv_export_respect_scope():
         title="Estágio A",
         description="Descricao",
         slots=2,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_APPROVED,
         required_total_minutes=600,
         start_date=timezone.localdate() - timedelta(days=5),
@@ -109,10 +109,10 @@ def test_student_list_unassigned_filter_and_csv_export_respect_scope():
     assert export.status_code == status.HTTP_200_OK
     assert export["Content-Type"].startswith("text/csv")
     body = export.content.decode("utf-8")
-    assert "student_unassigned@aesilves.pt" in body
-    assert "student_assigned@aesilves.pt" not in body
-    assert "student_foreign@aesilves.pt" not in body
-    assert "student_historical@aesilves.pt" not in body
+    assert "student_unassigned@escola.example" in body
+    assert "student_assigned@escola.example" not in body
+    assert "student_foreign@escola.example" not in body
+    assert "student_historical@escola.example" not in body
 
 
 @pytest.mark.django_db
@@ -128,7 +128,7 @@ def test_student_list_unassigned_filter_includes_interrupted_students():
         title="Estágio Interrompido",
         description="Descricao",
         slots=2,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_APPROVED,
         required_total_minutes=600,
         start_date=timezone.localdate() - timedelta(days=5),
@@ -161,6 +161,6 @@ def test_student_list_unassigned_filter_includes_interrupted_students():
     response = client.get("/api/students/", {"has_assignment": "false", "school_year": active.code})
     assert response.status_code == status.HTTP_200_OK
     emails = {row["email"] for row in response.data["results"]}
-    assert "student_interrupted@aesilves.pt" in emails
-    assert "student_proposed@aesilves.pt" not in emails
-    assert "student_accepted@aesilves.pt" not in emails
+    assert "student_interrupted@escola.example" in emails
+    assert "student_proposed@escola.example" not in emails
+    assert "student_accepted@escola.example" not in emails

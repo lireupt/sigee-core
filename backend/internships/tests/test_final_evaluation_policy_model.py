@@ -21,7 +21,7 @@ def _mk_school_year(code: str = "2025/2026") -> SchoolYear:
 def _mk_super_director() -> User:
     return User.objects.create_user(
         username=f"sup_{User.objects.count()}",
-        email=f"sup_{User.objects.count()}@aesilves.pt",
+        email=f"sup_{User.objects.count()}@escola.example",
         role="super_director",
         password="pass",
     )

@@ -113,7 +113,7 @@ def _make_internship(company: CompanyProfile, course: Course) -> Internship:
 def _make_assignment(company: CompanyProfile, course: Course, school_year: SchoolYear, *, suffix: str = "a") -> InternshipAssignment:
     student = User.objects.create_user(
         username=f"stud_{suffix}",
-        email=f"a{suffix}@aesilves.pt",
+        email=f"a{suffix}@escola.example",
         role="student",
         password="pass",
     )
@@ -335,7 +335,7 @@ def test_company_can_assign_and_remove_active_location():
     course = _make_course("LOC")
     company = _make_company(suffix="loc", school_year=year)
     assignment = _make_assignment(company, course, year, suffix="loc")
-    location = CompanyLocation.objects.create(company=company, name="Alvor")
+    location = CompanyLocation.objects.create(company=company, name="Localidade Exemplo")
 
     client = APIClient()
     client.force_authenticate(user=company.user)
@@ -347,7 +347,7 @@ def test_company_can_assign_and_remove_active_location():
     assert response.status_code == status.HTTP_200_OK
     body = response.json()
     assert body["company_location_id"] == location.id
-    assert body["company_location_name"] == "Alvor"
+    assert body["company_location_name"] == "Localidade Exemplo"
 
     response = client.post(
         f"{COMPANY_INTERNSHIPS_BASE}/{assignment.id}/remove-location/",
@@ -364,7 +364,7 @@ def test_company_cannot_assign_inactive_location():
     course = _make_course("LIN")
     company = _make_company(suffix="lin", school_year=year)
     assignment = _make_assignment(company, course, year, suffix="lin")
-    location = CompanyLocation.objects.create(company=company, name="Alvor", is_active=False)
+    location = CompanyLocation.objects.create(company=company, name="Localidade Exemplo", is_active=False)
 
     client = APIClient()
     client.force_authenticate(user=company.user)

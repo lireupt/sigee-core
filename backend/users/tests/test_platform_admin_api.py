@@ -11,13 +11,13 @@ from users.models import DomainEvent, DirectorProfile, Invitation, User
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -27,8 +27,8 @@ def _mk_user(username: str, email: str, role: str = "director") -> User:
 
 @pytest.mark.django_db
 def test_platform_admin_can_grant_user():
-    actor = _mk_user("pa_actor", "pa_actor@aesilves.pt", role="platform_admin")
-    target = _mk_user("target_u", "target_u@aesilves.pt", role="director")
+    actor = _mk_user("pa_actor", "pa_actor@escola.example", role="platform_admin")
+    target = _mk_user("target_u", "target_u@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -47,9 +47,9 @@ def test_platform_admin_can_grant_user():
 
 @pytest.mark.django_db
 def test_platform_admin_list_returns_only_platform_admin_users():
-    actor = _mk_user("pa_list", "pa_list@aesilves.pt", role="platform_admin")
-    _mk_user("pa_list_2", "pa_list_2@aesilves.pt", role="platform_admin")
-    _mk_user("dir_list", "dir_list@aesilves.pt", role="director")
+    actor = _mk_user("pa_list", "pa_list@escola.example", role="platform_admin")
+    _mk_user("pa_list_2", "pa_list_2@escola.example", role="platform_admin")
+    _mk_user("dir_list", "dir_list@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -61,8 +61,8 @@ def test_platform_admin_list_returns_only_platform_admin_users():
 
 @pytest.mark.django_db
 def test_non_admin_cannot_grant_platform_admin():
-    actor = _mk_user("director_actor", "director_actor@aesilves.pt", role="director")
-    target = _mk_user("target2", "target2@aesilves.pt", role="director")
+    actor = _mk_user("director_actor", "director_actor@escola.example", role="director")
+    target = _mk_user("target2", "target2@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -72,8 +72,8 @@ def test_non_admin_cannot_grant_platform_admin():
 
 @pytest.mark.django_db
 def test_super_director_forbidden_from_listing_platform_admins():
-    actor = _mk_user("sd_actor_list", "sd_actor_list@aesilves.pt", role="super_director")
-    _mk_user("pa_visible", "pa_visible@aesilves.pt", role="platform_admin")
+    actor = _mk_user("sd_actor_list", "sd_actor_list@escola.example", role="super_director")
+    _mk_user("pa_visible", "pa_visible@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -83,8 +83,8 @@ def test_super_director_forbidden_from_listing_platform_admins():
 
 @pytest.mark.django_db
 def test_super_director_forbidden_from_granting_platform_admin():
-    actor = _mk_user("sd_actor_grant", "sd_actor_grant@aesilves.pt", role="super_director")
-    target = _mk_user("sd_target_grant", "sd_target_grant@aesilves.pt", role="director")
+    actor = _mk_user("sd_actor_grant", "sd_actor_grant@escola.example", role="super_director")
+    target = _mk_user("sd_target_grant", "sd_target_grant@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -94,8 +94,8 @@ def test_super_director_forbidden_from_granting_platform_admin():
 
 @pytest.mark.django_db
 def test_super_director_forbidden_from_revoking_platform_admin():
-    actor = _mk_user("sd_actor_revoke", "sd_actor_revoke@aesilves.pt", role="super_director")
-    target = _mk_user("sd_target_revoke", "sd_target_revoke@aesilves.pt", role="platform_admin")
+    actor = _mk_user("sd_actor_revoke", "sd_actor_revoke@escola.example", role="super_director")
+    target = _mk_user("sd_target_revoke", "sd_target_revoke@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -107,12 +107,12 @@ def test_super_director_forbidden_from_revoking_platform_admin():
 def test_superuser_without_platform_admin_role_forbidden_from_admin_management():
     actor = User.objects.create_superuser(
         username="sys_admin_only",
-        email="sys_admin_only@aesilves.pt",
+        email="sys_admin_only@escola.example",
         password="pass",
     )
     actor.role = "director"
     actor.save(update_fields=["role"])
-    target = _mk_user("target3", "target3@aesilves.pt", role="director")
+    target = _mk_user("target3", "target3@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -125,7 +125,7 @@ def test_superuser_without_platform_admin_role_forbidden_from_admin_management()
 
 @pytest.mark.django_db
 def test_revoke_last_platform_admin_returns_conflict():
-    only_admin = _mk_user("only_admin", "only_admin@aesilves.pt", role="platform_admin")
+    only_admin = _mk_user("only_admin", "only_admin@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(only_admin)
 
@@ -137,8 +137,8 @@ def test_revoke_last_platform_admin_returns_conflict():
 
 @pytest.mark.django_db
 def test_revoke_platform_admin_when_multiple_exists():
-    actor = _mk_user("admin_a", "admin_a@aesilves.pt", role="platform_admin")
-    target = _mk_user("admin_b", "admin_b@aesilves.pt", role="platform_admin")
+    actor = _mk_user("admin_a", "admin_a@escola.example", role="platform_admin")
+    target = _mk_user("admin_b", "admin_b@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -157,8 +157,8 @@ def test_revoke_platform_admin_when_multiple_exists():
 
 @pytest.mark.django_db
 def test_grant_requires_confirm_string():
-    actor = _mk_user("pa_confirm", "pa_confirm@aesilves.pt", role="platform_admin")
-    target = _mk_user("target_confirm", "target_confirm@aesilves.pt", role="director")
+    actor = _mk_user("pa_confirm", "pa_confirm@escola.example", role="platform_admin")
+    target = _mk_user("target_confirm", "target_confirm@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -171,10 +171,10 @@ def test_grant_requires_confirm_string():
 @pytest.mark.django_db
 @patch("core.audit.logger")
 def test_admin_role_change_throttle_returns_429(_audit_logger, throttle_cache, settings):
-    actor = _mk_user("pa_thr", "pa_thr@aesilves.pt", role="platform_admin")
-    t1 = _mk_user("t1", "t1@aesilves.pt", role="director")
-    t2 = _mk_user("t2", "t2@aesilves.pt", role="director")
-    t3 = _mk_user("t3", "t3@aesilves.pt", role="director")
+    actor = _mk_user("pa_thr", "pa_thr@escola.example", role="platform_admin")
+    t1 = _mk_user("t1", "t1@escola.example", role="director")
+    t2 = _mk_user("t2", "t2@escola.example", role="director")
+    t3 = _mk_user("t3", "t3@escola.example", role="director")
 
     client = APIClient()
     client.force_authenticate(actor)
@@ -208,22 +208,22 @@ def test_admin_role_change_throttle_returns_429(_audit_logger, throttle_cache, s
 
 @pytest.mark.django_db
 def test_platform_admin_can_search_users():
-    actor = _mk_user("search_pa", "search_pa@aesilves.pt", role="platform_admin")
-    _mk_user("alice_one", "alice.one@aesilves.pt", role="director")
-    _mk_user("bob_user", "bob.user@aesilves.pt", role="student")
+    actor = _mk_user("search_pa", "search_pa@escola.example", role="platform_admin")
+    _mk_user("alice_one", "alice.one@escola.example", role="director")
+    _mk_user("bob_user", "bob.user@escola.example", role="student")
     client = APIClient()
     client.force_authenticate(actor)
 
     resp = client.get("/api/users/search/?q=alice")
     assert resp.status_code == status.HTTP_200_OK
     assert isinstance(resp.data, list)
-    assert any(row.get("email") == "alice.one@aesilves.pt" for row in resp.data)
+    assert any(row.get("email") == "alice.one@escola.example" for row in resp.data)
 
 
 @pytest.mark.django_db
 def test_non_admin_forbidden_to_search_users():
-    actor = _mk_user("search_dir", "search_dir@aesilves.pt", role="director")
-    _mk_user("alice_two", "alice.two@aesilves.pt", role="student")
+    actor = _mk_user("search_dir", "search_dir@escola.example", role="director")
+    _mk_user("alice_two", "alice.two@escola.example", role="student")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -233,10 +233,10 @@ def test_non_admin_forbidden_to_search_users():
 
 @pytest.mark.django_db
 def test_platform_admin_can_list_super_directors_and_pending_invites():
-    actor = _mk_user("pa_sd_list", "pa_sd_list@aesilves.pt", role="platform_admin")
-    super_dc = _mk_user("super_list", "super.list@aesilves.pt", role="super_director")
+    actor = _mk_user("pa_sd_list", "pa_sd_list@escola.example", role="platform_admin")
+    super_dc = _mk_user("super_list", "super.list@escola.example", role="super_director")
     Invitation.objects.create(
-        email="novo.super@aesilves.pt",
+        email="novo.super@escola.example",
         role="super_director",
         target_role="super_director",
         created_by=actor,
@@ -247,13 +247,13 @@ def test_platform_admin_can_list_super_directors_and_pending_invites():
     resp = client.get("/api/administrator/super-directors/")
     assert resp.status_code == status.HTTP_200_OK
     assert any(row.get("email") == super_dc.email for row in resp.data["users"])
-    assert any(row.get("email") == "novo.super@aesilves.pt" for row in resp.data["pending_invites"])
+    assert any(row.get("email") == "novo.super@escola.example" for row in resp.data["pending_invites"])
 
 
 @pytest.mark.django_db
 def test_platform_admin_can_grant_super_director():
-    actor = _mk_user("pa_sd_grant", "pa_sd_grant@aesilves.pt", role="platform_admin")
-    target = _mk_user("dir_sd_target", "dir_sd_target@aesilves.pt", role="director")
+    actor = _mk_user("pa_sd_grant", "pa_sd_grant@escola.example", role="platform_admin")
+    target = _mk_user("dir_sd_target", "dir_sd_target@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -280,8 +280,8 @@ def test_platform_admin_can_grant_super_director():
 
 @pytest.mark.django_db
 def test_platform_admin_can_promote_super_director_via_alias_endpoint():
-    actor = _mk_user("pa_sd_promote_alias", "pa_sd_promote_alias@aesilves.pt", role="platform_admin")
-    target = _mk_user("dir_sd_target_alias", "dir_sd_target_alias@aesilves.pt", role="director")
+    actor = _mk_user("pa_sd_promote_alias", "pa_sd_promote_alias@escola.example", role="platform_admin")
+    target = _mk_user("dir_sd_target_alias", "dir_sd_target_alias@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -297,17 +297,17 @@ def test_platform_admin_can_promote_super_director_via_alias_endpoint():
 
 @pytest.mark.django_db
 def test_platform_admin_can_invite_super_director():
-    actor = _mk_user("pa_sd_invite", "pa_sd_invite@aesilves.pt", role="platform_admin")
+    actor = _mk_user("pa_sd_invite", "pa_sd_invite@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(actor)
 
     resp = client.post(
         "/api/administrator/super-directors/invite/",
-        {"email": "novo.super.dc@aesilves.pt"},
+        {"email": "novo.super.dc@escola.example"},
         format="json",
     )
     assert resp.status_code == status.HTTP_201_CREATED
-    invite = Invitation.objects.get(email="novo.super.dc@aesilves.pt")
+    invite = Invitation.objects.get(email="novo.super.dc@escola.example")
     assert invite.target_role == "super_director"
     assert invite.created_by_id == actor.id
 
@@ -319,28 +319,28 @@ def test_platform_admin_can_invite_super_director():
 
 @pytest.mark.django_db
 def test_platform_admin_can_invite_super_director_via_alias_endpoint():
-    actor = _mk_user("pa_sd_invite_alias", "pa_sd_invite_alias@aesilves.pt", role="platform_admin")
+    actor = _mk_user("pa_sd_invite_alias", "pa_sd_invite_alias@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(actor)
 
     resp = client.post(
         "/api/administrator/invites/super-director/",
-        {"email": "super.alias@aesilves.pt"},
+        {"email": "super.alias@escola.example"},
         format="json",
     )
     assert resp.status_code == status.HTTP_201_CREATED
-    assert Invitation.objects.filter(email="super.alias@aesilves.pt", target_role="super_director").exists()
+    assert Invitation.objects.filter(email="super.alias@escola.example", target_role="super_director").exists()
 
 
 @pytest.mark.django_db
 def test_platform_admin_super_director_invite_requires_director_email_pattern():
-    actor = _mk_user("pa_sd_bad", "pa_sd_bad@aesilves.pt", role="platform_admin")
+    actor = _mk_user("pa_sd_bad", "pa_sd_bad@escola.example", role="platform_admin")
     client = APIClient()
     client.force_authenticate(actor)
 
     resp = client.post(
         "/api/administrator/super-directors/invite/",
-        {"email": "nome-apelido@aesilves.pt"},
+        {"email": "nome-apelido@escola.example"},
         format="json",
     )
     assert resp.status_code == status.HTTP_400_BAD_REQUEST
@@ -348,8 +348,8 @@ def test_platform_admin_super_director_invite_requires_director_email_pattern():
 
 @pytest.mark.django_db
 def test_non_admin_forbidden_from_super_director_management_endpoints():
-    actor = _mk_user("dir_sd_forbid", "dir_sd_forbid@aesilves.pt", role="director")
-    target = _mk_user("dir_sd_target2", "dir_sd_target2@aesilves.pt", role="director")
+    actor = _mk_user("dir_sd_forbid", "dir_sd_forbid@escola.example", role="director")
+    target = _mk_user("dir_sd_target2", "dir_sd_target2@escola.example", role="director")
     client = APIClient()
     client.force_authenticate(actor)
 
@@ -365,7 +365,7 @@ def test_non_admin_forbidden_from_super_director_management_endpoints():
     assert (
         client.post(
             "/api/administrator/super-directors/invite/",
-            {"email": "novo.super.dc@aesilves.pt"},
+            {"email": "novo.super.dc@escola.example"},
             format="json",
         ).status_code
         == status.HTTP_403_FORBIDDEN

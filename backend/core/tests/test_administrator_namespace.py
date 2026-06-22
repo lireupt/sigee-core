@@ -32,7 +32,7 @@ def test_administrator_namespace_routes_resolve_under_api_administrator():
 def test_legacy_api_admin_namespace_returns_404():
     admin_user = User.objects.create_user(
         username="admin_ns",
-        email="admin_ns@aesilves.pt",
+        email="admin_ns@escola.example",
         password="pass",
         role="platform_admin",
     )

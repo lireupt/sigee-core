@@ -41,14 +41,14 @@ def _assignment(slug="notif", *, assign_director_scope=True):
     course = Course.objects.create(name=f"Curso {slug}", code=f"N{slug[:4].upper()}")
     director = User.objects.create_user(
         username=f"dir_{slug}",
-        email=f"dir_{slug}@aesilves.pt",
+        email=f"dir_{slug}@escola.example",
         role="director",
         password="pass",
     )
     DirectorProfile.objects.get_or_create(user=director)
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -94,7 +94,7 @@ def _assignment(slug="notif", *, assign_director_scope=True):
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_ACTIVE,
         start_date=date(2026, 1, 5),

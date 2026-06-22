@@ -74,14 +74,14 @@ def _mk_entry(*, status_value=InternshipDailyLogEntry.STATUS_DRAFT, suffix="21")
     course = Course.objects.create(name=f"Curso {suffix}", code=f"TDL{suffix}")
     director = User.objects.create_user(
         username=f"dir_evd_{suffix}",
-        email=f"dir_evd_{suffix}@aesilves.pt",
+        email=f"dir_evd_{suffix}@escola.example",
         role="director",
         password="pass",
     )
     _link_director_to_course(director, school_year, course)
     student = User.objects.create_user(
         username=f"stud_evd_{suffix}",
-        email=f"stud_evd_{suffix}@aesilves.pt",
+        email=f"stud_evd_{suffix}@escola.example",
         role="student",
         password="pass",
     )
@@ -105,7 +105,7 @@ def _mk_entry(*, status_value=InternshipDailyLogEntry.STATUS_DRAFT, suffix="21")
         title=f"Estágio Evidência {suffix}",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=school_year.starts_on + timedelta(days=10),
         end_date=school_year.starts_on + timedelta(days=40),
@@ -312,7 +312,7 @@ def test_oversized_file_is_rejected(settings, tmp_path):
 def test_non_owner_cannot_upload_or_delete(settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path
     _school_year, _course, _director, _student, _company, _assignment, entry = _mk_entry(suffix="26")
-    outsider = User.objects.create_user(username="other_student", email="other_student@aesilves.pt", role="student", password="pass")
+    outsider = User.objects.create_user(username="other_student", email="other_student@escola.example", role="student", password="pass")
 
     evidence = InternshipDailyLogEvidence.objects.create(
         entry=entry,
@@ -364,7 +364,7 @@ def test_director_can_list_scoped_evidences(settings, tmp_path):
 def test_out_of_scope_director_cannot_list_evidences(settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path
     school_year, _course, _director, _student, _company, _assignment, entry = _mk_entry(suffix="28")
-    outsider = User.objects.create_user(username="dir_out_evd", email="dir_out_evd@aesilves.pt", role="director", password="pass")
+    outsider = User.objects.create_user(username="dir_out_evd", email="dir_out_evd@escola.example", role="director", password="pass")
     other_course = Course.objects.create(name="Outro Curso", code="OTH-EVD")
     _link_director_to_course(outsider, school_year, other_course)
 
@@ -481,7 +481,7 @@ def test_student_cannot_upload_attachment_to_approved_exception(settings, tmp_pa
 def test_non_owner_cannot_upload_attachment_to_expected_day_exception(settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path
     _student, _assignment, expected_day, _exception = _mk_expected_day_exception(suffix="34")
-    outsider = User.objects.create_user(username="other_student_exc", email="other_student_exc@aesilves.pt", role="student", password="pass")
+    outsider = User.objects.create_user(username="other_student_exc", email="other_student_exc@escola.example", role="student", password="pass")
 
     client = APIClient()
     client.force_authenticate(outsider)

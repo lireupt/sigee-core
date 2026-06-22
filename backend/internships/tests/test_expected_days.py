@@ -73,7 +73,7 @@ def _mk_company(*, course, school_year, slug="expected"):
 def _mk_director(*, course, school_year, slug="expected"):
     user = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"{slug}@aesilves.pt",
+        email=f"{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -91,7 +91,7 @@ def _mk_director(*, course, school_year, slug="expected"):
 def _mk_student(*, course, school_year, slug="expected"):
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"{slug}@aesilves.pt",
+        email=f"{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -120,7 +120,7 @@ def _mk_assignment(*, final_start, final_end, status=InternshipAssignment.STATUS
         school_year=school_year,
         title="Estágio esperado",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         final_start_date=final_start,
@@ -162,7 +162,7 @@ def _mk_proposed_assignment_for_daily_log(*, final_start, final_end, weekdays, s
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         start_date=final_start,
@@ -334,7 +334,7 @@ def test_generation_falls_back_to_legacy_final_fields_when_no_child_rows_exist()
         school_year=school_year,
         title="Fallback final",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         final_start_date=date(2025, 10, 6),
@@ -385,7 +385,7 @@ def test_finalize_schedule_generates_expected_days_for_existing_accepted_assignm
         school_year=school_year,
         title="Finalize hook",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
     )
@@ -434,7 +434,7 @@ def test_generation_does_nothing_without_final_schedule():
         school_year=school_year,
         title="No final",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
     )

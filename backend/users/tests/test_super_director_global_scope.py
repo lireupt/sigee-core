@@ -35,13 +35,13 @@ from users.models import (
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -92,7 +92,7 @@ def _operational_group(*, name, course, super_director=None, director=None):
 
 @pytest.mark.django_db
 def test_super_director_with_supervisor_memberships_sees_everything():
-    """A SuperDC who happens to also be supervisor of some groups (Helder-like)
+    """A SuperDC who happens to also be supervisor of some groups
     must still see every course's data — supervisor memberships do not
     restrict, they only document the coordination areas owned by that user.
     """
@@ -102,14 +102,14 @@ def test_super_director_with_supervisor_memberships_sees_everything():
     course_b = Course.objects.create(name="Turismo", code="TUR")
     course_c = Course.objects.create(name="Mecânica", code="MEC")  # supervised by nobody
 
-    helder = User.objects.create_user(
-        username="helder",
-        email="helder-oliveira@aesilves.pt",
+    super_demo = User.objects.create_user(
+        username="super.demo",
+        email="super.demo@escola.example",
         password="pass",
         role="super_director",
     )
-    _operational_group(name="Grupo INF", course=course_a, super_director=helder)
-    _operational_group(name="Grupo TUR", course=course_b, super_director=helder)
+    _operational_group(name="Grupo INF", course=course_a, super_director=super_demo)
+    _operational_group(name="Grupo TUR", course=course_b, super_director=super_demo)
     _operational_group(name="Grupo MEC", course=course_c)  # nobody supervises this
 
     _class_group(course_a, school_year, code="INF-A")
@@ -117,14 +117,14 @@ def test_super_director_with_supervisor_memberships_sees_everything():
     _class_group(course_c, school_year, code="MEC-A")
 
     client = APIClient()
-    client.force_authenticate(helder)
+    client.force_authenticate(super_demo)
 
     courses = client.get("/api/courses/", {"page_size": "100"})
     assert courses.status_code == status.HTTP_200_OK
     payload = courses.data["results"] if isinstance(courses.data, dict) and "results" in courses.data else courses.data
     course_codes = {item["code"] for item in payload}
     assert {"INF", "TUR", "MEC"}.issubset(course_codes), (
-        f"Helder must see every course, including those he does not supervise. Got: {course_codes}"
+        f"Super director must see every course, including those he does not supervise. Got: {course_codes}"
     )
 
 
@@ -142,7 +142,7 @@ def test_super_director_without_supervisor_memberships_still_sees_everything():
 
     luisa = User.objects.create_user(
         username="luisa",
-        email="luisa.coelho@aesilves.pt",
+        email="luisa.coelho@escola.example",
         password="pass",
         role="super_director",
     )
@@ -195,7 +195,7 @@ def test_super_director_can_invite_students_for_any_course_class_group():
     course = Course.objects.create(name="Informática", code="INF")
     luisa = User.objects.create_user(
         username="luisa_invite",
-        email="luisa_invite@aesilves.pt",
+        email="luisa_invite@escola.example",
         password="pass",
         role="super_director",
     )
@@ -206,7 +206,7 @@ def test_super_director_can_invite_students_for_any_course_class_group():
     client.force_authenticate(luisa)
 
     payload = {
-        "email": "a99001@aesilves.pt",
+        "email": "a99001@escola.example",
         "role": "student",
         "meta": {
             "course_id": str(course.id),
@@ -218,7 +218,7 @@ def test_super_director_can_invite_students_for_any_course_class_group():
     }
     resp = client.post("/api/invites/", payload, format="json", HTTP_X_ACTING_CONTEXT="super_director")
     assert resp.status_code == status.HTTP_201_CREATED, resp.data
-    assert Invite.objects.filter(email="a99001@aesilves.pt").exists()
+    assert Invite.objects.filter(email="a99001@escola.example").exists()
 
 
 @pytest.mark.django_db
@@ -233,7 +233,7 @@ def test_director_acting_context_still_scoped_by_membership():
 
     dc = User.objects.create_user(
         username="regular_dc",
-        email="regular_dc@aesilves.pt",
+        email="regular_dc@escola.example",
         password="pass",
         role="director",
     )
@@ -252,8 +252,8 @@ def test_director_acting_context_still_scoped_by_membership():
         is_active=True,
     )
 
-    student_in = User.objects.create_user(username="stu_in", email="a99002@aesilves.pt", role="student", password="pass")
-    student_out = User.objects.create_user(username="stu_out", email="a99003@aesilves.pt", role="student", password="pass")
+    student_in = User.objects.create_user(username="stu_in", email="a99002@escola.example", role="student", password="pass")
+    student_out = User.objects.create_user(username="stu_out", email="a99003@escola.example", role="student", password="pass")
     profile_in = StudentProfile.objects.create(user=student_in, course=course_a)
     profile_out = StudentProfile.objects.create(user=student_out, course=course_b)
     StudentEnrollment.objects.create(
@@ -300,7 +300,7 @@ def test_dual_role_user_in_director_context_is_still_scoped():
 
     user = User.objects.create_user(
         username="dual",
-        email="dual@aesilves.pt",
+        email="dual@escola.example",
         password="pass",
         role="super_director",
     )

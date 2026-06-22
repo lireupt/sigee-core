@@ -23,13 +23,13 @@ class AnnualClassGroupApiTest(APITestCase):
         _curricular_year(3)
         self.super_director = User.objects.create_user(
             username="sd_annual",
-            email="sd_annual@aesilves.pt",
+            email="sd_annual@escola.example",
             password="pass",
             role="super_director",
         )
         self.director = User.objects.create_user(
             username="dir_annual",
-            email="dir_annual@aesilves.pt",
+            email="dir_annual@escola.example",
             password="pass",
             role="director",
         )
@@ -39,7 +39,7 @@ class AnnualClassGroupApiTest(APITestCase):
 
     def test_overview_counts_school_year_activity(self):
         group = ClassGroup.objects.create(school_year=self.source_year, course=self.course, curricular_year=1, code="1INF")
-        student_user = User.objects.create_user(username="student1", email="s1@aesilves.pt", password="pass", role="student")
+        student_user = User.objects.create_user(username="student1", email="s1@escola.example", password="pass", role="student")
         profile = StudentProfile.objects.create(user=student_user, student_number="1")
         StudentEnrollment.objects.create(
             student_profile=profile,

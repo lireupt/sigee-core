@@ -50,7 +50,7 @@ def _mk_completed_assignment(slug="student_eval"):
     course = Course.objects.create(name="Informatica", code=f"IFE{slug[-1]}")
     director = User.objects.create_user(
         username=f"dir_{slug}",
-        email=f"dir_{slug}@aesilves.pt",
+        email=f"dir_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -127,7 +127,7 @@ def test_student_cannot_read_or_download_non_finalized_final_evaluation(evaluati
 def test_student_cannot_access_another_students_final_evaluation():
     school_year = _active_year()
     course = Course.objects.create(name="Multimedia", code="MMFE")
-    director = User.objects.create_user(username="dir_eval_other", email="dir_eval_other@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_eval_other", email="dir_eval_other@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="student_eval_5", course=course, school_year=school_year, director=director)
     other_assignment = _mk_assignment_scope(slug="student_eval_6", course=course, school_year=school_year, director=director)
@@ -160,7 +160,7 @@ def test_director_cannot_access_final_evaluation_outside_curricular_year_scope_b
     course = Course.objects.create(name="Informática", code="IFECY")
     director = User.objects.create_user(
         username="dir_eval_cy",
-        email="dir_eval_cy@aesilves.pt",
+        email="dir_eval_cy@escola.example",
         role="director",
         password="pass",
     )

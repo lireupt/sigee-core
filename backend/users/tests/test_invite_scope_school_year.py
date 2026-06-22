@@ -61,7 +61,7 @@ def _invite(course, school_year_code, email_suffix):
     raw = str(uuid.uuid4())
     token_hash = hashlib.sha256(f"{raw}{settings.SECRET_KEY}".encode()).hexdigest()
     return Invite.objects.create(
-        email=f"a{email_suffix}@aesilves.pt",
+        email=f"a{email_suffix}@escola.example",
         target_role="student",
         scope_course=course,
         scope_school_year=school_year_code,
@@ -94,7 +94,7 @@ def test_dc_sees_only_current_year_invites():
     data = response.json()
     emails = [item["email"] for item in data.get("results", data if isinstance(data, list) else [])]
     assert invite_current.email in emails
-    assert "a22222@aesilves.pt" not in emails
+    assert "a22222@escola.example" not in emails
 
 
 @pytest.mark.django_db
@@ -112,5 +112,5 @@ def test_super_dc_sees_all_years():
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
     emails = [item["email"] for item in data.get("results", data if isinstance(data, list) else [])]
-    assert "a33333@aesilves.pt" in emails
-    assert "a44444@aesilves.pt" in emails
+    assert "a33333@escola.example" in emails
+    assert "a44444@escola.example" in emails

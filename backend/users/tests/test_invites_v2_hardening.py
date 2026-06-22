@@ -26,13 +26,13 @@ from users.models import (
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -80,7 +80,7 @@ def _grant_operational_course_year(user, course, school_year, curricular_years):
 def test_unique_active_invite_constraint_blocks_duplicate_rows():
     course = Course.objects.create(name="TIS", code="TIS")
     Invite.objects.create(
-        email="a12345@aesilves.pt",
+        email="a12345@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -93,7 +93,7 @@ def test_unique_active_invite_constraint_blocks_duplicate_rows():
     with pytest.raises(IntegrityError):
         with transaction.atomic():
             Invite.objects.create(
-                email="A12345@aesilves.pt",
+                email="A12345@escola.example",
                 role="student",
                 target_role="student",
                 status=Invite.STATUS_PENDING,
@@ -108,7 +108,7 @@ def test_unique_active_invite_constraint_blocks_duplicate_rows():
 @pytest.mark.django_db
 @patch("users.invite_views.send_student_invite_email")
 def test_create_duplicate_returns_conflict_with_existing_invite_payload(_send_email):
-    director, director_profile = _make_director("dir@aesilves.pt")
+    director, director_profile = _make_director("dir@escola.example")
     course = Course.objects.create(name="ENG", code="ENG")
     _grant_course(director_profile, course)
     school_year = SchoolYear.objects.get(code="2025/2026")
@@ -117,7 +117,7 @@ def test_create_duplicate_returns_conflict_with_existing_invite_payload(_send_em
     client = APIClient()
     client.force_authenticate(director)
     payload = {
-        "email": "a54321@aesilves.pt",
+        "email": "a54321@escola.example",
         "role": "student",
         "meta": {
             "course_id": str(course.id),
@@ -137,7 +137,7 @@ def test_create_duplicate_returns_conflict_with_existing_invite_payload(_send_em
 @pytest.mark.django_db
 @patch("users.invite_views.send_student_invite_email")
 def test_director_student_invite_validates_curricular_year_scope(_send_email):
-    director, _profile = _make_director("scoped-invite@aesilves.pt")
+    director, _profile = _make_director("scoped-invite@escola.example")
     course = Course.objects.create(name="Informática", code="INF")
     school_year = SchoolYear.objects.create(
         code="2025/2026",
@@ -194,7 +194,7 @@ def test_director_student_invite_validates_curricular_year_scope(_send_email):
     )
 
     assert allowed.status_code == status.HTTP_201_CREATED
-    assert Invite.objects.get(email="a54321@aesilves.pt").meta["curricular_year"] == 2
+    assert Invite.objects.get(email="a54321@escola.example").meta["curricular_year"] == 2
     assert blocked.status_code == status.HTTP_403_FORBIDDEN
     assert "Não tem permissão" in blocked.data["detail"]
 
@@ -202,15 +202,15 @@ def test_director_student_invite_validates_curricular_year_scope(_send_email):
 @pytest.mark.django_db
 @patch("users.invite_views.send_student_invite_email")
 def test_resend_and_revoke_are_scoped_to_creator_or_course(_send_email):
-    d1, d1_profile = _make_director("d1@aesilves.pt")
-    d2, d2_profile = _make_director("d2@aesilves.pt")
+    d1, d1_profile = _make_director("d1@escola.example")
+    d2, d2_profile = _make_director("d2@escola.example")
     c1 = Course.objects.create(name="TIS", code="TIS")
     c2 = Course.objects.create(name="MEC", code="MEC")
     _grant_course(d1_profile, c1)
     _grant_course(d2_profile, c2)
 
     invite = Invite.objects.create(
-        email="a11111@aesilves.pt",
+        email="a11111@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -240,7 +240,7 @@ def test_resend_and_revoke_are_scoped_to_creator_or_course(_send_email):
 def test_accept_is_idempotent_for_same_user():
     course = Course.objects.create(name="ELE", code="ELE")
     invite = Invite.objects.create(
-        email="a99999@aesilves.pt",
+        email="a99999@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -258,7 +258,7 @@ def test_accept_is_idempotent_for_same_user():
     )
     user = User.objects.create_user(
         username="student99999",
-        email="a99999@aesilves.pt",
+        email="a99999@escola.example",
         password="pass1234",
         role="student",
     )
@@ -278,7 +278,7 @@ def test_accept_is_idempotent_for_same_user():
 @pytest.mark.django_db
 def test_accept_rejects_email_mismatch_and_inactive_states():
     invite = Invite.objects.create(
-        email="a22222@aesilves.pt",
+        email="a22222@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_REVOKED,
@@ -287,7 +287,7 @@ def test_accept_rejects_email_mismatch_and_inactive_states():
     )
     user = User.objects.create_user(
         username="other",
-        email="other@aesilves.pt",
+        email="other@escola.example",
         password="pass1234",
         role="student",
     )
@@ -297,7 +297,7 @@ def test_accept_rejects_email_mismatch_and_inactive_states():
     mismatch = client.post("/api/invites/accept/", {"token": "tok-rev"}, format="json")
     assert mismatch.status_code == status.HTTP_403_FORBIDDEN
 
-    user.email = "a22222@aesilves.pt"
+    user.email = "a22222@escola.example"
     user.save(update_fields=["email"])
     revoked = client.post("/api/invites/accept/", {"token": "tok-rev"}, format="json")
     assert revoked.status_code == status.HTTP_400_BAD_REQUEST
@@ -312,7 +312,7 @@ def test_accept_rejects_email_mismatch_and_inactive_states():
 @pytest.mark.django_db
 @patch("users.invite_views.send_student_invite_email")
 def test_bulk_send_handles_duplicates_gracefully(_send_email):
-    director, director_profile = _make_director("bulk@aesilves.pt")
+    director, director_profile = _make_director("bulk@escola.example")
     course = Course.objects.create(name="TIS", code="TIS")
     _grant_course(director_profile, course)
     school_year = SchoolYear.objects.get(code="2025/2026")
@@ -322,11 +322,11 @@ def test_bulk_send_handles_duplicates_gracefully(_send_email):
     client.force_authenticate(director)
     rows = [
         {
-            "email": "a33333@aesilves.pt",
+            "email": "a33333@escola.example",
             "meta": {"course_id": str(course.id), "class_group_id": cg.id, "school_year": "2025/2026", "curricular_year": 2, "nif": "123456789"},
         },
         {
-            "email": "a33333@aesilves.pt",
+            "email": "a33333@escola.example",
             "meta": {"course_id": str(course.id), "class_group_id": cg.id, "school_year": "2025/2026", "curricular_year": 2, "nif": "123456789"},
         },
     ]
@@ -340,11 +340,11 @@ def test_bulk_send_handles_duplicates_gracefully(_send_email):
 @patch("users.invite_views.send_student_invite_email")
 @override_settings(INVITE_RESEND_COOLDOWN_SECONDS=300)
 def test_resend_immediately_returns_cooldown_conflict(_send_email):
-    director, director_profile = _make_director("cooldown@aesilves.pt")
+    director, director_profile = _make_director("cooldown@escola.example")
     course = Course.objects.create(name="TIS", code="TIS")
     _grant_course(director_profile, course)
     invite = Invite.objects.create(
-        email="a77777@aesilves.pt",
+        email="a77777@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -373,11 +373,11 @@ def test_resend_immediately_returns_cooldown_conflict(_send_email):
 @patch("users.invite_views.send_student_invite_email")
 @override_settings(INVITE_RESEND_COOLDOWN_SECONDS=60)
 def test_resend_after_cooldown_succeeds(_send_email):
-    director, director_profile = _make_director("cooldownok@aesilves.pt")
+    director, director_profile = _make_director("cooldownok@escola.example")
     course = Course.objects.create(name="ENG", code="ENG")
     _grant_course(director_profile, course)
     invite = Invite.objects.create(
-        email="a88888@aesilves.pt",
+        email="a88888@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -401,12 +401,12 @@ def test_resend_after_cooldown_succeeds(_send_email):
 @pytest.mark.django_db
 @patch("users.invite_views.send_student_invite_email")
 def test_resend_reactivates_inactive_invite(_send_email):
-    director, director_profile = _make_director("reactivate@aesilves.pt")
+    director, director_profile = _make_director("reactivate@escola.example")
     course = Course.objects.create(name="INF", code="INF")
     _grant_course(director_profile, course)
     old_expiry = timezone.now() - timedelta(days=2)
     invite = Invite.objects.create(
-        email="a10101@aesilves.pt",
+        email="a10101@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_EXPIRED,
@@ -434,12 +434,12 @@ def test_resend_reactivates_inactive_invite(_send_email):
 @pytest.mark.django_db
 @patch("users.invite_views.send_student_invite_email")
 def test_resend_inactive_invite_conflicts_when_active_invite_exists(_send_email):
-    director, director_profile = _make_director("reactivate-conflict@aesilves.pt")
+    director, director_profile = _make_director("reactivate-conflict@escola.example")
     course = Course.objects.create(name="QA", code="QA")
     _grant_course(director_profile, course)
 
     Invite.objects.create(
-        email="a20202@aesilves.pt",
+        email="a20202@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -452,7 +452,7 @@ def test_resend_inactive_invite_conflicts_when_active_invite_exists(_send_email)
         meta={"course_id": str(course.id), "school_year": "2025/2026", "curricular_year": 2},
     )
     stale_invite = Invite.objects.create(
-        email="a20202@aesilves.pt",
+        email="a20202@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_FAILED,
@@ -475,11 +475,11 @@ def test_resend_inactive_invite_conflicts_when_active_invite_exists(_send_email)
 
 @pytest.mark.django_db
 def test_delete_inactive_invite_succeeds():
-    director, director_profile = _make_director("delete@aesilves.pt")
+    director, director_profile = _make_director("delete@escola.example")
     course = Course.objects.create(name="ARQ", code="ARQ")
     _grant_course(director_profile, course)
     invite = Invite.objects.create(
-        email="a30303@aesilves.pt",
+        email="a30303@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_FAILED,
@@ -501,11 +501,11 @@ def test_delete_inactive_invite_succeeds():
 
 @pytest.mark.django_db
 def test_delete_pending_invite_returns_error():
-    director, director_profile = _make_director("delete-pending@aesilves.pt")
+    director, director_profile = _make_director("delete-pending@escola.example")
     course = Course.objects.create(name="MKT", code="MKT")
     _grant_course(director_profile, course)
     invite = Invite.objects.create(
-        email="a40404@aesilves.pt",
+        email="a40404@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,

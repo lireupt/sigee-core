@@ -69,7 +69,7 @@ def _link_super_director(super_director, course):
 
 
 def _mk_company(
-    name="Empresa Pestana",
+    name="Empresa Demo",
     nif="123456789",
     course=None,
     school_year=None,
@@ -111,7 +111,7 @@ def _error_fields(response):
 def _mk_director():
     return User.objects.create_user(
         username="dc",
-        email="dc@aesilves.pt",
+        email="dc@escola.example",
         password="pass",
         role="director",
         first_name="Hélder",

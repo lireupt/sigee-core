@@ -199,7 +199,7 @@ def test_pending_company_blocked_until_validated():
     # Validate via Super Diretor
     super_director = User.objects.create_user(
         username="super_company_signup",
-        email="super_company_signup@aesilves.pt",
+        email="super_company_signup@escola.example",
         password="pass",
         role="super_director",
     )

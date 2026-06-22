@@ -18,7 +18,7 @@ from users.models import StudentProfile
 def test_student_without_guardian_consent_keeps_normal_access():
     """Spec 5: student without parental consent keeps normal access."""
     make_guardian_document()  # active, applies to students
-    student = make_user("stud_normal_access", "stud_normal_access@aesilves.pt", "student")
+    student = make_user("stud_normal_access", "stud_normal_access@escola.example", "student")
     StudentProfile.objects.create(user=student)
 
     client = APIClient()
@@ -38,7 +38,7 @@ def test_student_never_receives_blocking_modal_even_with_required_docs():
     """Spec 6: even with an active required adult doc, the student is free."""
     make_adult_required_consent()  # required, adult-only
     make_guardian_document()
-    student = make_user("stud_no_modal", "stud_no_modal@aesilves.pt", "student")
+    student = make_user("stud_no_modal", "stud_no_modal@escola.example", "student")
 
     client = APIClient()
     client.force_authenticate(user=student)
@@ -58,7 +58,7 @@ def test_student_never_receives_blocking_modal_even_with_required_docs():
 def test_missing_guardian_document_does_not_block_student():
     """Spec 10: absence of a signed document never blocks the student."""
     # No guardian document at all → status is None (not applicable), still free.
-    student = make_user("stud_no_doc", "stud_no_doc@aesilves.pt", "student")
+    student = make_user("stud_no_doc", "stud_no_doc@escola.example", "student")
 
     client = APIClient()
     client.force_authenticate(user=student)

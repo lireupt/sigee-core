@@ -97,7 +97,7 @@ def test_assignments_list_defaults_to_active_school_year():
     active = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
     prev = _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
 
-    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir", email="dir@escola.example", role="director", password="pass")
     course = Course.objects.create(name="TIS", code="TIS")
     _link_director_to_course(director, active, course)
     _link_director_to_course(director, prev, course)
@@ -105,7 +105,7 @@ def test_assignments_list_defaults_to_active_school_year():
     _, company = _mk_company("comp@company.com", "123456789")
     CompanyCourse.objects.create(company=company, course=course, is_active=True)
     internship = _mk_internship(company, course)
-    student = User.objects.create_user(username="stud", email="stud@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud", email="stud@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, class_group="12A")
     InternshipAssignment.objects.create(
         internship=internship,
@@ -132,7 +132,7 @@ def test_assignments_list_returns_requested_school_year():
     active = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
     prev = _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
 
-    director = User.objects.create_user(username="dir_req", email="dir_req@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_req", email="dir_req@escola.example", role="director", password="pass")
     course = Course.objects.create(name="REQ", code="REQ")
     _link_director_to_course(director, active, course)
     _link_director_to_course(director, prev, course)
@@ -140,7 +140,7 @@ def test_assignments_list_returns_requested_school_year():
     _, company = _mk_company("comp_req@company.com", "111111111")
     CompanyCourse.objects.create(company=company, course=course, is_active=True)
     internship = _mk_internship(company, course)
-    student = User.objects.create_user(username="sreq", email="sreq@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="sreq", email="sreq@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, class_group="12R")
     InternshipAssignment.objects.create(
         internship=internship,
@@ -166,7 +166,7 @@ def test_assignments_list_prefers_enrollment_school_year_over_legacy_academic_ye
     active = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
     prev = _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
 
-    director = User.objects.create_user(username="dir_enr", email="dir_enr@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_enr", email="dir_enr@escola.example", role="director", password="pass")
     course = Course.objects.create(name="ARC", code="ARC")
     _link_director_to_course(director, active, course)
     _link_director_to_course(director, prev, course)
@@ -174,7 +174,7 @@ def test_assignments_list_prefers_enrollment_school_year_over_legacy_academic_ye
     _, company = _mk_company("comp_enr@company.com", "222222222")
     CompanyCourse.objects.create(company=company, course=course, is_active=True)
     internship = _mk_internship(company, course)
-    student = User.objects.create_user(username="senr", email="senr@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="senr", email="senr@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, class_group="12E")
     active_enrollment = _mk_enrollment(profile, active, course)
     prev_enrollment = _mk_enrollment(profile, prev, course)
@@ -206,7 +206,7 @@ def test_assignments_list_prefers_enrollment_school_year_over_legacy_academic_ye
 @pytest.mark.django_db
 def test_assignments_list_invalid_school_year_returns_400():
     _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
-    director = User.objects.create_user(username="dir_bad", email="dir_bad@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_bad", email="dir_bad@escola.example", role="director", password="pass")
     client = APIClient()
     client.force_authenticate(director)
     resp = client.get("/api/assignments/?school_year=2099/2100")
@@ -220,10 +220,10 @@ def test_cross_year_assignment_reads_follow_permanent_course_scope():
     active = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
     prev = _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
 
-    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir2", email="dir2@escola.example", role="director", password="pass")
     super_director = User.objects.create_user(
         username="sup",
-        email="sup@aesilves.pt",
+        email="sup@escola.example",
         role="super_director",
         password="pass",
     )
@@ -235,7 +235,7 @@ def test_cross_year_assignment_reads_follow_permanent_course_scope():
     _, company = _mk_company("comp2@company.com", "987654321")
     CompanyCourse.objects.create(company=company, course=course, is_active=True)
     internship = _mk_internship(company, course)
-    student = User.objects.create_user(username="stud2", email="stud2@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud2", email="stud2@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, class_group="12B")
     InternshipAssignment.objects.create(
         internship=internship,
@@ -264,14 +264,14 @@ def test_assignment_object_endpoint_requires_matching_school_year_context():
     active = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
     _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
 
-    director = User.objects.create_user(username="dir3", email="dir3@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir3", email="dir3@escola.example", role="director", password="pass")
     course = Course.objects.create(name="MEC", code="MEC")
     _link_director_to_course(director, active, course)
 
     _, company = _mk_company("comp3@company.com", "123123123")
     CompanyCourse.objects.create(company=company, course=course, is_active=True)
     internship = _mk_internship(company, course)
-    student = User.objects.create_user(username="stud3", email="stud3@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud3", email="stud3@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, class_group="12C")
     assignment = InternshipAssignment.objects.create(
         internship=internship,
@@ -295,11 +295,11 @@ def test_technician_timesheet_list_is_course_scoped_for_year():
 
     technician = User.objects.create_user(
         username="tech",
-        email="tech@aesilves.pt",
+        email="tech@escola.example",
         role="staff_technician",
         password="pass",
     )
-    director = User.objects.create_user(username="dir4", email="dir4@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir4", email="dir4@escola.example", role="director", password="pass")
     course_a = Course.objects.create(name="A", code="A")
     course_b = Course.objects.create(name="B", code="B")
     TechnicianCourse.objects.create(technician=technician, course=course_a, school_year=active, is_active=True)
@@ -310,8 +310,8 @@ def test_technician_timesheet_list_is_course_scoped_for_year():
     internship_a = _mk_internship(company, course_a, status_value=Internship.STATUS_ACTIVE)
     internship_b = _mk_internship(company, course_b, status_value=Internship.STATUS_ACTIVE)
 
-    student_a = User.objects.create_user(username="sa", email="sa@aesilves.pt", role="student", password="pass")
-    student_b = User.objects.create_user(username="sb", email="sb@aesilves.pt", role="student", password="pass")
+    student_a = User.objects.create_user(username="sa", email="sa@escola.example", role="student", password="pass")
+    student_b = User.objects.create_user(username="sb", email="sb@escola.example", role="student", password="pass")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a, curso=course_a.name, class_group="A1")
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b, curso=course_b.name, class_group="B1")
     InternshipAssignment.objects.create(
@@ -365,7 +365,7 @@ def test_assignments_list_returns_400_when_no_active_school_year():
     )
     director = User.objects.create_user(
         username="dir_no_active",
-        email="dir_no_active@aesilves.pt",
+        email="dir_no_active@escola.example",
         role="director",
         password="pass",
     )

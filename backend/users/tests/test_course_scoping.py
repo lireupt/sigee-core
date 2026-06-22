@@ -21,13 +21,13 @@ from users.utils.course_scopes import get_course_scope_entries_for_context
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -91,7 +91,7 @@ def test_director_cannot_invite_student_outside_scope():
     resp = client.post(
         "/api/invites/",
         {
-            "email": "a12345@aesilves.pt",
+            "email": "a12345@escola.example",
             "role": "student",
             "meta": {
                 "course_id": str(course_b.id),
@@ -111,7 +111,7 @@ def test_super_director_can_assign_courses_to_director():
     super_director = User.objects.create_user(
         username="sup", email="sup@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir", email="dir@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="TIS", code="TIS")
     _link_super_director_to_director_and_course(super_director, director, course)
@@ -137,7 +137,7 @@ def test_super_director_can_assign_course_to_director_without_operational_member
     )
     director = User.objects.create_user(
         username="dir_assign_no_membership",
-        email="dir.assignnomembership@aesilves.pt",
+        email="dir.assignnomembership@escola.example",
         role="director",
         password="pass",
     )
@@ -169,8 +169,8 @@ def test_director_course_update_rejects_mismatched_director_id_payload():
     super_director = User.objects.create_user(
         username="sup_mismatch", email="sup_mismatch@example.com", role="super_director", password="pass"
     )
-    director_a = User.objects.create_user(username="dir_a_mismatch", email="dir_a_mismatch@aesilves.pt", role="director", password="pass")
-    director_b = User.objects.create_user(username="dir_b_mismatch", email="dir_b_mismatch@aesilves.pt", role="director", password="pass")
+    director_a = User.objects.create_user(username="dir_a_mismatch", email="dir_a_mismatch@escola.example", role="director", password="pass")
+    director_b = User.objects.create_user(username="dir_b_mismatch", email="dir_b_mismatch@escola.example", role="director", password="pass")
     director_profile_a = DirectorProfile.objects.create(user=director_a)
     director_profile_b = DirectorProfile.objects.create(user=director_b)
     course = Course.objects.create(name="Informática", code="INF-MISMATCH")
@@ -205,7 +205,7 @@ def test_director_list_exposes_onboarding_interest_for_course_assignment_modal()
     )
     director = User.objects.create_user(
         username="dir_onboarding_modal",
-        email="dir_onboarding_modal@aesilves.pt",
+        email="dir_onboarding_modal@escola.example",
         first_name="Hélder",
         last_name="Oliveira",
         role="director",
@@ -241,8 +241,8 @@ def test_director_list_includes_active_director_without_courses_membership_or_pr
         password="pass",
     )
     director = User.objects.create_user(
-        username="helder_almeida",
-        email="helder.almeida@aesilves.pt",
+        username="super.demo",
+        email="super.demo@escola.example",
         first_name="Hélder",
         last_name="Almeida",
         role="director",
@@ -266,7 +266,7 @@ def test_director_list_includes_active_director_without_courses_membership_or_pr
 
     assert resp.status_code == status.HTTP_200_OK
     item = next(item for item in resp.data["results"] if item["id"] == director_profile.id)
-    assert item["email"] == "helder.almeida@aesilves.pt"
+    assert item["email"] == "super.demo@escola.example"
     assert item["full_name"] == "Hélder Almeida"
     assert item["is_active"] is True
     assert item["user_is_active"] is True
@@ -283,7 +283,7 @@ def test_director_list_keeps_director_with_courses_visible():
     )
     director = User.objects.create_user(
         username="dir_with_courses",
-        email="dir.withcourses@aesilves.pt",
+        email="dir.withcourses@escola.example",
         role="director",
         password="pass",
     )
@@ -318,7 +318,7 @@ def test_super_director_can_remove_director_course_without_active_class_group_sc
     super_director = User.objects.create_user(
         username="sup_remove_course", email="sup_remove_course@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_remove_course", email="dir_remove_course@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_remove_course", email="dir_remove_course@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course_a = Course.objects.create(name="Informática", code="INF-REM")
     course_b = Course.objects.create(name="Mecânica", code="MEC-REM")
@@ -347,7 +347,7 @@ def test_super_director_cannot_remove_director_course_with_active_class_group_sc
     super_director = User.objects.create_user(
         username="sup_block_course", email="sup_block_course@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_block_course", email="dir_block_course@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_block_course", email="dir_block_course@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="Informática", code="INF-BLOCK")
     group = _link_super_director_to_director_and_course(super_director, director, course)
@@ -391,7 +391,7 @@ def test_super_director_deactivates_director_without_active_class_group_scope():
     super_director = User.objects.create_user(
         username="sup_deactivate", email="sup_deactivate@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_deactivate", email="dir_deactivate@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_deactivate", email="dir_deactivate@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="Informática", code="INF-DEACT")
     group = _link_super_director_to_director_and_course(super_director, director, course)
@@ -407,7 +407,7 @@ def test_super_director_deactivates_director_without_active_class_group_scope():
     resp = client.post(
         f"/api/super-director/directors/{director_profile.id}/deactivate/",
         {
-            "confirmation_email": "dir_deactivate@aesilves.pt",
+            "confirmation_email": "dir_deactivate@escola.example",
             "reason": "saída da escola",
             "note": "Contrato terminou.",
         },
@@ -438,7 +438,7 @@ def test_super_director_deactivation_requires_matching_email():
     super_director = User.objects.create_user(
         username="sup_email_confirm", email="sup_email_confirm@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_email_confirm", email="dir_email_confirm@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_email_confirm", email="dir_email_confirm@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="Informática", code="INF-CONF")
     _link_super_director_to_director_and_course(super_director, director, course)
@@ -447,7 +447,7 @@ def test_super_director_deactivation_requires_matching_email():
     client.force_authenticate(user=super_director)
     resp = client.post(
         f"/api/super-director/directors/{director_profile.id}/deactivate/",
-        {"confirmation_email": "outro@aesilves.pt"},
+        {"confirmation_email": "outro@escola.example"},
         format="json",
     )
 
@@ -462,7 +462,7 @@ def test_super_director_cannot_deactivate_director_with_active_class_group_scope
     super_director = User.objects.create_user(
         username="sup_deactivate_block", email="sup_deactivate_block@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_deactivate_block", email="dir_deactivate_block@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_deactivate_block", email="dir_deactivate_block@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="Informática", code="INF-DEACT-BLOCK")
     group = _link_super_director_to_director_and_course(super_director, director, course)
@@ -507,7 +507,7 @@ def test_deactivated_director_is_not_available_for_class_group_assignment():
     super_director = User.objects.create_user(
         username="sup_option_inactive", email="sup_option_inactive@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_option_inactive", email="dir_option_inactive@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_option_inactive", email="dir_option_inactive@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director, is_active=False)
     course = Course.objects.create(name="Informática", code="INF-INACTIVE-OPT")
     group = _link_super_director_to_director_and_course(super_director, director, course)
@@ -530,7 +530,7 @@ def test_reactivate_director_does_not_restore_course_associations():
     super_director = User.objects.create_user(
         username="sup_reactivate", email="sup_reactivate@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_reactivate", email="dir_reactivate@aesilves.pt", role="director", password="pass", is_active=False)
+    director = User.objects.create_user(username="dir_reactivate", email="dir_reactivate@escola.example", role="director", password="pass", is_active=False)
     director_profile = DirectorProfile.objects.create(user=director, is_active=False)
     course = Course.objects.create(name="Informática", code="INF-REACT")
     group = _link_super_director_to_director_and_course(super_director, director, course)
@@ -553,7 +553,7 @@ def test_super_director_director_course_management_is_year_scoped():
     super_director = User.objects.create_user(
         username="sup_year_scope", email="sup_year_scope@example.com", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir_year", email="dir_year@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_year", email="dir_year@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="TIS Year", code="TISY")
     school_year_a = SchoolYear.objects.create(

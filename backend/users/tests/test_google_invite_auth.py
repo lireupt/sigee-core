@@ -22,7 +22,7 @@ from users.models import (
 from users.utils.student_identifiers import normalize_student_display_name
 
 
-def make_id_token_claims(email, email_verified=True, hd="aesilves.pt"):
+def make_id_token_claims(email, email_verified=True, hd="escola.example"):
     return {
         "email": email,
         "email_verified": email_verified,
@@ -37,7 +37,7 @@ def make_student_prefixed_claims(email):
     return {
         "email": email,
         "email_verified": True,
-        "hd": "aesilves.pt",
+        "hd": "escola.example",
         "name": "a10555 Soraia Rafaela Louzeiro Manuel",
         "given_name": "a10555 Soraia",
         "family_name": "Rafaela Louzeiro Manuel",
@@ -45,17 +45,17 @@ def make_student_prefixed_claims(email):
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin all school-domain config to aesilves.pt for this module.
+def escola_school_domain(monkeypatch):
+    """Pin all school-domain config to escola.example for this module.
 
-    Tests here use @aesilves.pt emails and rely on the domain check passing.
+    Tests here use @escola.example emails and rely on the domain check passing.
     Without this fixture, tests would break if the package defaults change.
     """
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -67,7 +67,7 @@ def api_client():
 @pytest.fixture
 def future_invitation():
     return Invitation.objects.create(
-        email="student@aesilves.pt",
+        email="student@escola.example",
         role="student",
         expires_at=timezone.now() + timedelta(days=7),
     )
@@ -133,7 +133,7 @@ def test_first_time_onboarding_creates_user_and_profiles(
 def test_relogin_without_invite_allowed_for_school_user(mock_verify):
     user = User.objects.create_user(
         username="existing",
-        email="existing@aesilves.pt",
+        email="existing@escola.example",
         role="student",
     )
     client = APIClient()
@@ -154,9 +154,9 @@ def test_relogin_without_invite_allowed_for_school_user(mock_verify):
 @pytest.mark.django_db
 def test_google_login_golden_response_for_institutional_student_with_google_provider(monkeypatch, mock_verify):
     monkeypatch.setenv("AUTH_PROVIDER", "google")
-    monkeypatch.setenv("AUTH_ALLOWED_EMAIL_DOMAINS", "aesilves.pt")
+    monkeypatch.setenv("AUTH_ALLOWED_EMAIL_DOMAINS", "escola.example")
     client = APIClient()
-    email = "a24680@aesilves.pt"
+    email = "a24680@escola.example"
     mock_verify(make_id_token_claims(email))
 
     resp = client.post(
@@ -228,9 +228,9 @@ def test_google_login_golden_response_for_institutional_student_with_google_prov
 
 @pytest.mark.django_db
 def test_google_login_currently_allows_matching_email_when_hd_claim_differs(monkeypatch, mock_verify):
-    monkeypatch.setenv("AUTH_ALLOWED_EMAIL_DOMAINS", "aesilves.pt")
+    monkeypatch.setenv("AUTH_ALLOWED_EMAIL_DOMAINS", "escola.example")
     client = APIClient()
-    email = "a13579@aesilves.pt"
+    email = "a13579@escola.example"
     mock_verify(make_id_token_claims(email, hd="other-workspace.example"))
 
     resp = client.post(
@@ -247,7 +247,7 @@ def test_google_login_currently_allows_matching_email_when_hd_claim_differs(monk
 def test_google_relogin_does_not_recreate_existing_student_profile(mock_verify):
     user = User.objects.create_user(
         username="existing_profile",
-        email="existing.profile@aesilves.pt",
+        email="existing.profile@escola.example",
         role="student",
     )
     profile = StudentProfile.objects.create(user=user, student_number="54321")
@@ -268,7 +268,7 @@ def test_google_relogin_does_not_recreate_existing_student_profile(mock_verify):
 def test_google_student_name_prefix_is_removed(mock_verify):
     user = User.objects.create_user(
         username="a10555",
-        email="a10555@aesilves.pt",
+        email="a10555@escola.example",
         role="student",
         first_name="a10555",
         last_name="Soraia Rafaela Louzeiro Manuel",
@@ -291,7 +291,7 @@ def test_google_student_name_prefix_is_removed(mock_verify):
 def test_student_name_without_matching_prefix_is_unchanged():
     assert normalize_student_display_name(
         "Ana a10555 Silva",
-        email="a10555@aesilves.pt",
+        email="a10555@escola.example",
         process_number="10555",
     ) == "Ana a10555 Silva"
 
@@ -308,20 +308,20 @@ def test_student_name_without_matching_prefix_is_unchanged():
 def test_student_name_normalization_variants(raw_name, expected):
     assert normalize_student_display_name(
         raw_name,
-        email="a10555@aesilves.pt",
+        email="a10555@escola.example",
         process_number="10555",
     ) == expected
 
 
 def test_student_name_normalization_infers_process_from_email():
-    assert normalize_student_display_name("10555 Soraia Rafaela", email="a10555@aesilves.pt") == "Soraia Rafaela"
+    assert normalize_student_display_name("10555 Soraia Rafaela", email="a10555@escola.example") == "Soraia Rafaela"
 
 
 @pytest.mark.django_db
 def test_google_login_returns_role_payload(mock_verify):
     user = User.objects.create_user(
         username="director1",
-        email="director@aesilves.pt",
+        email="director@escola.example",
         role="director",
     )
     client = APIClient()
@@ -340,7 +340,7 @@ def test_google_login_returns_role_payload(mock_verify):
 def test_v2_director_invite_allows_google_login(mock_verify):
     course = Course.objects.create(name="TIS", code="TIS")
     invite = Invite.objects.create(
-        email="dirnew@aesilves.pt",
+        email="dirnew@escola.example",
         role="course_director",
         target_role="course_director",
         status=Invite.STATUS_PENDING,
@@ -373,11 +373,11 @@ def test_v2_director_invite_allows_google_login(mock_verify):
 @pytest.mark.django_db
 def test_v2_director_invite_without_courses_creates_available_director(mock_verify):
     invite = Invite.objects.create(
-        email="helder.almeida@aesilves.pt",
+        email="super.demo@escola.example",
         role="course_director",
         target_role="course_director",
         status=Invite.STATUS_PENDING,
-        token_hash=Invite.hash_token("tok-helder"),
+        token_hash=Invite.hash_token("tok-super-demo"),
         expires_at=timezone.now() + timedelta(days=7),
     )
     client = APIClient()
@@ -411,7 +411,7 @@ def test_v2_director_invite_without_courses_creates_available_director(mock_veri
 def test_v2_staff_invite_emits_audit_log(mock_verify, caplog):
     course = Course.objects.create(name="TIS", code="TIS")
     invite = Invite.objects.create(
-        email="tecnico@aesilves.pt",
+        email="tecnico@escola.example",
         role="staff_technician",
         target_role="staff_technician",
         status=Invite.STATUS_PENDING,
@@ -437,7 +437,7 @@ def test_v2_staff_invite_emits_audit_log(mock_verify, caplog):
 def test_superuser_can_login_without_invite_even_with_company_role(mock_verify):
     user = User.objects.create_superuser(
         username="admin",
-        email="admin@aesilves.pt",
+        email="admin@escola.example",
         password="pass",
     )
     user.role = "company"
@@ -459,7 +459,7 @@ def test_superuser_can_login_without_invite_even_with_company_role(mock_verify):
 def test_relogin_company_user_blocked(mock_verify):
     user = User.objects.create_user(
         username="existing",
-        email="existing@aesilves.pt",
+        email="existing@escola.example",
         role="company",
     )
     client = APIClient()
@@ -475,7 +475,7 @@ def test_relogin_company_user_blocked(mock_verify):
 
 @pytest.mark.django_db
 def test_email_mismatch_fails_and_does_not_create_user(api_client, future_invitation, mock_verify):
-    mock_verify(make_id_token_claims("other@aesilves.pt"))
+    mock_verify(make_id_token_claims("other@escola.example"))
 
     resp = api_client.post(
         "/dj-rest-auth/google/",
@@ -483,7 +483,7 @@ def test_email_mismatch_fails_and_does_not_create_user(api_client, future_invita
         format="json",
     )
     assert resp.status_code == status.HTTP_403_FORBIDDEN
-    assert not User.objects.filter(email="other@aesilves.pt").exists()
+    assert not User.objects.filter(email="other@escola.example").exists()
 
 
 @pytest.mark.django_db

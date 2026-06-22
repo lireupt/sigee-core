@@ -76,7 +76,7 @@ def _mk_assignment(*, final_start=None, final_end=None, schedule_days=None):
 
     director = User.objects.create_user(
         username=f"director_{User.objects.count()}",
-        email=f"director_{User.objects.count()}@aesilves.pt",
+        email=f"director_{User.objects.count()}@escola.example",
         role="director",
         password="pass",
     )
@@ -86,7 +86,7 @@ def _mk_assignment(*, final_start=None, final_end=None, schedule_days=None):
 
     student = User.objects.create_user(
         username=f"student_{User.objects.count()}",
-        email=f"student_{User.objects.count()}@aesilves.pt",
+        email=f"student_{User.objects.count()}@escola.example",
         role="student",
         password="pass",
     )
@@ -105,7 +105,7 @@ def _mk_assignment(*, final_start=None, final_end=None, schedule_days=None):
         school_year=school_year,
         title="Reconciliação",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         final_start_date=final_start,

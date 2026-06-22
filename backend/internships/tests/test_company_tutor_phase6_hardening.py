@@ -79,7 +79,7 @@ def _company(course: Course, *, suffix: str, uses_tutors: bool = True):
 def _director(course, *, suffix: str):
     user = User.objects.create_user(
         username=f"d_h_{suffix}",
-        email=f"d_h_{suffix}@aesilves.pt",
+        email=f"d_h_{suffix}@escola.example",
         role="director",
         password="pass",
     )
@@ -115,7 +115,7 @@ def _accepted_assignment(*, course, company, year, director, suffix, tutor=None)
     )
     student = User.objects.create_user(
         username=f"s_h_{suffix}",
-        email=f"a_h_{suffix}@aesilves.pt",
+        email=f"a_h_{suffix}@escola.example",
         role="student",
         password="pass",
     )

@@ -12,13 +12,13 @@ from users.models import User
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -192,17 +192,17 @@ def test_google_provider_authenticate_uses_current_google_token_verifier(monkeyp
     def fake_verify(provider, token):
         calls.append((provider, token))
         return {
-            "email": "User@AESILVES.PT",
+            "email": "User@ESCOLA.EXAMPLE",
             "email_verified": True,
             "raw": {
                 "sub": "google-sub-123",
-                "email": "User@AESILVES.PT",
+                "email": "User@ESCOLA.EXAMPLE",
                 "email_verified": True,
                 "name": "Test User",
                 "given_name": "Test",
                 "family_name": "User",
                 "picture": "https://profiles.example/test.png",
-                "hd": "aesilves.pt",
+                "hd": "escola.example",
             },
         }
 
@@ -213,18 +213,18 @@ def test_google_provider_authenticate_uses_current_google_token_verifier(monkeyp
     assert calls == [("google", "id-token")]
     assert identity.provider == "google"
     assert identity.provider_user_id == "google-sub-123"
-    assert identity.email == "user@aesilves.pt"
+    assert identity.email == "user@escola.example"
     assert identity.email_verified is True
     assert identity.name == "Test User"
     assert identity.first_name == "Test"
     assert identity.last_name == "User"
     assert identity.picture == "https://profiles.example/test.png"
-    assert identity.raw_claims["hd"] == "aesilves.pt"
+    assert identity.raw_claims["hd"] == "escola.example"
 
 
 def test_google_provider_normalizes_identity_from_current_verifier_payload():
     raw_claims = {
-        "email": " Student@AESILVES.PT ",
+        "email": " Student@ESCOLA.EXAMPLE ",
         "email_verified": True,
         "given_name": "Student",
         "family_name": "Example",
@@ -240,8 +240,8 @@ def test_google_provider_normalizes_identity_from_current_verifier_payload():
     )
 
     assert identity.provider == "google"
-    assert identity.provider_user_id == "student@aesilves.pt"
-    assert identity.email == "student@aesilves.pt"
+    assert identity.provider_user_id == "student@escola.example"
+    assert identity.email == "student@escola.example"
     assert identity.name == "Student Example"
     assert identity.first_name == "Student"
     assert identity.last_name == "Example"
@@ -261,7 +261,7 @@ def test_google_endpoint_uses_google_auth_provider_and_keeps_response_contract(m
     def fake_verify(_provider, _token):
         return {
             "raw": {
-                "email": "existing@aesilves.pt",
+                "email": "existing@escola.example",
                 "email_verified": True,
                 "given_name": "Existing",
                 "family_name": "User",
@@ -270,7 +270,7 @@ def test_google_endpoint_uses_google_auth_provider_and_keeps_response_contract(m
 
     monkeypatch.setattr(GoogleAuthProvider, "authenticate", record_provider_use)
     monkeypatch.setattr("users.utils.external_auth.verify_external_id_token", fake_verify)
-    User.objects.create_user(username="existing", email="existing@aesilves.pt", role="student")
+    User.objects.create_user(username="existing", email="existing@escola.example", role="student")
 
     response = APIClient().post(
         "/dj-rest-auth/google/",
@@ -280,7 +280,7 @@ def test_google_endpoint_uses_google_auth_provider_and_keeps_response_contract(m
 
     assert response.status_code == status.HTTP_200_OK
     assert calls == [("google", "fake-token")]
-    assert response.data["user"]["email"] == "existing@aesilves.pt"
+    assert response.data["user"]["email"] == "existing@escola.example"
     assert response.data["user"]["role"] == "student"
     assert response.data["user"]["effective_role"] == "student"
     assert "access" in response.data

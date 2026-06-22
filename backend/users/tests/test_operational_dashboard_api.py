@@ -57,7 +57,7 @@ def _mk_internship(company, course, school_year, title, required_minutes=600):
         title=title,
         description="Descricao",
         slots=5,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         required_total_minutes=required_minutes,
         start_date=timezone.localdate() - timedelta(days=30),
@@ -70,7 +70,7 @@ def _mk_student(course, school_year, slug):
 
     user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Ana",
@@ -108,12 +108,12 @@ def _mk_director_group(director, school_year, *courses):
 @pytest.mark.django_db
 def test_operational_dashboard_requires_director_or_super_director():
     year = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), SchoolYear.STATUS_ACTIVE)
-    director = User.objects.create_user(username="dir_dash", email="dir_dash@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_dash", email="dir_dash@escola.example", role="director", password="pass")
     course = Course.objects.create(name="TIS", code="TIS")
     _mk_director_group(director, year, course)
     super_director = User.objects.create_user(
         username="sup_dash",
-        email="sup_dash@aesilves.pt",
+        email="sup_dash@escola.example",
         role="super_director",
         password="pass",
     )
@@ -124,7 +124,7 @@ def test_operational_dashboard_requires_director_or_super_director():
         role_in_group=OperationalGroupMembership.ROLE_SUPERVISOR,
     )
     OperationalGroupCourse.objects.create(group=group, course=course)
-    student = User.objects.create_user(username="stud_dash", email="stud_dash@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud_dash", email="stud_dash@escola.example", role="student", password="pass")
 
     client = APIClient()
 
@@ -143,7 +143,7 @@ def test_operational_dashboard_director_without_operational_scope_returns_contro
     year = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), SchoolYear.STATUS_ACTIVE)
     director = User.objects.create_user(
         username="dir_no_scope",
-        email="dir_no_scope@aesilves.pt",
+        email="dir_no_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -166,7 +166,7 @@ def test_operational_dashboard_director_with_scope_but_without_assignments_retur
     course = Course.objects.create(name="Informática", code="INF")
     director = User.objects.create_user(
         username="dir_empty_scope",
-        email="dir_empty_scope@aesilves.pt",
+        email="dir_empty_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -202,7 +202,7 @@ def test_operational_dashboard_dual_context_user_with_class_group_scope_handles_
     )
     user = User.objects.create_user(
         username="dual_context",
-        email="dual_context@aesilves.pt",
+        email="dual_context@escola.example",
         role="super_director",
         password="pass",
         preferred_staff_context=SchoolResponsibility.RESPONSIBILITY_DIRECTOR,
@@ -273,7 +273,7 @@ def test_operational_dashboard_returns_scoped_metrics_without_cross_course_or_cr
     course_a = Course.objects.create(name="TIS", code="TIS")
     course_b = Course.objects.create(name="TUR", code="TUR")
 
-    director = User.objects.create_user(username="dir_scope", email="dir_scope@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_scope", email="dir_scope@escola.example", role="director", password="pass")
     _mk_director_group(director, active, course_a)
 
     company_a = _mk_company(course_a, "scopea")
@@ -458,7 +458,7 @@ def test_operational_dashboard_counts_interrupted_students_as_without_assignment
     active = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), SchoolYear.STATUS_ACTIVE)
     course = Course.objects.create(name="TIS", code="TIS")
 
-    director = User.objects.create_user(username="dir_interrupt", email="dir_interrupt@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_interrupt", email="dir_interrupt@escola.example", role="director", password="pass")
     _mk_director_group(director, active, course)
 
     company = _mk_company(course, "interruptdash")
@@ -493,10 +493,10 @@ def test_operational_dashboard_counts_interrupted_students_as_without_assignment
     assert response.data["students"]["without_assignment"] == 2
     assert response.data["attention"]["students_without_assignment_count"] == 2
     preview_emails = {row["student_email"] for row in response.data["attention"]["students_without_assignment_preview"]}
-    assert "student_gap_open@aesilves.pt" in preview_emails
-    assert "student_gap_interrupted@aesilves.pt" in preview_emails
-    assert "student_gap_proposed@aesilves.pt" not in preview_emails
-    assert "student_gap_accepted@aesilves.pt" not in preview_emails
+    assert "student_gap_open@escola.example" in preview_emails
+    assert "student_gap_interrupted@escola.example" in preview_emails
+    assert "student_gap_proposed@escola.example" not in preview_emails
+    assert "student_gap_accepted@escola.example" not in preview_emails
 
 
 def _extract_school_year_message(payload):
@@ -517,7 +517,7 @@ def test_operational_dashboard_returns_400_with_actionable_message_when_no_activ
     )
     super_director = User.objects.create_user(
         username="sd_no_active",
-        email="sd_no_active@aesilves.pt",
+        email="sd_no_active@escola.example",
         role="super_director",
         password="pass",
     )
@@ -536,7 +536,7 @@ def test_operational_dashboard_returns_400_with_actionable_message_when_no_activ
 def test_operational_dashboard_returns_400_with_setup_message_when_no_school_years_exist():
     super_director = User.objects.create_user(
         username="sd_empty",
-        email="sd_empty@aesilves.pt",
+        email="sd_empty@escola.example",
         role="super_director",
         password="pass",
     )

@@ -35,7 +35,7 @@ def _mk_company(slug, *, uses_tutors=False):
 
 
 def _mk_assignment(*, slug, course, school_year, director, curricular_year=3, company=None, tutor_user=None):
-    student = _mk_user(f"student_{slug}", "student", email=f"student_{slug}@aesilves.pt")
+    student = _mk_user(f"student_{slug}", "student", email=f"student_{slug}@escola.example")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     class_group = ensure_class_group(
         course,
@@ -93,7 +93,7 @@ def follow_up_context():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informática", code="INF44")
-    director = _mk_user("dir_follow", "director", email="dir_follow@aesilves.pt")
+    director = _mk_user("dir_follow", "director", email="dir_follow@escola.example")
     assign_director_to_course(
         director,
         course,
@@ -132,7 +132,7 @@ def test_director_creates_follow_up_record_for_in_scope_assignment(follow_up_con
 @pytest.mark.django_db
 def test_director_cannot_create_follow_up_record_outside_scope(follow_up_context):
     other_course = Course.objects.create(name="Turismo", code="TUR44")
-    other_director = _mk_user("dir_follow_other", "director", email="dir_follow_other@aesilves.pt")
+    other_director = _mk_user("dir_follow_other", "director", email="dir_follow_other@escola.example")
     assign_director_to_course(
         other_director,
         other_course,
@@ -156,7 +156,7 @@ def test_director_cannot_create_follow_up_record_outside_scope(follow_up_context
 
 @pytest.mark.django_db
 def test_super_director_lists_records_inside_supervised_scope(follow_up_context):
-    supervisor = _mk_user("super_follow", "super_director", email="super_follow@aesilves.pt")
+    supervisor = _mk_user("super_follow", "super_director", email="super_follow@escola.example")
     assign_super_director_to_course(supervisor, follow_up_context["course"], group_name="Grupo follow super")
     record = InternshipFollowUpRecord.objects.create(
         assignment=follow_up_context["assignment"],

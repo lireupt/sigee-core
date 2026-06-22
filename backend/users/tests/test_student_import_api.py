@@ -24,13 +24,13 @@ from users.invite_views import StudentImportTemplateView, _batched_values, _buil
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -65,7 +65,7 @@ def _mk_school_year(code="2025/2026", status_value=SchoolYear.STATUS_ACTIVE):
 def _mk_scoped_super_director(course, school_year):
     user = User.objects.create_user(
         username=f"sup_{course.code.lower()}",
-        email=f"sup_{course.code.lower()}@aesilves.pt",
+        email=f"sup_{course.code.lower()}@escola.example",
         password="pass",
         role="super_director",
     )
@@ -84,7 +84,7 @@ def _mk_scoped_director(course, school_year):
 
     user = User.objects.create_user(
         username=f"dir_{course.code.lower()}",
-        email=f"dir_{course.code.lower()}@aesilves.pt",
+        email=f"dir_{course.code.lower()}@escola.example",
         password="pass",
         role="director",
     )
@@ -106,7 +106,7 @@ def _mk_scoped_director_for_curricular_years(course, school_year, values):
 
     user = User.objects.create_user(
         username=f"dir_cy_{course.code.lower()}",
-        email=f"dir_cy_{course.code.lower()}@aesilves.pt",
+        email=f"dir_cy_{course.code.lower()}@escola.example",
         password="pass",
         role="director",
     )
@@ -146,9 +146,9 @@ def test_student_import_preview_uses_active_year_and_returns_row_classification(
     school_year = _mk_school_year()
     course = Course.objects.create(name="TGPSI", code="GPSI")
     super_director = _mk_scoped_super_director(course, school_year)
-    User.objects.create_user(username="existing_student", email="a16046@aesilves.pt", password="pass", role="student")
+    User.objects.create_user(username="existing_student", email="a16046@escola.example", password="pass", role="student")
     Invite.objects.create(
-        email="a13114@aesilves.pt",
+        email="a13114@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -177,7 +177,7 @@ def test_student_import_preview_uses_active_year_and_returns_row_classification(
     assert resp.data["valid_count"] == 1
     assert resp.data["duplicate_count"] == 2
     assert resp.data["invalid_count"] == 1
-    assert resp.data["valid_rows"][0]["email"] == "a15379@aesilves.pt"
+    assert resp.data["valid_rows"][0]["email"] == "a15379@escola.example"
     duplicate_statuses = {row["status"] for row in resp.data["duplicate_rows"]}
     assert duplicate_statuses == {"already_exists", "conflicting_invite"}
     assert DomainEvent.objects.filter(event_type="student_import_previewed").exists()
@@ -231,7 +231,7 @@ def test_student_import_preview_marks_existing_student_process_number():
     super_director = _mk_scoped_super_director(course, school_year)
     existing_user = User.objects.create_user(
         username="existing_profile",
-        email="other@aesilves.pt",
+        email="other@escola.example",
         password="pass",
         role="student",
     )
@@ -345,8 +345,8 @@ def test_student_import_preview_reports_year_header_hint():
 
 @pytest.mark.django_db
 def test_student_import_batched_values_supports_chunked_queries(monkeypatch):
-    User.objects.create_user(username="chunk-1", email="a10001@aesilves.pt", password="pass", role="student")
-    User.objects.create_user(username="chunk-3", email="a10003@aesilves.pt", password="pass", role="student")
+    User.objects.create_user(username="chunk-1", email="a10001@escola.example", password="pass", role="student")
+    User.objects.create_user(username="chunk-3", email="a10003@escola.example", password="pass", role="student")
     observed_chunks = []
 
     from users import invite_views
@@ -363,10 +363,10 @@ def test_student_import_batched_values_supports_chunked_queries(monkeypatch):
     result = _batched_values(
         User,
         "email",
-        ["a10001@aesilves.pt", "a10002@aesilves.pt", "a10003@aesilves.pt"],
+        ["a10001@escola.example", "a10002@escola.example", "a10003@escola.example"],
     )
 
-    assert result == {"a10001@aesilves.pt", "a10003@aesilves.pt"}
+    assert result == {"a10001@escola.example", "a10003@escola.example"}
     assert len(observed_chunks) == 2
 
 
@@ -392,7 +392,7 @@ def test_student_import_confirm_creates_invites_and_audit_events(_send_email):
                 "nif": "291957064",
                 "class_group": "T",
                 "curricular_year": 3,
-                "email": "a15379@aesilves.pt",
+                "email": "a15379@escola.example",
             }
         ],
     }
@@ -400,7 +400,7 @@ def test_student_import_confirm_creates_invites_and_audit_events(_send_email):
 
     assert resp.status_code == status.HTTP_200_OK
     assert resp.data["created"] == 1
-    invite = Invite.objects.get(email="a15379@aesilves.pt")
+    invite = Invite.objects.get(email="a15379@escola.example")
     assert invite.meta["nif"] == "291957064"
     assert invite.meta["curricular_year"] == 3
     assert invite.scope_course_id == course.id
@@ -416,7 +416,7 @@ def test_student_import_confirm_revalidates_duplicates(_send_email):
     course = Course.objects.create(name="TGPSI", code="GPSI")
     super_director = _mk_scoped_super_director(course, school_year)
     Invite.objects.create(
-        email="a15379@aesilves.pt",
+        email="a15379@escola.example",
         role="student",
         target_role="student",
         status=Invite.STATUS_PENDING,
@@ -442,7 +442,7 @@ def test_student_import_confirm_revalidates_duplicates(_send_email):
                 "nif": "291957064",
                 "class_group": "T",
                 "curricular_year": 3,
-                "email": "a15379@aesilves.pt",
+                "email": "a15379@escola.example",
             }
         ],
     }
@@ -477,7 +477,7 @@ def test_student_import_confirm_accepts_rows_for_any_course_for_super_director()
                 "nif": "291957064",
                 "class_group": "T",
                 "curricular_year": 3,
-                "email": "a15379@aesilves.pt",
+                "email": "a15379@escola.example",
             }
         ],
     }
@@ -622,7 +622,7 @@ def test_director_student_import_confirm_creates_invites_in_scope(_send_email):
                 "nif": "291957064",
                 "class_group": "T",
                 "curricular_year": 3,
-                "email": "a15379@aesilves.pt",
+                "email": "a15379@escola.example",
             }
         ],
     }
@@ -630,7 +630,7 @@ def test_director_student_import_confirm_creates_invites_in_scope(_send_email):
 
     assert resp.status_code == status.HTTP_200_OK
     assert resp.data["created"] == 1
-    invite = Invite.objects.get(email="a15379@aesilves.pt")
+    invite = Invite.objects.get(email="a15379@escola.example")
     assert invite.scope_course_id == course.id
     assert invite.scope_school_year == school_year.code
 
@@ -656,7 +656,7 @@ def test_director_student_import_confirm_rejects_curricular_year_outside_scope(_
                 "process_number": "15379",
                 "nif": "291957064",
                 "class_group": "T",
-                "email": "a15379@aesilves.pt",
+                "email": "a15379@escola.example",
             }
         ],
     }

@@ -36,7 +36,7 @@ def _mk_school_year(code, status_value):
 def _mk_super_director(*courses, school_year):
     user = User.objects.create_user(
         username=f"sup_{school_year.code.replace('/', '_')}",
-        email=f"sup_{school_year.code.replace('/', '_')}@aesilves.pt",
+        email=f"sup_{school_year.code.replace('/', '_')}@escola.example",
         role="super_director",
         password="pass",
     )
@@ -183,7 +183,7 @@ def test_super_director_only_company_courses_can_authorize_super_director_scope(
     course_b = Course.objects.create(name="Marketing", code="MKT")
     user = User.objects.create_user(
         username="super_company_scope",
-        email="super_company_scope@aesilves.pt",
+        email="super_company_scope@escola.example",
         role="super_director",
         password="pass",
     )
@@ -218,7 +218,7 @@ def test_director_cannot_authorize_company_courses_even_with_course_scope():
     outside_course = Course.objects.create(name="Marketing", code="MKT")
     user = User.objects.create_user(
         username="director_company_scope",
-        email="director_company_scope@aesilves.pt",
+        email="director_company_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -254,7 +254,7 @@ def test_dual_responsibility_company_courses_use_super_director_scope_when_actin
     unrestricted_course = Course.objects.create(name="Marketing", code="MKT")
     user = User.objects.create_user(
         username="dual_company_scope",
-        email="dual_company_scope@aesilves.pt",
+        email="dual_company_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -298,7 +298,7 @@ def test_dual_responsibility_company_courses_block_director_context():
     super_course = Course.objects.create(name="Marketing", code="MKT")
     user = User.objects.create_user(
         username="dual_company_director_scope",
-        email="dual_company_director_scope@aesilves.pt",
+        email="dual_company_director_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -336,7 +336,7 @@ def test_dual_responsibility_super_director_context_takes_precedence_over_legacy
     unrestricted_course = Course.objects.create(name="Marketing", code="MKT")
     user = User.objects.create_user(
         username="dual_legacy_company_scope",
-        email="dual_legacy_company_scope@aesilves.pt",
+        email="dual_legacy_company_scope@escola.example",
         role="director",
         password="pass",
     )
@@ -416,7 +416,7 @@ def test_company_courses_put_blocks_removal_when_active_assignments_exist():
 
     student = User.objects.create_user(
         username="student_scope_block",
-        email="student_scope_block@aesilves.pt",
+        email="student_scope_block@escola.example",
         role="student",
         password="pass",
     )

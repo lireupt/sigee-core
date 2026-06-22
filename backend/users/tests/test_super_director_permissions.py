@@ -15,7 +15,7 @@ from users.models import (
 
 @pytest.mark.django_db
 def test_director_cannot_access_super_director_endpoints():
-    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir", email="dir@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
 
     client = APIClient()
@@ -37,9 +37,9 @@ def test_super_director_can_access_super_director_endpoints():
         status=SchoolYear.STATUS_ACTIVE,
     )
     super_director = User.objects.create_user(
-        username="sup", email="sup@aesilves.pt", role="super_director", password="pass"
+        username="sup", email="sup@escola.example", role="super_director", password="pass"
     )
-    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir2", email="dir2@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     course = Course.objects.create(name="TIS", code="TIS")
     group = OperationalGroup.objects.create(name="Grupo TIS", is_active=True)
@@ -68,9 +68,9 @@ def test_super_director_can_access_super_director_endpoints():
 @pytest.mark.django_db
 def test_platform_admin_forbidden_from_super_director_endpoints():
     platform_admin = User.objects.create_user(
-        username="pa1", email="pa1@aesilves.pt", role="platform_admin", password="pass"
+        username="pa1", email="pa1@escola.example", role="platform_admin", password="pass"
     )
-    director = User.objects.create_user(username="dir_pa", email="dir_pa@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pa", email="dir_pa@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
     Course.objects.create(name="GPSI", code="GPSI")
 
@@ -87,7 +87,7 @@ def test_platform_admin_forbidden_from_super_director_endpoints():
 @pytest.mark.django_db
 def test_platform_admin_forbidden_from_director_operational_endpoints():
     platform_admin = User.objects.create_user(
-        username="pa_ops", email="pa_ops@aesilves.pt", role="platform_admin", password="pass"
+        username="pa_ops", email="pa_ops@escola.example", role="platform_admin", password="pass"
     )
     client = APIClient()
     client.force_authenticate(platform_admin)
@@ -105,11 +105,11 @@ def test_system_admin_can_access_super_endpoints_even_with_company_role():
         status=SchoolYear.STATUS_ACTIVE,
     )
     admin = User.objects.create_superuser(
-        username="admin", email="admin@aesilves.pt", password="pass"
+        username="admin", email="admin@escola.example", password="pass"
     )
     admin.role = "company"
     admin.save(update_fields=["role"])
-    director = User.objects.create_user(username="dir3", email="dir3@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir3", email="dir3@escola.example", role="director", password="pass")
     director_profile = DirectorProfile.objects.create(user=director)
 
     client = APIClient()

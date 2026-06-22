@@ -68,7 +68,7 @@ def _mk_company(*, course, school_year, slug="planning"):
 def _mk_director(*, course, school_year, slug="planning"):
     user = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"{slug}@aesilves.pt",
+        email=f"{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -90,7 +90,7 @@ def _mk_internship(*, company, course, school_year):
         school_year=school_year,
         title="Estágio planeamento",
         description="Descrição",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
     )
@@ -99,7 +99,7 @@ def _mk_internship(*, company, course, school_year):
 def _mk_student(*, course, school_year, slug="planning"):
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"{slug}@aesilves.pt",
+        email=f"{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -151,7 +151,7 @@ def test_serializer_returns_weekdays_monday_first_for_legacy_fields():
         school_year=school_year,
         title="Legacy order",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         suggested_weekdays=["fri", "mon", "wed"],
         suggested_time_start="09:00",
@@ -180,7 +180,7 @@ def test_company_create_persists_suggested_schedule_days_and_normalizes_summary(
             "course": course.id,
             "title": "Sugestão semanal",
             "description": "Desc",
-            "location": "Silves",
+            "location": "Cidade Exemplo",
             "slots": 1,
             "suggested_start_date": "2025-10-01",
             "suggested_end_date": "2026-01-31",
@@ -270,7 +270,7 @@ def test_legacy_schedule_fields_fall_back_to_structured_days_when_rows_do_not_ex
         school_year=school_year,
         title="Fallback",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         suggested_weekdays=[5, 1, 3],
         suggested_time_start="09:00",

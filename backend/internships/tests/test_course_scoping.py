@@ -97,7 +97,7 @@ def test_director_company_list_scoped_to_courses():
     course_b = create_course("ENG", "ENG")
     company_a = create_company("a@company.com", [course_a])
     create_company("b@company.com", [course_b])
-    director = create_director("dir@aesilves.pt", [course_a])
+    director = create_director("dir@escola.example", [course_a])
 
     client = APIClient()
     client.force_authenticate(user=director)
@@ -118,8 +118,8 @@ def test_multi_course_company_visible_to_multiple_directors():
     course_a = create_course("TIS", "TIS")
     course_b = create_course("ENG", "ENG")
     company = create_company("multi@company.com", [course_a, course_b])
-    director_a = create_director("dir_a@aesilves.pt", [course_a])
-    director_b = create_director("dir_b@aesilves.pt", [course_b])
+    director_a = create_director("dir_a@escola.example", [course_a])
+    director_b = create_director("dir_b@escola.example", [course_b])
 
     client = APIClient()
     client.force_authenticate(user=director_a)
@@ -153,7 +153,7 @@ def test_super_director_company_list_returns_course_companies_across_school_year
     company = create_company("scope@company.com", [course])
     super_director = User.objects.create_user(
         username="sup_scope_year",
-        email="sup_scope_year@aesilves.pt",
+        email="sup_scope_year@escola.example",
         role="super_director",
         password="pass",
     )
@@ -197,7 +197,7 @@ def test_director_company_list_prefers_year_aware_scope_for_requested_school_yea
     )
     course = create_course("TIS Scope", "TSCP")
     company = create_company("scoped@company.com", [course]).company_profile
-    director = create_director("scoped_dir@aesilves.pt", [course])
+    director = create_director("scoped_dir@escola.example", [course])
 
     add_company_course_scope(company, course, school_year_a, is_active=True)
     add_company_course_scope(company, course, school_year_b, is_active=False)
@@ -224,7 +224,7 @@ def test_director_company_list_falls_back_to_legacy_company_course_when_year_sco
     )
     course = create_course("ENG Scope", "ENSC")
     company = create_company("legacy-scope@company.com", [course]).company_profile
-    director = create_director("legacy_scope_dir@aesilves.pt", [course])
+    director = create_director("legacy_scope_dir@escola.example", [course])
 
     client = APIClient()
     client.force_authenticate(user=director)
@@ -260,7 +260,7 @@ def test_director_internship_list_scoped_to_courses():
     course_a = create_course("TIS", "TIS")
     course_b = create_course("ENG", "ENG")
     company = create_company("comp@company.com", [course_a, course_b])
-    director = create_director("dir@aesilves.pt", [course_a])
+    director = create_director("dir@escola.example", [course_a])
 
     client = APIClient()
     client.force_authenticate(user=company)

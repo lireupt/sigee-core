@@ -15,7 +15,7 @@ def _mk_school_year(code, start, end, status_value):
 
 
 def _mk_director(course, school_year):
-    user = User.objects.create_user(username=f"dir_{course.code}", email=f"dir_{course.code}@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username=f"dir_{course.code}", email=f"dir_{course.code}@escola.example", role="director", password="pass")
     DirectorProfile.objects.create(user=user)
     for year in SchoolYear.objects.all():
         assign_director_to_course(
@@ -47,7 +47,7 @@ def _mk_company(course, slug):
 def _mk_student(course, school_year, slug):
     user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Ana",
@@ -75,7 +75,7 @@ def _mk_internship(company, course, school_year, title):
         title=title,
         description="Descricao",
         slots=3,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_APPROVED,
         required_total_minutes=600,
         start_date=timezone.localdate() - timedelta(days=10),
@@ -147,10 +147,10 @@ def test_assignment_progress_filters_and_csv_export_respect_scope():
     export = client.get("/api/assignments/", {"school_year": active.code, "progress": "low", "export": "csv"})
     body = export.content.decode("utf-8")
     assert export.status_code == status.HTTP_200_OK
-    assert "student_low@aesilves.pt" in body
-    assert "student_near@aesilves.pt" not in body
-    assert "student_foreign@aesilves.pt" not in body
-    assert "student_historical@aesilves.pt" not in body
+    assert "student_low@escola.example" in body
+    assert "student_near@escola.example" not in body
+    assert "student_foreign@escola.example" not in body
+    assert "student_historical@escola.example" not in body
 
 
 @pytest.mark.django_db
@@ -179,6 +179,6 @@ def test_applications_csv_export_respects_course_and_year_scope():
     body = export.content.decode("utf-8")
 
     assert export.status_code == status.HTTP_200_OK
-    assert "student_app-a@aesilves.pt" in body
-    assert "student_app-b@aesilves.pt" not in body
-    assert "student_app-old@aesilves.pt" not in body
+    assert "student_app-a@escola.example" in body
+    assert "student_app-b@escola.example" not in body
+    assert "student_app-old@escola.example" not in body

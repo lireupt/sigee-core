@@ -30,7 +30,7 @@ def _mk_scope(slug="retention"):
     course = Course.objects.create(name=f"Curso {slug}", code=f"RET{slug[-1]}")
     director = User.objects.create_user(
         username=f"dir_{slug}",
-        email=f"dir_{slug}@aesilves.pt",
+        email=f"dir_{slug}@escola.example",
         role="director",
         password="pass",
     )

@@ -16,7 +16,7 @@ def test_resolve_student_academic_context_prefers_enrollment():
     )
     profile_course = Course.objects.create(name="Perfil", code="PERFIL")
     enrollment_course = Course.objects.create(name="Matricula", code="MATR")
-    user = User.objects.create_user(username="stud_ctx", email="stud_ctx@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="stud_ctx", email="stud_ctx@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(
         user=user,
         course=profile_course,
@@ -47,7 +47,7 @@ def test_resolve_student_academic_context_falls_back_to_profile():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Perfil", code="PERFIL2")
-    user = User.objects.create_user(username="stud_ctx_fb", email="stud_ctx_fb@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="stud_ctx_fb", email="stud_ctx_fb@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(
         user=user,
         course=course,
@@ -71,7 +71,7 @@ def test_backfill_missing_enrollment_from_profile_creates_current_compat_record(
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Perfil Backfill", code="PBACK")
-    user = User.objects.create_user(username="stud_backfill", email="stud_backfill@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="stud_backfill", email="stud_backfill@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(
         user=user,
         course=course,
@@ -99,7 +99,7 @@ def test_backfill_missing_enrollment_from_profile_is_idempotent():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Perfil Backfill 2", code="PBACK2")
-    user = User.objects.create_user(username="stud_backfill2", email="stud_backfill2@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="stud_backfill2", email="stud_backfill2@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(
         user=user,
         course=course,

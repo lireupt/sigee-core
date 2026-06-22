@@ -33,7 +33,7 @@ def test_super_director_can_create_read_and_update_final_evaluation_policy():
         ends_on=date(2028, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_policy_api", "sup_policy_api@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_policy_api", "sup_policy_api@escola.example", "super_director")
     course = Course.objects.create(name="TGPSI", code="GPSI")
     _mk_group("Grupo GPSI", year, super_director, courses=[course])
 
@@ -85,7 +85,7 @@ def test_super_director_can_deactivate_final_evaluation_policy():
         ends_on=date(2029, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_policy_delete", "sup_policy_delete@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_policy_delete", "sup_policy_delete@escola.example", "super_director")
     course = Course.objects.create(name="Turismo", code="TUR")
     _mk_group("Grupo TUR", year, super_director, courses=[course])
     FinalEvaluationPolicy.objects.create(
@@ -118,7 +118,7 @@ def test_super_director_policy_endpoint_rejects_invalid_weight_sum():
         ends_on=date(2030, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_policy_invalid", "sup_policy_invalid@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_policy_invalid", "sup_policy_invalid@escola.example", "super_director")
     course = Course.objects.create(name="Desporto", code="DSP")
     _mk_group("Grupo DSP", year, super_director, courses=[course])
 
@@ -149,7 +149,7 @@ def test_super_director_can_manage_policy_for_any_course_globally():
         ends_on=date(2031, 8, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_policy_scope", "sup_policy_scope@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_policy_scope", "sup_policy_scope@escola.example", "super_director")
     scoped_course = Course.objects.create(name="TGPSI", code="GPSI")
     other_course = Course.objects.create(name="Eletrónica", code="ELE")
     _mk_group("Grupo GPSI", year, super_director, courses=[scoped_course])

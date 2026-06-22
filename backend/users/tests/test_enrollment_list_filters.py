@@ -37,7 +37,7 @@ def test_enrollments_support_course_status_and_search_filters_for_super_director
     )
     super_director = User.objects.create_user(
         username="sup_filter",
-        email="sup_filter@aesilves.pt",
+        email="sup_filter@escola.example",
         password="pass",
         role="super_director",
     )
@@ -49,14 +49,14 @@ def test_enrollments_support_course_status_and_search_filters_for_super_director
 
     student_a = User.objects.create_user(
         username="student_filter_a",
-        email="a30001@aesilves.pt",
+        email="a30001@escola.example",
         password="pass",
         role="student",
         first_name="Alice",
     )
     student_b = User.objects.create_user(
         username="student_filter_b",
-        email="a30002@aesilves.pt",
+        email="a30002@escola.example",
         password="pass",
         role="student",
         first_name="Bruno",
@@ -96,4 +96,4 @@ def test_enrollments_support_course_status_and_search_filters_for_super_director
     by_search = client.get("/api/enrollments/", {"school_year": school_year.code, "search": "Alice"})
     assert by_search.status_code == status.HTTP_200_OK
     assert by_search.data["count"] == 1
-    assert by_search.data["results"][0]["student_email"] == "a30001@aesilves.pt"
+    assert by_search.data["results"][0]["student_email"] == "a30001@escola.example"

@@ -31,7 +31,7 @@ def test_assignment_creation_emits_domain_event_with_scope():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TIS", code="TIS")
-    director = User.objects.create_user(username="dir_evt", email="dir_evt@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_evt", email="dir_evt@escola.example", role="director", password="pass")
     DirectorProfile.objects.create(user=director)
     assign_director_to_course(
         director,
@@ -40,7 +40,7 @@ def test_assignment_creation_emits_domain_event_with_scope():
         curricular_year=2,
         class_group_code=f"2A-{course.code}",
     )
-    student = User.objects.create_user(username="stud_evt", email="stud_evt@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stud_evt", email="stud_evt@escola.example", role="student", password="pass")
     StudentProfile.objects.create(user=student, course=course, curso=course.name)
     company_user = User.objects.create_user(username="comp_evt", email="comp_evt@company.com", role="company", password="pass")
     company = CompanyProfile.objects.create(
@@ -90,8 +90,8 @@ def test_timesheet_submitted_emits_domain_event_with_scope():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="ENG", code="ENG")
-    director = User.objects.create_user(username="dir_ts", email="dir_ts@aesilves.pt", role="director", password="pass")
-    student = User.objects.create_user(username="stud_ts", email="stud_ts@aesilves.pt", role="student", password="pass")
+    director = User.objects.create_user(username="dir_ts", email="dir_ts@escola.example", role="director", password="pass")
+    student = User.objects.create_user(username="stud_ts", email="stud_ts@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     from users.models import StudentEnrollment
 
@@ -167,7 +167,7 @@ def test_school_year_admin_action_emits_activation_and_closure_events():
         ends_on=date(2026, 8, 31),
         status=SchoolYear.STATUS_PLANNED,
     )
-    admin_user = User.objects.create_superuser(username="admin_evt", email="admin_evt@aesilves.pt", password="pass")
+    admin_user = User.objects.create_superuser(username="admin_evt", email="admin_evt@escola.example", password="pass")
 
     model_admin = SchoolYearAdmin(SchoolYear, admin.site)
     model_admin.message_user = lambda *args, **kwargs: None
@@ -203,7 +203,7 @@ def test_school_year_admin_action_requires_superuser():
     )
     operator = User.objects.create_user(
         username="operator_evt",
-        email="operator_evt@aesilves.pt",
+        email="operator_evt@escola.example",
         role="super_director",
         password="pass",
     )

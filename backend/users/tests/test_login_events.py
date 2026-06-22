@@ -10,13 +10,13 @@ from users.models import User, CompanyProfile, LoginEvent
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -58,8 +58,8 @@ def test_company_login_failure_records_event():
 @pytest.mark.django_db
 @patch("users.utils.external_auth.verify_external_id_token")
 def test_google_login_updates_last_login_and_records_event(mock_verify):
-    mock_verify.return_value = {"raw": {"email": "a12345@aesilves.pt", "email_verified": True, "hd": "aesilves.pt"}}
-    user = User.objects.create_user(username="stud", email="a12345@aesilves.pt", role="student", password="pass")
+    mock_verify.return_value = {"raw": {"email": "a12345@escola.example", "email_verified": True, "hd": "escola.example"}}
+    user = User.objects.create_user(username="stud", email="a12345@escola.example", role="student", password="pass")
     client = APIClient()
 
     resp = client.post("/dj-rest-auth/google/", {"id_token": "fake"}, format="json")

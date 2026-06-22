@@ -29,13 +29,13 @@ def _build_timesheet_entry():
     course = Course.objects.create(name="THR", code="THR")
     director = User.objects.create_user(
         username="dir_thr_ts",
-        email="dir_thr_ts@aesilves.pt",
+        email="dir_thr_ts@escola.example",
         role="director",
         password="pass",
     )
     student = User.objects.create_user(
         username="stud_thr_ts",
-        email="stud_thr_ts@aesilves.pt",
+        email="stud_thr_ts@escola.example",
         role="student",
         password="pass",
     )

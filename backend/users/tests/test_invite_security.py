@@ -12,7 +12,7 @@ from users.models import Invitation
 
 @pytest.mark.django_db
 def test_invitation_session_store_requires_xsrf():
-    inv = Invitation.objects.create(email="store@aesilves.pt", role="student")
+    inv = Invitation.objects.create(email="store@escola.example", role="student")
     client = APIClient()
     resp = client.post(f"/api/invitations/{inv.token}/store/")
     assert resp.status_code == status.HTTP_403_FORBIDDEN
@@ -36,7 +36,7 @@ def test_invitation_session_store_rejects_invalid_token(xsrf_headers):
 @pytest.mark.django_db
 def test_invitation_session_store_rejects_expired_token(xsrf_headers):
     inv = Invitation.objects.create(
-        email="expired@aesilves.pt",
+        email="expired@escola.example",
         role="student",
         expires_at=timezone.now() - timedelta(days=1),
     )
@@ -60,7 +60,7 @@ def test_company_invite_accept_rejects_invalid_token(xsrf_headers):
 @pytest.mark.django_db
 def test_company_invite_accept_rejects_expired_token(xsrf_headers):
     inv = Invitation.objects.create(
-        email="expired-company@aesilves.pt",
+        email="expired-company@escola.example",
         role="company",
         expires_at=timezone.now() - timedelta(days=1),
     )
@@ -73,7 +73,7 @@ def test_company_invite_accept_rejects_expired_token(xsrf_headers):
         "nif": "123456789",
         "nome_empresa": "ACME",
         "legal_name": "ACME",
-        "company_email": "expired-company@aesilves.pt",
+        "company_email": "expired-company@escola.example",
         "contact_name": "Ana Silva",
         "contact_email": "ana.silva@empresa.com",
     }
@@ -83,7 +83,7 @@ def test_company_invite_accept_rejects_expired_token(xsrf_headers):
 
 @pytest.mark.django_db
 def test_invitation_session_store_throttled(xsrf_headers, settings, throttle_cache):
-    inv = Invitation.objects.create(email="throttle@aesilves.pt", role="student")
+    inv = Invitation.objects.create(email="throttle@escola.example", role="student")
     client = APIClient()
     headers = xsrf_headers(client)
 

@@ -59,7 +59,7 @@ def _mk_assignment(*, email: str):
 
 @pytest.mark.django_db
 def test_verify_assignment_enrollment_backfill_exit_zero_when_no_unresolved():
-    _mk_assignment(email="ok1@aesilves.pt")
+    _mk_assignment(email="ok1@escola.example")
 
     out = StringIO()
     call_command("verify_assignment_enrollment_backfill", stdout=out)

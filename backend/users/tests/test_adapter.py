@@ -34,23 +34,23 @@ class TestInvitationRequiredAdapter:
 
     def test_missing_token_denied(self):
         request = _request_with_session(self.factory)
-        sociallogin = _make_social_login("user@aesilves.pt")
+        sociallogin = _make_social_login("user@escola.example")
         with pytest.raises(PermissionDenied):
             self.adapter.pre_social_login(request, sociallogin)
 
     def test_invitation_present_allows(self):
-        inv = Invitation.objects.create(email="user@aesilves.pt", role="student")
+        inv = Invitation.objects.create(email="user@escola.example", role="student")
         request = _request_with_session(self.factory)
         request.session["invitation_token"] = str(inv.token)
-        sociallogin = _make_social_login("user@aesilves.pt")
+        sociallogin = _make_social_login("user@escola.example")
         # Should not raise
         self.adapter.pre_social_login(request, sociallogin)
         assert request.session.get("invitation_token") == str(inv.token)
 
     def test_wrong_invitation_denied(self):
-        Invitation.objects.create(email="other@aesilves.pt", role="student")
+        Invitation.objects.create(email="other@escola.example", role="student")
         request = _request_with_session(self.factory)
         request.session["invitation_token"] = "00000000-0000-0000-0000-000000000000"
-        sociallogin = _make_social_login("user@aesilves.pt")
+        sociallogin = _make_social_login("user@escola.example")
         with pytest.raises(PermissionDenied):
             self.adapter.pre_social_login(request, sociallogin)

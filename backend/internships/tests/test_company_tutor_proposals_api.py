@@ -26,7 +26,7 @@ def _payload(course):
         "course": course.id,
         "title": "Suporte técnico",
         "description": "Apoio técnico e manutenção de equipamentos.",
-        "location": "Silves",
+        "location": "Cidade Exemplo",
         "slots": 1,
         "required_skills": "Redes, hardware",
         "suggested_time_start": "09:00",

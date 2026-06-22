@@ -37,7 +37,7 @@ def _seed_super_director_with_director_ogm():
     course = Course.objects.create(name="Curso Informática", code="INF")
     user = User.objects.create_user(
         username="sd_inf",
-        email="sd_inf@aesilves.pt",
+        email="sd_inf@escola.example",
         password="pass",
         role="super_director",
     )
@@ -98,7 +98,7 @@ def test_super_director_without_director_evidence_does_not_get_director_context(
     course = Course.objects.create(name="Curso Informática", code="INF")
     user = User.objects.create_user(
         username="sd_only",
-        email="sd_only@aesilves.pt",
+        email="sd_only@escola.example",
         password="pass",
         role="super_director",
     )
@@ -224,7 +224,7 @@ def test_acting_context_header_director_is_rejected_when_no_director_evidence():
     course = Course.objects.create(name="Curso Informática", code="INF")
     user = User.objects.create_user(
         username="sd_supervisor_only",
-        email="sd_supervisor_only@aesilves.pt",
+        email="sd_supervisor_only@escola.example",
         password="pass",
         role="super_director",
     )

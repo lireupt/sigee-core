@@ -52,13 +52,13 @@ def _mk_assignment(slug: str = "base", school_year_status: str = SchoolYear.STAT
     course = Course.objects.create(name=f"TIS {slug}", code=f"TDL{slug[:4].upper()}")
     director = User.objects.create_user(
         username=f"dir_dl_{slug}",
-        email=f"dir_dl_{slug}@aesilves.pt",
+        email=f"dir_dl_{slug}@escola.example",
         role="director",
         password="pass",
     )
     student = User.objects.create_user(
         username=f"stud_dl_{slug}",
-        email=f"stud_dl_{slug}@aesilves.pt",
+        email=f"stud_dl_{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -80,7 +80,7 @@ def _mk_assignment(slug: str = "base", school_year_status: str = SchoolYear.STAT
         title=f"Estágio Diário {slug}",
         description="Descrição",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=year.starts_on + timedelta(days=10),
         end_date=year.starts_on + timedelta(days=40),
@@ -141,7 +141,7 @@ def test_student_without_assignment_gets_controlled_pending_placement_state():
     course = Course.objects.create(name="TIS Empty", code="TISE")
     student = User.objects.create_user(
         username="stud_without_assignment",
-        email="stud_without_assignment@aesilves.pt",
+        email="stud_without_assignment@escola.example",
         role="student",
         password="pass",
     )

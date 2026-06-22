@@ -29,13 +29,13 @@ from users.services.provisioning import (
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -46,21 +46,21 @@ def test_student_claim_names_removes_process_prefix():
         "family_name": "Silva",
     }
 
-    assert student_claim_names(claims, "a12345@aesilves.pt", "12345") == ("Ana", "Silva")
+    assert student_claim_names(claims, "a12345@escola.example", "12345") == ("Ana", "Silva")
 
 
 @pytest.mark.django_db
 def test_generate_unique_username_preserves_current_suffix_strategy():
-    User.objects.create_user(username="person", email="person1@aesilves.pt", role="student")
-    User.objects.create_user(username="person1", email="person2@aesilves.pt", role="student")
+    User.objects.create_user(username="person", email="person1@escola.example", role="student")
+    User.objects.create_user(username="person1", email="person2@escola.example", role="student")
 
-    assert generate_unique_username("person@aesilves.pt") == "person2"
+    assert generate_unique_username("person@escola.example") == "person2"
 
 
 @pytest.mark.django_db
 def test_create_google_user_from_claims_creates_student_with_normalized_claim_name():
     user = create_google_user_from_claims(
-        email="a24680@aesilves.pt",
+        email="a24680@escola.example",
         role="student",
         claims={
             "name": "a24680 Maria Teste",
@@ -71,7 +71,7 @@ def test_create_google_user_from_claims_creates_student_with_normalized_claim_na
         process_number="24680",
     )
 
-    assert user.email == "a24680@aesilves.pt"
+    assert user.email == "a24680@escola.example"
     assert user.role == "student"
     assert user.first_name == "Maria"
     assert user.last_name == "Teste"
@@ -83,7 +83,7 @@ def test_create_google_user_from_claims_creates_student_with_normalized_claim_na
 def test_update_existing_google_user_from_claims_keeps_single_student_profile_and_updates_picture():
     user = User.objects.create_user(
         username="a13579",
-        email="a13579@aesilves.pt",
+        email="a13579@escola.example",
         role="student",
         first_name="a13579",
         last_name="Old Name",
@@ -110,7 +110,7 @@ def test_update_existing_google_user_from_claims_keeps_single_student_profile_an
 
 @pytest.mark.django_db
 def test_ensure_invited_student_profile_creates_details_from_legacy_invitation():
-    user = User.objects.create_user(username="student", email="a11111@aesilves.pt", role="student")
+    user = User.objects.create_user(username="student", email="a11111@escola.example", role="student")
     invitation = Invitation.objects.create(email=user.email, role="student")
     StudentInvitationData.objects.create(
         invitation=invitation,
@@ -130,7 +130,7 @@ def test_ensure_invited_student_profile_creates_details_from_legacy_invitation()
 
 @pytest.mark.django_db
 def test_ensure_director_identity_creates_profile_and_active_responsibility():
-    user = User.objects.create_user(username="director", email="director@aesilves.pt", role="director")
+    user = User.objects.create_user(username="director", email="director@escola.example", role="director")
 
     profile = ensure_director_identity(user)
 
@@ -144,7 +144,7 @@ def test_ensure_director_identity_creates_profile_and_active_responsibility():
 
 @pytest.mark.django_db
 def test_assign_director_courses_from_legacy_invitation_is_idempotent():
-    user = User.objects.create_user(username="legacy_dir", email="legacy.dir@aesilves.pt", role="director")
+    user = User.objects.create_user(username="legacy_dir", email="legacy.dir@escola.example", role="director")
     profile = ensure_director_identity(user)
     course = Course.objects.create(name="Informática", code="TIS")
     invitation = Invitation.objects.create(email=user.email, role="director")
@@ -158,7 +158,7 @@ def test_assign_director_courses_from_legacy_invitation_is_idempotent():
 
 @pytest.mark.django_db
 def test_assign_director_courses_from_v2_invite_is_idempotent():
-    user = User.objects.create_user(username="v2_dir", email="v2.dir@aesilves.pt", role="director")
+    user = User.objects.create_user(username="v2_dir", email="v2.dir@escola.example", role="director")
     profile = ensure_director_identity(user)
     course = Course.objects.create(name="Turismo", code="TUR")
     invite = Invite.objects.create(

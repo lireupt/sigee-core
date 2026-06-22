@@ -68,7 +68,7 @@ def _mk_company(course, school_year, slug="base"):
 def _mk_director(course, school_year, slug="base"):
     user = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"director_{slug}@aesilves.pt",
+        email=f"director_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -92,7 +92,7 @@ def _mk_internship(company, course, school_year, *, slots=4, status_value=Intern
         title=title,
         description="Descricao",
         slots=slots,
-        location="Silves",
+        location="Cidade Exemplo",
         status=status_value,
         start_date=timezone.localdate(),
         end_date=timezone.localdate() + timedelta(days=30),
@@ -102,7 +102,7 @@ def _mk_internship(company, course, school_year, *, slots=4, status_value=Intern
 def _mk_student_enrollment(course, school_year, slug, *, class_group_code="2A"):
     user = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Aluno",

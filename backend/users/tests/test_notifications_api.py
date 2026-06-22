@@ -80,8 +80,8 @@ def _company_profile(slug, **kwargs):
 
 @pytest.mark.django_db
 def test_notification_list_only_returns_own_notifications_and_mark_read_flow():
-    user_a = User.objects.create_user(username="user_a", email="a@aesilves.pt", role="director", password="pass")
-    user_b = User.objects.create_user(username="user_b", email="b@aesilves.pt", role="director", password="pass")
+    user_a = User.objects.create_user(username="user_a", email="a@escola.example", role="director", password="pass")
+    user_b = User.objects.create_user(username="user_b", email="b@escola.example", role="director", password="pass")
     own = Notification.objects.create(recipient=user_a, type="sample", title="Own", message="own message")
     Notification.objects.create(recipient=user_b, type="sample", title="Other", message="other message")
 
@@ -108,7 +108,7 @@ def test_notification_list_only_returns_own_notifications_and_mark_read_flow():
 
 @pytest.mark.django_db
 def test_notification_api_supports_mark_read_aliases_and_target_url():
-    user = User.objects.create_user(username="user_alias", email="alias@aesilves.pt", role="director", password="pass")
+    user = User.objects.create_user(username="user_alias", email="alias@escola.example", role="director", password="pass")
     note = Notification.objects.create(
         recipient=user,
         type="sample",
@@ -139,8 +139,8 @@ def test_notification_api_supports_mark_read_aliases_and_target_url():
 
 @pytest.mark.django_db
 def test_notification_endpoints_reject_cross_user_access_and_mark_all_read():
-    user_a = User.objects.create_user(username="user_a2", email="a2@aesilves.pt", role="student", password="pass")
-    user_b = User.objects.create_user(username="user_b2", email="b2@aesilves.pt", role="student", password="pass")
+    user_a = User.objects.create_user(username="user_a2", email="a2@escola.example", role="student", password="pass")
+    user_b = User.objects.create_user(username="user_b2", email="b2@escola.example", role="student", password="pass")
     Notification.objects.create(recipient=user_a, type="sample", title="Own 1", message="one")
     Notification.objects.create(recipient=user_a, type="sample", title="Own 2", message="two")
     foreign = Notification.objects.create(recipient=user_b, type="sample", title="Other", message="other")
@@ -159,8 +159,8 @@ def test_notification_endpoints_reject_cross_user_access_and_mark_all_read():
 
 @pytest.mark.django_db
 def test_notification_unread_count_is_scoped_to_current_user():
-    user = User.objects.create_user(username="user_count", email="count@aesilves.pt", role="student", password="pass")
-    other = User.objects.create_user(username="user_count_other", email="count_other@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="user_count", email="count@escola.example", role="student", password="pass")
+    other = User.objects.create_user(username="user_count_other", email="count_other@escola.example", role="student", password="pass")
     Notification.objects.create(recipient=user, type="sample", title="Own unread", message="u", is_read=False)
     Notification.objects.create(recipient=user, type="sample", title="Own read", message="r", is_read=True)
     Notification.objects.create(recipient=other, type="sample", title="Foreign unread 1", message="f1", is_read=False)
@@ -176,8 +176,8 @@ def test_notification_unread_count_is_scoped_to_current_user():
 
 @pytest.mark.django_db
 def test_notification_list_supports_read_unread_filters_scoped_to_current_user():
-    user = User.objects.create_user(username="user_filter", email="filter@aesilves.pt", role="student", password="pass")
-    other = User.objects.create_user(username="user_filter_other", email="filter_other@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="user_filter", email="filter@escola.example", role="student", password="pass")
+    other = User.objects.create_user(username="user_filter_other", email="filter_other@escola.example", role="student", password="pass")
     Notification.objects.create(recipient=user, type="sample", title="Unread", message="u", is_read=False)
     Notification.objects.create(recipient=user, type="sample", title="Read", message="r", is_read=True)
     Notification.objects.create(recipient=user, type="sample", title="Deleted", message="d", is_read=False, deleted_at=timezone.now())
@@ -206,7 +206,7 @@ def _director_assignment_notification_fixture():
     course = Course.objects.create(name="Informática", code="INFN")
     director = User.objects.create_user(
         username="notif_scope_director",
-        email="notif_scope_director@aesilves.pt",
+        email="notif_scope_director@escola.example",
         role="director",
         password="pass",
     )
@@ -222,7 +222,7 @@ def _director_assignment_notification_fixture():
     )
     student = User.objects.create_user(
         username="notif_scope_student",
-        email="notif_scope_student@aesilves.pt",
+        email="notif_scope_student@escola.example",
         role="student",
         password="pass",
     )
@@ -257,7 +257,7 @@ def _director_assignment_notification_fixture():
         title="Estágio Scope",
         description="Desc",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=Internship.STATUS_ACTIVE,
         start_date=timezone.now().date(),
         end_date=timezone.now().date() + timedelta(days=30),
@@ -337,8 +337,8 @@ def test_notification_api_redirects_legacy_director_assignment_links_to_daily_lo
 
 @pytest.mark.django_db
 def test_notification_list_supports_page_size_and_read_filters_newest_first_without_cross_user_leakage():
-    user = User.objects.create_user(username="user_page", email="page@aesilves.pt", role="student", password="pass")
-    other = User.objects.create_user(username="user_page_other", email="page_other@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="user_page", email="page@escola.example", role="student", password="pass")
+    other = User.objects.create_user(username="user_page_other", email="page_other@escola.example", role="student", password="pass")
     old = Notification.objects.create(
         recipient=user,
         type="sample",
@@ -385,7 +385,7 @@ def test_notification_list_supports_page_size_and_read_filters_newest_first_with
 
 @pytest.mark.django_db
 def test_notification_api_rejects_anonymous_access():
-    user = User.objects.create_user(username="user_anon", email="anon@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="user_anon", email="anon@escola.example", role="student", password="pass")
     note = Notification.objects.create(recipient=user, type="sample", title="Private", message="private")
     client = APIClient()
 
@@ -406,7 +406,7 @@ def test_notification_api_rejects_anonymous_access():
 
 @pytest.mark.django_db
 def test_notification_delete_soft_deletes_and_excludes_from_list_count_and_mark_read():
-    user = User.objects.create_user(username="user_delete", email="delete@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="user_delete", email="delete@escola.example", role="student", password="pass")
     note = Notification.objects.create(recipient=user, type="sample", title="Delete", message="delete", is_read=False)
 
     client = APIClient()
@@ -430,8 +430,8 @@ def test_notification_delete_soft_deletes_and_excludes_from_list_count_and_mark_
 
 @pytest.mark.django_db
 def test_delete_read_notifications_soft_deletes_only_current_users_read_notifications():
-    user = User.objects.create_user(username="user_delete_read", email="delete_read@aesilves.pt", role="student", password="pass")
-    other = User.objects.create_user(username="user_delete_read_other", email="delete_read_other@aesilves.pt", role="student", password="pass")
+    user = User.objects.create_user(username="user_delete_read", email="delete_read@escola.example", role="student", password="pass")
+    other = User.objects.create_user(username="user_delete_read_other", email="delete_read_other@escola.example", role="student", password="pass")
     read = Notification.objects.create(recipient=user, type="sample", title="Read", message="read", is_read=True)
     unread = Notification.objects.create(recipient=user, type="sample", title="Unread", message="unread", is_read=False)
     foreign = Notification.objects.create(recipient=other, type="sample", title="Foreign", message="foreign", is_read=True)
@@ -460,7 +460,7 @@ def test_company_pending_operational_notification_targets_super_director_company
     monkeypatch.setattr("users.utils.notifications.send_transactional_email", lambda **kwargs: sent.append(kwargs))
     super_director = User.objects.create_user(
         username="super_company_note",
-        email="super_company_note@aesilves.pt",
+        email="super_company_note@escola.example",
         role="super_director",
         password="pass",
     )
@@ -495,13 +495,13 @@ def test_company_notification_uses_requested_course_scope_for_super_director_rec
     other_course = Course.objects.create(name="Turismo", code="TUR")
     scoped_super = User.objects.create_user(
         username="scoped_super",
-        email="scoped_super@aesilves.pt",
+        email="scoped_super@escola.example",
         role="super_director",
         password="pass",
     )
     unrelated_super = User.objects.create_user(
         username="unrelated_super",
-        email="unrelated_super@aesilves.pt",
+        email="unrelated_super@escola.example",
         role="super_director",
         password="pass",
     )
@@ -523,13 +523,13 @@ def test_company_notification_uses_explicit_company_course_scope(monkeypatch):
     other_course = Course.objects.create(name="Mecânica", code="MEC")
     scoped_super = User.objects.create_user(
         username="explicit_scoped_super",
-        email="explicit_scoped_super@aesilves.pt",
+        email="explicit_scoped_super@escola.example",
         role="super_director",
         password="pass",
     )
     unrelated_super = User.objects.create_user(
         username="explicit_unrelated_super",
-        email="explicit_unrelated_super@aesilves.pt",
+        email="explicit_unrelated_super@escola.example",
         role="super_director",
         password="pass",
     )
@@ -551,7 +551,7 @@ def test_company_notification_deduplicates_duplicate_super_director_responsibili
     course = Course.objects.create(name="Design", code="DSG")
     super_director = User.objects.create_user(
         username="duplicate_scope_super",
-        email="duplicate_scope_super@aesilves.pt",
+        email="duplicate_scope_super@escola.example",
         role="super_director",
         password="pass",
     )
@@ -569,7 +569,7 @@ def test_company_notification_falls_back_when_company_has_no_course_scope(monkey
     monkeypatch.setattr("users.utils.notifications.send_transactional_email", lambda **kwargs: None)
     super_director = User.objects.create_user(
         username="fallback_super",
-        email="fallback_super@aesilves.pt",
+        email="fallback_super@escola.example",
         role="super_director",
         password="pass",
     )
@@ -587,7 +587,7 @@ def test_company_onboarding_notification_keeps_company_target_url(monkeypatch):
     course = Course.objects.create(name="Comércio", code="COM")
     super_director = User.objects.create_user(
         username="onboarding_scoped_super",
-        email="onboarding_scoped_super@aesilves.pt",
+        email="onboarding_scoped_super@escola.example",
         role="super_director",
         password="pass",
     )

@@ -73,7 +73,7 @@ def _mk_internship(course, company, status_value=Internship.STATUS_DRAFT):
         title=f"Estágio {course.code}",
         description="Desc",
         slots=1,
-        location="Silves",
+        location="Cidade Exemplo",
         status=status_value,
         start_date=timezone.now().date(),
         end_date=timezone.now().date() + timedelta(days=30),
@@ -83,7 +83,7 @@ def _mk_internship(course, company, status_value=Internship.STATUS_DRAFT):
 def _mk_student(suffix, course, school_year):
     user = User.objects.create_user(
         username=f"student_{suffix}",
-        email=f"a{suffix}@aesilves.pt",
+        email=f"a{suffix}@escola.example",
         role="student",
         password="pass",
     )
@@ -145,7 +145,7 @@ def test_assignment_accepts_tutor_and_location_when_set():
     _, _, enrollment = _mk_student("withtut", course, year)
 
     tutor_user, _ = _mk_tutor(company, suffix="alpha")
-    location = CompanyLocation.objects.create(company=company, name="Alvor")
+    location = CompanyLocation.objects.create(company=company, name="Localidade Exemplo")
     assignment = _mk_assignment(
         internship,
         enrollment,

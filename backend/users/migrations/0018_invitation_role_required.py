@@ -5,7 +5,7 @@ from django.utils import timezone
 def fix_invitation_roles(apps, schema_editor):
     Invitation = apps.get_model("users", "Invitation")
     now = timezone.now()
-    school_domain = "@aesilves.pt"
+    school_domain = "@escola.example"
 
     for invitation in Invitation.objects.filter(role=""):
         email = (invitation.email or "").strip().lower()

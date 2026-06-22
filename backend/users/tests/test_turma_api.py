@@ -88,13 +88,13 @@ class TurmaApiTest(APITestCase):
         self.list_url = reverse("super-director-turmas")
         self.super_director = User.objects.create_user(
             username="sd_turma",
-            email="sd_turma@aesilves.pt",
+            email="sd_turma@escola.example",
             password="pass",
             role="super_director",
         )
         self.regular_user = User.objects.create_user(
             username="reg_user",
-            email="reg@aesilves.pt",
+            email="reg@escola.example",
             password="pass",
             role="director",
         )
@@ -283,7 +283,7 @@ class TurmaApiTest(APITestCase):
         )
         director = User.objects.create_user(
             username="dir_turma",
-            email="dir_turma@aesilves.pt",
+            email="dir_turma@escola.example",
             password="pass",
             role="director",
         )

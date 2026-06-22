@@ -54,11 +54,11 @@ def test_company_profile_uses_tutors_can_be_toggled():
 @pytest.mark.django_db
 def test_company_location_unique_per_company_and_name():
     company = _make_company(suffix="loc1")
-    CompanyLocation.objects.create(company=company, name="Alvor")
+    CompanyLocation.objects.create(company=company, name="Localidade Exemplo")
 
     with pytest.raises(IntegrityError):
         with transaction.atomic():
-            CompanyLocation.objects.create(company=company, name="Alvor")
+            CompanyLocation.objects.create(company=company, name="Localidade Exemplo")
 
 
 @pytest.mark.django_db

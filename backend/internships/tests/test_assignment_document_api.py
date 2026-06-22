@@ -81,7 +81,7 @@ def _mk_assignment_scope(
 ) -> InternshipAssignment:
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
     )
@@ -104,7 +104,7 @@ def _mk_assignment_scope(
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_ACTIVE,
         start_date=school_year.starts_on + timedelta(days=10),
@@ -146,7 +146,7 @@ def test_director_can_list_documents_for_in_scope_assignment():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TGPSI", code="GPSI")
-    director = User.objects.create_user(username="dir_docs_1", email="dir_docs_1@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_1", email="dir_docs_1@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs1", course=course, school_year=school_year, director=director)
     template = DocumentTemplate.objects.create(
@@ -195,8 +195,8 @@ def test_director_cannot_list_documents_for_out_of_scope_assignment():
     )
     course_a = Course.objects.create(name="TGPSI", code="GPSI")
     course_b = Course.objects.create(name="Turismo", code="TUR")
-    director_a = User.objects.create_user(username="dir_docs_a", email="dir_docs_a@aesilves.pt", role="director", password="pass")
-    director_b = User.objects.create_user(username="dir_docs_b", email="dir_docs_b@aesilves.pt", role="director", password="pass")
+    director_a = User.objects.create_user(username="dir_docs_a", email="dir_docs_a@escola.example", role="director", password="pass")
+    director_b = User.objects.create_user(username="dir_docs_b", email="dir_docs_b@escola.example", role="director", password="pass")
     _link_user_to_course(director_a, school_year, course_a)
     _link_user_to_course(director_b, school_year, course_b)
     assignment_b = _mk_assignment_scope(slug="docs2", course=course_b, school_year=school_year, director=director_b)
@@ -219,7 +219,7 @@ def test_director_cannot_access_assignment_documents_outside_curricular_year_sco
     course = Course.objects.create(name="Informática", code="INFCY")
     director = User.objects.create_user(
         username="dir_docs_cy",
-        email="dir_docs_cy@aesilves.pt",
+        email="dir_docs_cy@escola.example",
         role="director",
         password="pass",
     )
@@ -261,7 +261,7 @@ def test_director_can_upload_document_with_optional_template():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informática", code="INF")
-    director = User.objects.create_user(username="dir_docs_upload", email="dir_docs_upload@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_upload", email="dir_docs_upload@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs3", course=course, school_year=school_year, director=director)
     template = DocumentTemplate.objects.create(
@@ -302,7 +302,7 @@ def test_assignment_document_upload_rejects_renamed_executable():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informática Segurança", code="INFSEC")
-    director = User.objects.create_user(username="dir_docs_sec", email="dir_docs_sec@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_sec", email="dir_docs_sec@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docssec", course=course, school_year=school_year, director=director)
 
@@ -331,7 +331,7 @@ def test_template_scope_mismatch_is_rejected():
     )
     course = Course.objects.create(name="Informática", code="INF")
     other_course = Course.objects.create(name="Desporto", code="DSP")
-    director = User.objects.create_user(username="dir_docs_mismatch", email="dir_docs_mismatch@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_mismatch", email="dir_docs_mismatch@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs4", course=course, school_year=school_year, director=director)
     bad_template = DocumentTemplate.objects.create(
@@ -367,7 +367,7 @@ def test_director_can_validate_document_and_review_metadata_is_set_server_side()
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Turismo", code="TUR")
-    director = User.objects.create_user(username="dir_docs_review", email="dir_docs_review@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_review", email="dir_docs_review@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs5", course=course, school_year=school_year, director=director)
     document = AssignmentDocument.objects.create(
@@ -401,7 +401,7 @@ def test_rejected_without_review_comment_fails():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TGPSI", code="GPSI")
-    director = User.objects.create_user(username="dir_docs_reject", email="dir_docs_reject@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_reject", email="dir_docs_reject@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs6", course=course, school_year=school_year, director=director)
     document = AssignmentDocument.objects.create(
@@ -432,7 +432,7 @@ def test_company_cannot_access_documents_and_student_can_only_read_validated_doc
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TGPSI", code="GPSI")
-    director = User.objects.create_user(username="dir_docs_forbidden", email="dir_docs_forbidden@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_forbidden", email="dir_docs_forbidden@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs7", course=course, school_year=school_year, director=director)
     document = AssignmentDocument.objects.create(
@@ -471,12 +471,12 @@ def test_super_director_can_list_and_patch_but_cannot_create_assignment_document
     course = Course.objects.create(name="Turismo", code="TUR")
     super_director = User.objects.create_user(
         username="sup_docs",
-        email="sup_docs@aesilves.pt",
+        email="sup_docs@escola.example",
         role="super_director",
         password="pass",
     )
     _link_user_to_course(super_director, school_year, course, supervisor=True)
-    director = User.objects.create_user(username="dir_docs_owner", email="dir_docs_owner@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_docs_owner", email="dir_docs_owner@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="docs8", course=course, school_year=school_year, director=director)
     document = AssignmentDocument.objects.create(

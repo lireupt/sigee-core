@@ -72,7 +72,7 @@ def test_super_director_timesheets_support_status_course_company_and_search_filt
         ends_on=date(2026, 7, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup", "sup@aesilves.pt", "super_director")
+    super_director = _mk_user("sup", "sup@escola.example", "super_director")
 
     course_a = Course.objects.create(name="TGPSI", code="GPSI")
     course_b = Course.objects.create(name="TMEC", code="MEC")
@@ -83,8 +83,8 @@ def test_super_director_timesheets_support_status_course_company_and_search_filt
     company_a = _mk_company(company_user_a, "509111111", "Acme Labs")
     company_b = _mk_company(company_user_b, "509222222", "Beta Works")
 
-    student_a = _mk_user("stu_a", "a10001@aesilves.pt", "student")
-    student_b = _mk_user("stu_b", "a10002@aesilves.pt", "student")
+    student_a = _mk_user("stu_a", "a10001@escola.example", "student")
+    student_b = _mk_user("stu_b", "a10002@escola.example", "student")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a)
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b)
     enrollment_a = StudentEnrollment.objects.create(student_profile=profile_a, school_year=school_year, course=course_a)
@@ -175,7 +175,7 @@ def test_super_director_assignments_support_search_and_course_filters():
         ends_on=date(2026, 7, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup2", "sup2@aesilves.pt", "super_director")
+    super_director = _mk_user("sup2", "sup2@escola.example", "super_director")
 
     course_a = Course.objects.create(name="Programacao", code="PRG")
     course_b = Course.objects.create(name="Eletronica", code="ELT")
@@ -184,8 +184,8 @@ def test_super_director_assignments_support_search_and_course_filters():
     company_user = _mk_user("comp_x", "comp_x@example.com", "company")
     company = _mk_company(company_user, "509333333", "Gamma Systems")
 
-    student_a = _mk_user("stu_a2", "a20001@aesilves.pt", "student")
-    student_b = _mk_user("stu_b2", "a20002@aesilves.pt", "student")
+    student_a = _mk_user("stu_a2", "a20001@escola.example", "student")
+    student_b = _mk_user("stu_b2", "a20002@escola.example", "student")
     profile_a = StudentProfile.objects.create(user=student_a, course=course_a)
     profile_b = StudentProfile.objects.create(user=student_b, course=course_b)
     enrollment_a = StudentEnrollment.objects.create(student_profile=profile_a, school_year=school_year, course=course_a)
@@ -235,7 +235,7 @@ def test_super_director_assignments_support_search_and_course_filters():
 
 @pytest.mark.django_db
 def test_super_director_companies_search_is_server_side_and_paginated():
-    super_director = _mk_user("sup3", "sup3@aesilves.pt", "super_director")
+    super_director = _mk_user("sup3", "sup3@escola.example", "super_director")
     school_year = SchoolYear.objects.create(
         code="2025/2026",
         starts_on=date(2025, 9, 1),
@@ -264,7 +264,7 @@ def test_super_director_companies_search_is_server_side_and_paginated():
 
 @pytest.mark.django_db
 def test_super_director_companies_include_pending_company_without_annual_scope():
-    super_director = _mk_user("sup4", "sup4@aesilves.pt", "super_director")
+    super_director = _mk_user("sup4", "sup4@escola.example", "super_director")
     school_year = SchoolYear.objects.create(
         code="2025/2026",
         starts_on=date(2025, 9, 1),
@@ -296,7 +296,7 @@ def test_super_director_companies_include_pending_company_without_annual_scope()
 
 @pytest.mark.django_db
 def test_director_companies_include_pending_requested_company_without_annual_scope():
-    director = _mk_user("dir_company", "dir_company@aesilves.pt", "director")
+    director = _mk_user("dir_company", "dir_company@escola.example", "director")
     school_year = SchoolYear.objects.create(
         code="2025/2026",
         starts_on=date(2025, 9, 1),
@@ -341,7 +341,7 @@ def test_director_companies_include_pending_requested_company_without_annual_sco
 
 @pytest.mark.django_db
 def test_director_companies_include_pending_company_without_preferences_so_it_can_be_reviewed():
-    director = _mk_user("dir_review", "dir_review@aesilves.pt", "director")
+    director = _mk_user("dir_review", "dir_review@escola.example", "director")
     school_year = SchoolYear.objects.create(
         code="2025/2026",
         starts_on=date(2025, 9, 1),
@@ -379,7 +379,7 @@ def test_super_director_can_filter_companies_ready_for_validation():
         ends_on=date(2026, 7, 31),
         status=SchoolYear.STATUS_ACTIVE,
     )
-    super_director = _mk_user("sup_ready", "sup_ready@aesilves.pt", "super_director")
+    super_director = _mk_user("sup_ready", "sup_ready@escola.example", "super_director")
     course = Course.objects.create(name="Programação", code="PRG")
     _link_super_director_to_courses(super_director, school_year, course)
 

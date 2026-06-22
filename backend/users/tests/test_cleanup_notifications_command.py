@@ -10,7 +10,7 @@ from users.services.notification_cleanup import cleanup_notifications, cleanup_r
 
 
 def _user(username):
-    return User.objects.create_user(username=username, email=f"{username}@aesilves.pt", role="director", password="pass")
+    return User.objects.create_user(username=username, email=f"{username}@escola.example", role="director", password="pass")
 
 
 def _notification(recipient, *, is_read=True, age_days=0, deleted_age_days=None):

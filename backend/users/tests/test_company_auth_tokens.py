@@ -339,7 +339,7 @@ def test_invitation_signup_rejects_duplicate_email_ambiguity():
 @pytest.mark.django_db
 def test_invitation_signup_rejects_non_company_role():
     invite = Invitation.objects.create(
-        email="student@aesilves.pt",
+        email="student@escola.example",
         role="student",
         expires_at=timezone.now() + timedelta(hours=1),
     )
@@ -353,7 +353,7 @@ def test_invitation_signup_rejects_non_company_role():
             "password": "Pass123!",
             "password2": "Pass123!",
             "legal_name": "ACME",
-            "company_email": "student@aesilves.pt",
+            "company_email": "student@escola.example",
             "contact_name": "Ana Silva",
             "contact_email": "ana.silva@empresa.com",
         },

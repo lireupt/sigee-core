@@ -60,7 +60,7 @@ def course(db):
 def director(db, course):
     user = User.objects.create_user(
         username="dc_state_user",
-        email="dc_state_user@aesilves.pt",
+        email="dc_state_user@escola.example",
         password="pass",
         role="director",
     )
@@ -167,7 +167,7 @@ def test_director_with_class_assignment_is_operational(director, course, school_
 def test_super_director_does_not_inherit_director_capabilities(course, school_year):
     super_director = User.objects.create_user(
         username="sup_dc_inherit",
-        email="sup_dc_inherit@aesilves.pt",
+        email="sup_dc_inherit@escola.example",
         password="pass",
         role="super_director",
     )
@@ -201,7 +201,7 @@ def test_cannot_create_active_assignment_without_class_group(director, course):
 def test_class_group_only_has_one_active_director(director, course, school_year):
     other_dc = User.objects.create_user(
         username="dc_other",
-        email="dc_other@aesilves.pt",
+        email="dc_other@escola.example",
         password="pass",
         role="director",
     )
@@ -310,7 +310,7 @@ def test_director_without_class_scope_sees_empty_student_list(director, course, 
 
     student_user = User.objects.create_user(
         username="dc_state_student",
-        email="dc_state_student@aesilves.pt",
+        email="dc_state_student@escola.example",
         password="pass",
         role="student",
     )
@@ -348,7 +348,7 @@ def test_director_only_sees_students_of_their_class(director, course, school_yea
     def _make_student(slug, class_ref):
         user = User.objects.create_user(
             username=f"student_{slug}",
-            email=f"student_{slug}@aesilves.pt",
+            email=f"student_{slug}@escola.example",
             password="pass",
             role="student",
         )

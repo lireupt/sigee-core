@@ -16,7 +16,7 @@ def test_assignment_uses_enrollment_school_year_as_canonical_source():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="TIS", code="TIS")
-    student = User.objects.create_user(username="st_mig", email="st_mig@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="st_mig", email="st_mig@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(student_profile=profile, school_year=school_year, course=course)
 

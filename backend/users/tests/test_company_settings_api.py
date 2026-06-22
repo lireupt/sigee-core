@@ -68,7 +68,7 @@ def _make_internship(company, course):
 def _make_student_enrollment(course, school_year, *, suffix="s1"):
     user = User.objects.create_user(
         username=f"stud_{suffix}",
-        email=f"a{suffix}@aesilves.pt",
+        email=f"a{suffix}@escola.example",
         role="student",
         password="pass",
     )

@@ -277,7 +277,7 @@ def _create_invite_directly(company, *, email="ac@company.test", location=None, 
 @pytest.mark.django_db
 def test_tutor_invite_accept_creates_user_and_tutor():
     company = _company(suffix="ac1")
-    location = CompanyLocation.objects.create(company=company, name="Alvor")
+    location = CompanyLocation.objects.create(company=company, name="Localidade Exemplo")
     _create_invite_directly(company, email="ac1@tutor.test", location=location, raw_token="tk-1")
 
     client = APIClient()
@@ -442,7 +442,7 @@ def test_super_director_company_detail_includes_tutors_summary():
     )
     super_director = User.objects.create_user(
         username="sdsummary_super",
-        email="sdsummary.super@aesilves.pt",
+        email="sdsummary.super@escola.example",
         role="super_director",
         password="pass",
     )

@@ -82,7 +82,7 @@ def _mk_assignment_scope(
     internship_end = today - timedelta(days=10)
     student = User.objects.create_user(
         username=f"student_pdf_{slug}",
-        email=f"student_pdf_{slug}@aesilves.pt",
+        email=f"student_pdf_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Aluno",
@@ -107,7 +107,7 @@ def _mk_assignment_scope(
         school_year=school_year,
         title=f"Estagio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_ACTIVE,
         start_date=internship_start,
@@ -177,7 +177,7 @@ def test_completed_assignment_allows_in_scope_director_to_download_final_daily_l
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informatica", code="INF")
-    director = User.objects.create_user(username="dir_pdf_1", email="dir_pdf_1@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_1", email="dir_pdf_1@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf1", course=course, school_year=school_year, director=director)
     expected_days = generate_expected_days_for_assignment(assignment)
@@ -220,7 +220,7 @@ def test_closed_early_assignment_allows_final_daily_log_map_pdf():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Eletronica", code="ELT")
-    director = User.objects.create_user(username="dir_pdf_closed_early", email="dir_pdf_closed_early@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_closed_early", email="dir_pdf_closed_early@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf_closed_early", course=course, school_year=school_year, director=director)
     InternshipDailyLogEntry.objects.create(
@@ -256,8 +256,8 @@ def test_out_of_scope_director_is_blocked_from_final_daily_log_map_pdf():
     )
     course_a = Course.objects.create(name="Informatica", code="INF")
     course_b = Course.objects.create(name="Turismo", code="TUR")
-    director_a = User.objects.create_user(username="dir_pdf_a", email="dir_pdf_a@aesilves.pt", role="director", password="pass")
-    director_b = User.objects.create_user(username="dir_pdf_b", email="dir_pdf_b@aesilves.pt", role="director", password="pass")
+    director_a = User.objects.create_user(username="dir_pdf_a", email="dir_pdf_a@escola.example", role="director", password="pass")
+    director_b = User.objects.create_user(username="dir_pdf_b", email="dir_pdf_b@escola.example", role="director", password="pass")
     _link_user_to_course(director_a, school_year, course_a)
     _link_user_to_course(director_b, school_year, course_b)
     assignment = _mk_assignment_scope(slug="pdf2", course=course_b, school_year=school_year, director=director_b)
@@ -280,7 +280,7 @@ def test_director_is_blocked_from_final_daily_log_map_outside_curricular_year_sc
     course = Course.objects.create(name="Informática", code="INFCY")
     director = User.objects.create_user(
         username="dir_pdf_cy",
-        email="dir_pdf_cy@aesilves.pt",
+        email="dir_pdf_cy@escola.example",
         role="director",
         password="pass",
     )
@@ -310,7 +310,7 @@ def test_active_assignment_is_blocked_from_final_daily_log_map_pdf_with_conflict
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Multimedia", code="MM")
-    director = User.objects.create_user(username="dir_pdf_active", email="dir_pdf_active@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_active", email="dir_pdf_active@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf_active", course=course, school_year=school_year, director=director)
 
@@ -331,7 +331,7 @@ def test_interrupted_assignment_is_blocked_from_final_daily_log_map_pdf_with_con
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Turismo", code="TUR")
-    director = User.objects.create_user(username="dir_pdf_interrupted", email="dir_pdf_interrupted@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_interrupted", email="dir_pdf_interrupted@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf_interrupted", course=course, school_year=school_year, director=director)
     assignment.status = InternshipAssignment.STATUS_INTERRUPTED
@@ -355,7 +355,7 @@ def test_completed_final_daily_log_map_pdf_excludes_unreviewed_rows():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Multimedia", code="MM")
-    director = User.objects.create_user(username="dir_pdf_rows", email="dir_pdf_rows@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_rows", email="dir_pdf_rows@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf3", course=course, school_year=school_year, director=director)
     expected_days = generate_expected_days_for_assignment(assignment)
@@ -398,7 +398,7 @@ def test_second_request_reuses_existing_stored_final_daily_log_map_without_regen
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Informatica", code="INF")
-    director = User.objects.create_user(username="dir_pdf_cached", email="dir_pdf_cached@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_cached", email="dir_pdf_cached@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf_cached", course=course, school_year=school_year, director=director)
     InternshipDailyLogEntry.objects.create(
@@ -445,7 +445,7 @@ def test_missing_current_generated_file_is_replaced_and_only_one_document_remain
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Turismo", code="TUR")
-    director = User.objects.create_user(username="dir_pdf_replace", email="dir_pdf_replace@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_replace", email="dir_pdf_replace@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf_replace", course=course, school_year=school_year, director=director)
     _mark_assignment_completed(assignment)
@@ -484,7 +484,7 @@ def test_completed_assignment_without_canonical_rows_still_returns_valid_pdf():
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Turismo", code="TUR")
-    director = User.objects.create_user(username="dir_pdf_empty", email="dir_pdf_empty@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_empty", email="dir_pdf_empty@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf4", course=course, school_year=school_year, director=director)
     _mark_assignment_completed(assignment)
@@ -507,16 +507,16 @@ def test_super_director_and_platform_admin_can_download_final_daily_log_map_pdf(
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Design", code="DSG")
-    director = User.objects.create_user(username="dir_pdf_owner", email="dir_pdf_owner@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_owner", email="dir_pdf_owner@escola.example", role="director", password="pass")
     super_director = User.objects.create_user(
         username="super_pdf",
-        email="super_pdf@aesilves.pt",
+        email="super_pdf@escola.example",
         role="super_director",
         password="pass",
     )
     platform_admin = User.objects.create_user(
         username="admin_pdf",
-        email="admin_pdf@aesilves.pt",
+        email="admin_pdf@escola.example",
         role="platform_admin",
         password="pass",
         is_staff=True,
@@ -544,7 +544,7 @@ def test_company_and_student_can_download_completed_final_daily_log_map_pdf_in_r
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Marketing", code="MKT")
-    director = User.objects.create_user(username="dir_pdf_forbidden", email="dir_pdf_forbidden@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_forbidden", email="dir_pdf_forbidden@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment = _mk_assignment_scope(slug="pdf6", course=course, school_year=school_year, director=director)
     _mark_assignment_completed(assignment)
@@ -567,7 +567,7 @@ def test_out_of_scope_company_and_student_cannot_download_other_assignment_final
         status=SchoolYear.STATUS_ACTIVE,
     )
     course = Course.objects.create(name="Gestao", code="GST")
-    director = User.objects.create_user(username="dir_pdf_scope", email="dir_pdf_scope@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_pdf_scope", email="dir_pdf_scope@escola.example", role="director", password="pass")
     _link_user_to_course(director, school_year, course)
     assignment_a = _mk_assignment_scope(slug="pdf_scope_a", course=course, school_year=school_year, director=director)
     assignment_b = _mk_assignment_scope(slug="pdf_scope_b", course=course, school_year=school_year, director=director)

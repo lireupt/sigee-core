@@ -101,9 +101,9 @@ Production must set:
 DJANGO_DEBUG=False
 DJANGO_SECRET_KEY=generate-a-long-random-value
 DJANGO_JWT_SIGNING_KEY=generate-a-long-random-value
-DJANGO_ALLOWED_HOSTS=www.sigee.example
-DJANGO_CORS_ALLOWED_ORIGINS=https://www.sigee.example
-DJANGO_CSRF_TRUSTED_ORIGINS=https://www.sigee.example
+DJANGO_ALLOWED_HOSTS=sigee.example
+DJANGO_CORS_ALLOWED_ORIGINS=https://sigee.example
+DJANGO_CSRF_TRUSTED_ORIGINS=https://sigee.example
 DJANGO_CACHE_URL=redis://redis:6379/1
 ```
 

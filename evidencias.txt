@@ -1,0 +1,1150 @@
+backend/consents/tests/test_adult_consent_flow.py:17:    director = make_user("dir_consent_1", "dir_consent_1@aesilves.pt", "director")
+backend/consents/tests/test_adult_consent_flow.py:69:    director = make_user("dir_consent_3", "dir_consent_3@aesilves.pt", "director")
+backend/consents/tests/test_adult_consent_flow.py:90:    director = make_user("dir_consent_4", "dir_consent_4@aesilves.pt", "director")
+backend/consents/tests/test_adult_consent_flow.py:113:    student = make_user("stud_consent_accept", "stud_consent_accept@aesilves.pt", "student")
+backend/consents/tests/test_student_never_blocked.py:21:    student = make_user("stud_normal_access", "stud_normal_access@aesilves.pt", "student")
+backend/consents/tests/test_student_never_blocked.py:41:    student = make_user("stud_no_modal", "stud_no_modal@aesilves.pt", "student")
+backend/consents/tests/test_student_never_blocked.py:61:    student = make_user("stud_no_doc", "stud_no_doc@aesilves.pt", "student")
+backend/consents/tests/test_student_research_consent.py:61:    director = make_user("dir_rc_scope", "dir_rc_scope@aesilves.pt", "director")
+backend/consents/tests/test_student_research_consent.py:64:    student_in = make_user("stud_rc_in", "stud_rc_in@aesilves.pt", "student")
+backend/consents/tests/test_student_research_consent.py:66:    student_out = make_user("stud_rc_out", "stud_rc_out@aesilves.pt", "student")
+backend/consents/tests/test_student_research_consent.py:99:    super_director = make_user("sup_rc", "sup_rc@aesilves.pt", "super_director")
+backend/consents/tests/test_student_research_consent.py:107:    student = make_user("stud_rc_global", "stud_rc_global@aesilves.pt", "student")
+backend/consents/tests/test_student_research_consent.py:128:    student = make_user("stud_rc_self", "stud_rc_self@aesilves.pt", "student")
+backend/consents/tests/test_student_research_consent.py:162:    director = make_user("dir_rc_upload", "dir_rc_upload@aesilves.pt", "director")
+backend/consents/tests/test_student_research_consent.py:164:    student = make_user("stud_rc_upload", "stud_rc_upload@aesilves.pt", "student")
+backend/consents/tests/test_student_research_consent.py:199:    director = make_user("dir_rc_block", "dir_rc_block@aesilves.pt", "director")
+backend/consents/tests/test_student_research_consent.py:201:    student = make_user("stud_rc_block", "stud_rc_block@aesilves.pt", "student")
+backend/core/tests/test_account_lockout.py:273:    _make_company("googler@aesilves.pt", password="Whatever-Pass1!")
+backend/core/tests/test_account_lockout.py:276:        register_failed_attempt("googler@aesilves.pt")
+backend/core/tests/test_account_lockout.py:277:    assert is_locked_out("googler@aesilves.pt")
+backend/core/tests/test_account_lockout.py:279:    mock_verify.return_value = {"raw": {"email": "googler@aesilves.pt", "email_verified": True, "hd": "aesilves.pt"}}
+backend/core/tests/test_administrator_namespace.py:35:        email="admin_ns@aesilves.pt",
+backend/core/tests/test_domain_events.py:34:    director = User.objects.create_user(username="dir_evt", email="dir_evt@aesilves.pt", role="director", password="pass")
+backend/core/tests/test_domain_events.py:43:    student = User.objects.create_user(username="stud_evt", email="stud_evt@aesilves.pt", role="student", password="pass")
+backend/core/tests/test_domain_events.py:93:    director = User.objects.create_user(username="dir_ts", email="dir_ts@aesilves.pt", role="director", password="pass")
+backend/core/tests/test_domain_events.py:94:    student = User.objects.create_user(username="stud_ts", email="stud_ts@aesilves.pt", role="student", password="pass")
+backend/core/tests/test_domain_events.py:170:    admin_user = User.objects.create_superuser(username="admin_evt", email="admin_evt@aesilves.pt", password="pass")
+backend/core/tests/test_domain_events.py:206:        email="operator_evt@aesilves.pt",
+backend/core/tests/test_institution_config.py:64:    assert is_allowed_email_domain("user@aesilves.pt") is False
+backend/core/tests/test_student_scope_consolidation.py:41:        email="sup_scope_ctx@aesilves.pt",
+backend/core/tests/test_student_scope_consolidation.py:46:    student = User.objects.create_user(username="stu_scope_ctx", email="stu_scope_ctx@aesilves.pt", role="student", password="pass")
+backend/core/tests/test_student_scope_consolidation.py:76:        email="sup_scope_fb@aesilves.pt",
+backend/core/tests/test_student_scope_consolidation.py:81:    student = User.objects.create_user(username="stu_scope_fb", email="stu_scope_fb@aesilves.pt", role="student", password="pass")
+backend/core/tests/test_student_scope_consolidation.py:98:        email="sup_scope_fb2@aesilves.pt",
+backend/core/tests/test_student_scope_consolidation.py:103:    student = User.objects.create_user(username="stu_scope_fb2", email="stu_scope_fb2@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:104:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_assignment_completion_checklist_api.py:127:        location="Silves",
+backend/internships/tests/test_assignment_completion_checklist_api.py:190:    director = User.objects.create_user(username="dir_check_1", email="dir_check_1@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:221:    director_a = User.objects.create_user(username="dir_check_a", email="dir_check_a@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:222:    director_b = User.objects.create_user(username="dir_check_b", email="dir_check_b@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:243:    director = User.objects.create_user(username="dir_check_done", email="dir_check_done@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:279:    director = User.objects.create_user(username="dir_check_closed_early", email="dir_check_closed_early@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:313:    director = User.objects.create_user(username="dir_check_pending", email="dir_check_pending@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:360:    director = User.objects.create_user(username="dir_check_ready", email="dir_check_ready@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:386:    director = User.objects.create_user(username="dir_final_pending", email="dir_final_pending@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:425:    director = User.objects.create_user(username="dir_check_docs", email="dir_check_docs@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:522:    director = User.objects.create_user(username="dir_check_docs_ok", email="dir_check_docs_ok@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:567:    director = User.objects.create_user(username="dir_check_roles", email="dir_check_roles@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:599:    director = User.objects.create_user(username="dir_overview", email="dir_overview@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_completion_checklist_api.py:702:    director = User.objects.create_user(username="dir_overview_recent", email="dir_overview_recent@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:84:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_assignment_document_api.py:107:        location="Silves",
+backend/internships/tests/test_assignment_document_api.py:149:    director = User.objects.create_user(username="dir_docs_1", email="dir_docs_1@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:198:    director_a = User.objects.create_user(username="dir_docs_a", email="dir_docs_a@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:199:    director_b = User.objects.create_user(username="dir_docs_b", email="dir_docs_b@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:222:        email="dir_docs_cy@aesilves.pt",
+backend/internships/tests/test_assignment_document_api.py:264:    director = User.objects.create_user(username="dir_docs_upload", email="dir_docs_upload@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:305:    director = User.objects.create_user(username="dir_docs_sec", email="dir_docs_sec@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:334:    director = User.objects.create_user(username="dir_docs_mismatch", email="dir_docs_mismatch@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:370:    director = User.objects.create_user(username="dir_docs_review", email="dir_docs_review@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:404:    director = User.objects.create_user(username="dir_docs_reject", email="dir_docs_reject@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:435:    director = User.objects.create_user(username="dir_docs_forbidden", email="dir_docs_forbidden@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_document_api.py:474:        email="sup_docs@aesilves.pt",
+backend/internships/tests/test_assignment_document_api.py:479:    director = User.objects.create_user(username="dir_docs_owner", email="dir_docs_owner@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_assignment_enrollment_migration.py:19:    student = User.objects.create_user(username="st_mig", email="st_mig@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_assignment_follow_up_records_api.py:38:    student = _mk_user(f"student_{slug}", "student", email=f"student_{slug}@aesilves.pt")
+backend/internships/tests/test_assignment_follow_up_records_api.py:96:    director = _mk_user("dir_follow", "director", email="dir_follow@aesilves.pt")
+backend/internships/tests/test_assignment_follow_up_records_api.py:135:    other_director = _mk_user("dir_follow_other", "director", email="dir_follow_other@aesilves.pt")
+backend/internships/tests/test_assignment_follow_up_records_api.py:159:    supervisor = _mk_user("super_follow", "super_director", email="super_follow@aesilves.pt")
+backend/internships/tests/test_assignment_lifecycle_api.py:102:        email=f"director_{course.code.lower()}@aesilves.pt",
+backend/internships/tests/test_assignment_lifecycle_api.py:121:        email=f"super_{course.code.lower()}@aesilves.pt",
+backend/internships/tests/test_assignment_lifecycle_api.py:152:        location="Silves",
+backend/internships/tests/test_assignment_lifecycle_api.py:232:        f"stud_{slug}@aesilves.pt",
+backend/internships/tests/test_assignment_lifecycle_api.py:255:    student, profile = _mk_student("stud1", "stud1@aesilves.pt", profile_course=course_legacy)
+backend/internships/tests/test_assignment_lifecycle_api.py:283:    student, profile = _mk_student("stud2", "stud2@aesilves.pt", profile_course=course_b)
+backend/internships/tests/test_assignment_lifecycle_api.py:305:    student, profile = _mk_student("stud3", "stud3@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:328:    student, profile = _mk_student("stud4", "stud4@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:355:    student, profile = _mk_student("stud5", "stud5@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:382:    student, profile = _mk_student("stud6", "stud6@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:407:    student, profile = _mk_student("stud7", "stud7@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:438:    student, profile = _mk_student("stud_interrupt_ok", "stud_interrupt_ok@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:484:    student, profile = _mk_student("stud_interrupt_no", "stud_interrupt_no@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:520:    student, profile = _mk_student("stud_interrupt_sup", "stud_interrupt_sup@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:557:    student, profile = _mk_student("stud8", "stud8@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:599:    student, profile = _mk_student("stud_complete_ok", "stud_complete_ok@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:631:    student, profile = _mk_student("stud_complete_zero", "stud_complete_zero@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:660:    student, profile = _mk_student("stud_complete_below", "stud_complete_below@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:699:    student, profile = _mk_student("stud_complete_scope", "stud_complete_scope@aesilves.pt", profile_course=course_a)
+backend/internships/tests/test_assignment_lifecycle_api.py:723:    student, profile = _mk_student("stud_complete_done", "stud_complete_done@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:749:    student, profile = _mk_student("stud_complete_bad", "stud_complete_bad@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:775:    student, profile = _mk_student("stud_complete_super", "stud_complete_super@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:806:    student, profile = _mk_student("stud_complete_missing", "stud_complete_missing@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:833:    student, profile = _mk_student("stud_complete_submitted", "stud_complete_submitted@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:879:    student, profile = _mk_student("stud_complete_exc", "stud_complete_exc@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:916:    student, profile = _mk_student("stud_complete_min", "stud_complete_min@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1074:    student, profile = _mk_student("stud_close_early_ok", "stud_close_early_ok@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1106:    student, profile = _mk_student("stud_close_early_interrupt", "stud_close_early_interrupt@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1136:    student, profile = _mk_student("stud_close_early_done", "stud_close_early_done@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1164:    student, profile = _mk_student("stud_close_early_reason", "stud_close_early_reason@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1190:    student, profile = _mk_student("stud_close_early_scope", "stud_close_early_scope@aesilves.pt", profile_course=course_a)
+backend/internships/tests/test_assignment_lifecycle_api.py:1220:    student, profile = _mk_student("stud9", "stud9@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1262:    student, profile = _mk_student("stud_overlap", "stud_overlap@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1309:    student, profile = _mk_student("stud10", "stud10@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1337:    student, profile = _mk_student("stud8", "stud8@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1372:    student, profile = _mk_student("stud_complete_endpoint", "stud_complete_endpoint@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1404:    student, profile = _mk_student("stud_complete_scope", "stud_complete_scope@aesilves.pt", profile_course=course_b)
+backend/internships/tests/test_assignment_lifecycle_api.py:1428:    student, profile = _mk_student("stud_complete_done", "stud_complete_done@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1452:    student, profile = _mk_student("stud_complete_invalid", "stud_complete_invalid@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1476:    student, profile = _mk_student("stud_complete_super", "stud_complete_super@aesilves.pt", profile_course=course)
+backend/internships/tests/test_assignment_lifecycle_api.py:1510:    student, profile = _mk_student("stud9", "stud9@aesilves.pt", profile_course=course_a)
+backend/internships/tests/test_assignment_lifecycle_api.py:1537:    student, profile = _mk_student("stud11", "stud11@aesilves.pt", profile_course=course_a)
+backend/internships/tests/test_assignment_notifications.py:44:        email=f"dir_{slug}@aesilves.pt",
+backend/internships/tests/test_assignment_notifications.py:51:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_assignment_notifications.py:97:        location="Silves",
+backend/internships/tests/test_assignment_retention.py:33:        email=f"dir_{slug}@aesilves.pt",
+backend/internships/tests/test_audit_tracking_commands.py:62:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_audit_tracking_commands.py:72:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_audit_tracking_commands.py:90:        location="Silves",
+backend/internships/tests/test_candidate_applications_api.py:55:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_candidate_applications_api.py:78:        email=f"a{10000 + len(slug)}@aesilves.pt",
+backend/internships/tests/test_candidate_applications_api.py:108:        location="Silves",
+backend/internships/tests/test_company_annual_activation_api.py:58:        email=f"super_{slug}@aesilves.pt",
+backend/internships/tests/test_company_annual_activation_api.py:67:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_company_annual_activation_api.py:82:        location="Silves",
+backend/internships/tests/test_company_annual_activation_api.py:87:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:39:        email=f"sup_{school_year.code.replace('/', '_')}@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:186:        email="super_company_scope@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:221:        email="director_company_scope@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:257:        email="dual_company_scope@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:301:        email="dual_company_director_scope@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:339:        email="dual_legacy_company_scope@aesilves.pt",
+backend/internships/tests/test_company_course_scope_write_paths.py:419:        email="student_scope_block@aesilves.pt",
+backend/internships/tests/test_company_governance_flow.py:123:    city="Silves",
+backend/internships/tests/test_company_internships_api.py:53:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_company_internships_api.py:83:        location="Silves",
+backend/internships/tests/test_company_operational_activation_guardrails.py:46:        "location": "Silves",
+backend/internships/tests/test_company_operational_activation_guardrails.py:208:        email="super_deactivate_guardrail@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase1.py:76:        location="Silves",
+backend/internships/tests/test_company_tutor_phase1.py:86:        email=f"a{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase3.py:116:        email=f"a{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase4.py:76:        email=f"director.{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase4.py:136:        email=f"a{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase5.py:86:        email=f"director.{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase5.py:141:        location="Silves",
+backend/internships/tests/test_company_tutor_phase5.py:153:        email=f"a{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase6_hardening.py:82:        email=f"d_h_{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_phase6_hardening.py:118:        email=f"a_h_{suffix}@aesilves.pt",
+backend/internships/tests/test_company_tutor_proposals_api.py:29:        "location": "Silves",
+backend/internships/tests/test_course_scoping.py:100:    director = create_director("dir@aesilves.pt", [course_a])
+backend/internships/tests/test_course_scoping.py:121:    director_a = create_director("dir_a@aesilves.pt", [course_a])
+backend/internships/tests/test_course_scoping.py:122:    director_b = create_director("dir_b@aesilves.pt", [course_b])
+backend/internships/tests/test_course_scoping.py:156:        email="sup_scope_year@aesilves.pt",
+backend/internships/tests/test_course_scoping.py:200:    director = create_director("scoped_dir@aesilves.pt", [course])
+backend/internships/tests/test_course_scoping.py:227:    director = create_director("legacy_scope_dir@aesilves.pt", [course])
+backend/internships/tests/test_course_scoping.py:263:    director = create_director("dir@aesilves.pt", [course_a])
+backend/internships/tests/test_daily_log_api.py:55:        email=f"dir_dl_{slug}@aesilves.pt",
+backend/internships/tests/test_daily_log_api.py:61:        email=f"stud_dl_{slug}@aesilves.pt",
+backend/internships/tests/test_daily_log_api.py:83:        location="Silves",
+backend/internships/tests/test_daily_log_api.py:144:        email="stud_without_assignment@aesilves.pt",
+backend/internships/tests/test_daily_log_evidence_api.py:77:        email=f"dir_evd_{suffix}@aesilves.pt",
+backend/internships/tests/test_daily_log_evidence_api.py:84:        email=f"stud_evd_{suffix}@aesilves.pt",
+backend/internships/tests/test_daily_log_evidence_api.py:108:        location="Silves",
+backend/internships/tests/test_daily_log_evidence_api.py:315:    outsider = User.objects.create_user(username="other_student", email="other_student@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_daily_log_evidence_api.py:367:    outsider = User.objects.create_user(username="dir_out_evd", email="dir_out_evd@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_daily_log_evidence_api.py:484:    outsider = User.objects.create_user(username="other_student_exc", email="other_student_exc@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_daily_log_review_api.py:120:        email=f"dir_{course_code}_{student_suffix}@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:127:        email=f"stud_{course_code}_{student_suffix}@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:147:        location="Silves",
+backend/internships/tests/test_daily_log_review_api.py:226:        email=f"stud_existing_{student_suffix}@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:249:        location="Silves",
+backend/internships/tests/test_daily_log_review_api.py:347:        email="dir_curricular_scope@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:405:        email="dir_curricular_multi@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:448:        email="dir_curricular_all@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:497:        email="dir_multi_ano@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:545:    outsider = User.objects.create_user(username="outsider", email="outsider@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_daily_log_review_api.py:732:        email="dir_operational_multi@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:781:        email="outsider_assignment_operational@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:930:        email="outsider_final_eval_detail@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:1120:        email="dir_final_eval_multi@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:1668:        email="legacy_course_director@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:1697:        email="no_scope_course_director@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:1823:        email="outsider_exc@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:1939:        email="outsider_exc_list@aesilves.pt",
+backend/internships/tests/test_daily_log_review_api.py:1964:        email="outsider_exc_detail@aesilves.pt",
+backend/internships/tests/test_daily_logs.py:39:        email=f"director_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_daily_logs.py:45:        email=f"student_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_daily_logs.py:64:        location="Silves",
+backend/internships/tests/test_daily_summary_report_api.py:63:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_daily_summary_report_api.py:78:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_daily_summary_report_api.py:102:        location="Silves",
+backend/internships/tests/test_daily_summary_report_api.py:392:        email="outsider_summary@aesilves.pt",
+backend/internships/tests/test_director_managed_companies.py:43:        email="director-managed-company@aesilves.pt",
+backend/internships/tests/test_director_managed_companies.py:62:        email=f"{username}@aesilves.pt",
+backend/internships/tests/test_director_managed_companies.py:119:        "location": "Silves",
+backend/internships/tests/test_director_managed_companies.py:198:        email="super-managed-company@aesilves.pt",
+backend/internships/tests/test_director_managed_companies.py:331:        email="director-no-scope@aesilves.pt",
+backend/internships/tests/test_director_managed_companies.py:375:        email="super-proposal@aesilves.pt",
+backend/internships/tests/test_document_template_api.py:38:    director = _mk_user("director_docs", "director_docs@aesilves.pt", "director")
+backend/internships/tests/test_document_template_api.py:75:    super_director = _mk_user("super_docs", "super_docs@aesilves.pt", "super_director")
+backend/internships/tests/test_document_template_api.py:120:    super_director = _mk_user("super_filter_docs", "super_filter_docs@aesilves.pt", "super_director")
+backend/internships/tests/test_document_template_api.py:183:    admin = _mk_user("platform_docs", "platform_docs@aesilves.pt", "platform_admin", is_staff=True)
+backend/internships/tests/test_document_template_api.py:184:    student = _mk_user("student_docs", "student_docs@aesilves.pt", "student")
+backend/internships/tests/test_expected_day_reconciliation.py:79:        email=f"director_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_expected_day_reconciliation.py:89:        email=f"student_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_expected_day_reconciliation.py:108:        location="Silves",
+backend/internships/tests/test_expected_days.py:76:        email=f"{slug}@aesilves.pt",
+backend/internships/tests/test_expected_days.py:94:        email=f"{slug}@aesilves.pt",
+backend/internships/tests/test_expected_days.py:123:        location="Silves",
+backend/internships/tests/test_expected_days.py:165:        location="Silves",
+backend/internships/tests/test_expected_days.py:337:        location="Silves",
+backend/internships/tests/test_expected_days.py:388:        location="Silves",
+backend/internships/tests/test_expected_days.py:437:        location="Silves",
+backend/internships/tests/test_final_daily_log_map_api.py:85:        email=f"student_pdf_{slug}@aesilves.pt",
+backend/internships/tests/test_final_daily_log_map_api.py:110:        location="Silves",
+backend/internships/tests/test_final_daily_log_map_api.py:180:    director = User.objects.create_user(username="dir_pdf_1", email="dir_pdf_1@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:223:    director = User.objects.create_user(username="dir_pdf_closed_early", email="dir_pdf_closed_early@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:259:    director_a = User.objects.create_user(username="dir_pdf_a", email="dir_pdf_a@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:260:    director_b = User.objects.create_user(username="dir_pdf_b", email="dir_pdf_b@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:283:        email="dir_pdf_cy@aesilves.pt",
+backend/internships/tests/test_final_daily_log_map_api.py:313:    director = User.objects.create_user(username="dir_pdf_active", email="dir_pdf_active@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:334:    director = User.objects.create_user(username="dir_pdf_interrupted", email="dir_pdf_interrupted@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:358:    director = User.objects.create_user(username="dir_pdf_rows", email="dir_pdf_rows@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:401:    director = User.objects.create_user(username="dir_pdf_cached", email="dir_pdf_cached@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:448:    director = User.objects.create_user(username="dir_pdf_replace", email="dir_pdf_replace@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:487:    director = User.objects.create_user(username="dir_pdf_empty", email="dir_pdf_empty@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:510:    director = User.objects.create_user(username="dir_pdf_owner", email="dir_pdf_owner@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:513:        email="super_pdf@aesilves.pt",
+backend/internships/tests/test_final_daily_log_map_api.py:519:        email="admin_pdf@aesilves.pt",
+backend/internships/tests/test_final_daily_log_map_api.py:547:    director = User.objects.create_user(username="dir_pdf_forbidden", email="dir_pdf_forbidden@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_daily_log_map_api.py:570:    director = User.objects.create_user(username="dir_pdf_scope", email="dir_pdf_scope@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_evaluation_model.py:45:        email=f"director_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_final_evaluation_model.py:51:        email=f"student_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_final_evaluation_model.py:73:        location="Silves",
+backend/internships/tests/test_final_evaluation_model.py:210:        email="sup_policy_snapshot@aesilves.pt",
+backend/internships/tests/test_final_evaluation_model.py:239:        email="sup_policy_freeze@aesilves.pt",
+backend/internships/tests/test_final_evaluation_policy_model.py:24:        email=f"sup_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_final_package_api.py:42:    director = User.objects.create_user(username="dir_zip_1", email="dir_zip_1@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_package_api.py:110:    director = User.objects.create_user(username="dir_zip_2", email="dir_zip_2@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_package_api.py:125:    director = User.objects.create_user(username="dir_zip_3", email="dir_zip_3@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_final_package_api.py:142:    director = User.objects.create_user(username="dir_zip_4", email="dir_zip_4@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_internship_school_year_filters.py:58:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_internship_school_year_filters.py:86:        location="Silves",
+backend/internships/tests/test_internship_school_year_filters.py:100:        location="Silves",
+backend/internships/tests/test_internship_school_year_filters.py:192:            "location": "Silves",
+backend/internships/tests/test_internship_school_year_filters.py:226:            "location": "Silves",
+backend/internships/tests/test_internship_school_year_filters.py:254:            "location": "Silves",
+backend/internships/tests/test_internship_school_year_filters.py:288:            "location": "Silves",
+backend/internships/tests/test_internship_school_year_filters.py:303:            "location": "Silves",
+backend/internships/tests/test_internship_school_year_filters.py:332:            "location": "Silves",
+backend/internships/tests/test_missing_day_reminders.py:70:        email=f"director_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_missing_day_reminders.py:85:        email=f"student_{User.objects.count()}@aesilves.pt",
+backend/internships/tests/test_missing_day_reminders.py:108:        location="Silves",
+backend/internships/tests/test_notification_triggers.py:60:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_notification_triggers.py:79:        email=f"super_{slug}@aesilves.pt",
+backend/internships/tests/test_notification_triggers.py:92:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_notification_triggers.py:119:        location="Silves",
+backend/internships/tests/test_notification_triggers.py:253:        location="Silves",
+backend/internships/tests/test_offer_slot_availability_api.py:71:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_offer_slot_availability_api.py:95:        location="Silves",
+backend/internships/tests/test_offer_slot_availability_api.py:105:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_operational_attention_exports_api.py:18:    user = User.objects.create_user(username=f"dir_{course.code}", email=f"dir_{course.code}@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_operational_attention_exports_api.py:50:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_operational_attention_exports_api.py:78:        location="Silves",
+backend/internships/tests/test_operational_attention_exports_api.py:150:    assert "student_low@aesilves.pt" in body
+backend/internships/tests/test_operational_attention_exports_api.py:151:    assert "student_near@aesilves.pt" not in body
+backend/internships/tests/test_operational_attention_exports_api.py:152:    assert "student_foreign@aesilves.pt" not in body
+backend/internships/tests/test_operational_attention_exports_api.py:153:    assert "student_historical@aesilves.pt" not in body
+backend/internships/tests/test_operational_attention_exports_api.py:182:    assert "student_app-a@aesilves.pt" in body
+backend/internships/tests/test_operational_attention_exports_api.py:183:    assert "student_app-b@aesilves.pt" not in body
+backend/internships/tests/test_operational_attention_exports_api.py:184:    assert "student_app-old@aesilves.pt" not in body
+backend/internships/tests/test_phase4_hardening.py:51:    director = User.objects.create_user(username="dirc", email="dirc@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase4_hardening.py:52:    student = User.objects.create_user(username="studc", email="studc@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase4_hardening.py:78:    director = User.objects.create_user(username="dird", email="dird@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase4_hardening.py:79:    student = User.objects.create_user(username="studd", email="studd@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase4_hardening.py:103:    director = User.objects.create_user(username="dirx", email="dirx@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase4_hardening.py:112:    student = User.objects.create_user(username="studx", email="studx@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase4_hardening.py:139:    director = User.objects.create_user(username="diry", email="diry@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase4_hardening.py:140:    student = User.objects.create_user(username="study", email="study@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase4_hardening.py:181:    student = User.objects.create_user(username="studz", email="studz@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase4_hardening.py:215:    director = User.objects.create_user(username="diru", email="diru@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase4_hardening.py:216:    student = User.objects.create_user(username="studu", email="studu@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase51_assignment_compat.py:31:    director = User.objects.create_user(username="dir51", email="dir51@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase51_assignment_compat.py:42:        email="stud51@aesilves.pt",
+backend/internships/tests/test_phase51_assignment_compat.py:79:    assert payload["student_email"] == "stud51@aesilves.pt"
+backend/internships/tests/test_phase51_assignment_compat.py:94:    director = User.objects.create_user(username="dir52", email="dir52@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_phase51_assignment_compat.py:95:    student = User.objects.create_user(username="stud52", email="stud52@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_phase52_canonical_flow.py:61:        email=f"director_{slug}@aesilves.pt",
+backend/internships/tests/test_phase52_canonical_flow.py:76:        email=f"student_{slug}@aesilves.pt",
+backend/internships/tests/test_phase52_canonical_flow.py:100:        location="Silves",
+backend/internships/tests/test_planning_schedule_days.py:71:        email=f"{slug}@aesilves.pt",
+backend/internships/tests/test_planning_schedule_days.py:93:        location="Silves",
+backend/internships/tests/test_planning_schedule_days.py:102:        email=f"{slug}@aesilves.pt",
+backend/internships/tests/test_planning_schedule_days.py:154:        location="Silves",
+backend/internships/tests/test_planning_schedule_days.py:183:            "location": "Silves",
+backend/internships/tests/test_planning_schedule_days.py:273:        location="Silves",
+backend/internships/tests/test_retroactive_planning_correction.py:59:        email=f"sup_{slug}@aesilves.pt",
+backend/internships/tests/test_retroactive_planning_correction.py:71:        location="Silves",
+backend/internships/tests/test_school_managed_assignment_api.py:55:        email=f"{username}@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:135:        email="super-school-opportunity@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:170:        email="super-school-company-proposal@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:213:        email="super-school-assignment@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:255:        email="super-parent-company@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:306:        email="super-school-later@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:345:        email="super-school-edit@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:404:        email="super-legacy-draft@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:448:    location = CompanyLocation.objects.create(company=company, name="Silves", city="Silves")
+backend/internships/tests/test_school_managed_assignment_api.py:451:        email="super-multi-slot@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:516:        email="super-cross-source@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:551:        email="super-school-other-course@aesilves.pt",
+backend/internships/tests/test_school_managed_assignment_api.py:613:        email="super-tutor-noop@aesilves.pt",
+backend/internships/tests/test_school_year_default_scoping.py:100:    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:108:    student = User.objects.create_user(username="stud", email="stud@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:135:    director = User.objects.create_user(username="dir_req", email="dir_req@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:143:    student = User.objects.create_user(username="sreq", email="sreq@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:169:    director = User.objects.create_user(username="dir_enr", email="dir_enr@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:177:    student = User.objects.create_user(username="senr", email="senr@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:209:    director = User.objects.create_user(username="dir_bad", email="dir_bad@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:223:    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:226:        email="sup@aesilves.pt",
+backend/internships/tests/test_school_year_default_scoping.py:238:    student = User.objects.create_user(username="stud2", email="stud2@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:267:    director = User.objects.create_user(username="dir3", email="dir3@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:274:    student = User.objects.create_user(username="stud3", email="stud3@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:298:        email="tech@aesilves.pt",
+backend/internships/tests/test_school_year_default_scoping.py:302:    director = User.objects.create_user(username="dir4", email="dir4@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:313:    student_a = User.objects.create_user(username="sa", email="sa@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:314:    student_b = User.objects.create_user(username="sb", email="sb@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_school_year_default_scoping.py:368:        email="dir_no_active@aesilves.pt",
+backend/internships/tests/test_scope_guardrails.py:55:    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_scope_guardrails.py:93:    student_a = User.objects.create_user(username="a1", email="a1@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_scope_guardrails.py:94:    student_b = User.objects.create_user(username="a2", email="a2@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_scope_guardrails.py:148:    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_scope_guardrails.py:167:    student_a = User.objects.create_user(username="sa", email="sa@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_scope_guardrails.py:168:    student_b = User.objects.create_user(username="sb", email="sb@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_scope_guardrails.py:242:    director = User.objects.create_user(username="dir_enr", email="dir_enr@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_scope_guardrails.py:259:    student = User.objects.create_user(username="s_enr", email="s_enr@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_scope_guardrails.py:312:    director = User.objects.create_user(username="dir_fb", email="dir_fb@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_scope_guardrails.py:328:    student = User.objects.create_user(username="s_fb", email="s_fb@aesilves.pt", role="student", password="pass")
+backend/internships/tests/test_sigee_fixes.py:102:        email="a12345@aesilves.pt",
+backend/internships/tests/test_student_final_evaluation_api.py:53:        email=f"dir_{slug}@aesilves.pt",
+backend/internships/tests/test_student_final_evaluation_api.py:130:    director = User.objects.create_user(username="dir_eval_other", email="dir_eval_other@aesilves.pt", role="director", password="pass")
+backend/internships/tests/test_student_final_evaluation_api.py:163:        email="dir_eval_cy@aesilves.pt",
+backend/internships/tests/test_super_director_list_filters.py:75:    super_director = _mk_user("sup", "sup@aesilves.pt", "super_director")
+backend/internships/tests/test_super_director_list_filters.py:86:    student_a = _mk_user("stu_a", "a10001@aesilves.pt", "student")
+backend/internships/tests/test_super_director_list_filters.py:87:    student_b = _mk_user("stu_b", "a10002@aesilves.pt", "student")
+backend/internships/tests/test_super_director_list_filters.py:178:    super_director = _mk_user("sup2", "sup2@aesilves.pt", "super_director")
+backend/internships/tests/test_super_director_list_filters.py:187:    student_a = _mk_user("stu_a2", "a20001@aesilves.pt", "student")
+backend/internships/tests/test_super_director_list_filters.py:188:    student_b = _mk_user("stu_b2", "a20002@aesilves.pt", "student")
+backend/internships/tests/test_super_director_list_filters.py:238:    super_director = _mk_user("sup3", "sup3@aesilves.pt", "super_director")
+backend/internships/tests/test_super_director_list_filters.py:267:    super_director = _mk_user("sup4", "sup4@aesilves.pt", "super_director")
+backend/internships/tests/test_super_director_list_filters.py:299:    director = _mk_user("dir_company", "dir_company@aesilves.pt", "director")
+backend/internships/tests/test_super_director_list_filters.py:344:    director = _mk_user("dir_review", "dir_review@aesilves.pt", "director")
+backend/internships/tests/test_super_director_list_filters.py:382:    super_director = _mk_user("sup_ready", "sup_ready@aesilves.pt", "super_director")
+backend/internships/tests/test_super_director_proposal_detail_api.py:50:        location="Silves",
+backend/internships/tests/test_super_director_proposal_detail_api.py:64:    assert response.data["location"] == "Silves"
+backend/internships/tests/test_timesheet_override.py:49:        username="sup", email="sup@aesilves.pt", role="super_director", password="pass"
+backend/internships/tests/test_timesheet_override.py:52:        username="stud", email="stud@aesilves.pt", role="student", password="pass"
+backend/internships/tests/test_timesheet_override.py:135:        username="dir", email="dir@aesilves.pt", role="director", password="pass"
+backend/internships/tests/test_timesheet_override.py:138:        username="stud2", email="stud2@aesilves.pt", role="student", password="pass"
+backend/internships/tests/test_timesheet_override.py:161:        username="dir_legacy_review", email="dir_legacy_review@aesilves.pt", role="director", password="pass"
+backend/internships/tests/test_timesheet_override.py:171:        username="stud_legacy_review", email="stud_legacy_review@aesilves.pt", role="student", password="pass"
+backend/internships/tests/test_timesheet_override.py:233:        username="tech", email="tech@aesilves.pt", role="staff_technician", password="pass"
+backend/internships/tests/test_timesheet_override.py:236:        username="stud3", email="stud3@aesilves.pt", role="student", password="pass"
+backend/internships/tests/test_timesheet_override.py:252:        username="sup2", email="sup2@aesilves.pt", role="super_director", password="pass"
+backend/internships/tests/test_timesheet_override.py:255:        username="stud4", email="stud4@aesilves.pt", role="student", password="pass"
+backend/internships/tests/test_timesheet_override.py:329:        username="sup_year", email="sup_year@aesilves.pt", role="super_director", password="pass"
+backend/internships/tests/test_timesheet_override.py:332:        username="stud_year", email="stud_year@aesilves.pt", role="student", password="pass"
+backend/internships/tests/test_timesheet_throttling.py:32:        email="dir_thr_ts@aesilves.pt",
+backend/internships/tests/test_timesheet_throttling.py:38:        email="stud_thr_ts@aesilves.pt",
+backend/internships/tests/test_verify_assignment_enrollment_backfill_command.py:62:    _mk_assignment(email="ok1@aesilves.pt")
+backend/users/migrations/0018_invitation_role_required.py:8:    school_domain = "@aesilves.pt"
+backend/users/tests/test_adapter.py:37:        sociallogin = _make_social_login("user@aesilves.pt")
+backend/users/tests/test_adapter.py:42:        inv = Invitation.objects.create(email="user@aesilves.pt", role="student")
+backend/users/tests/test_adapter.py:45:        sociallogin = _make_social_login("user@aesilves.pt")
+backend/users/tests/test_adapter.py:51:        Invitation.objects.create(email="other@aesilves.pt", role="student")
+backend/users/tests/test_adapter.py:54:        sociallogin = _make_social_login("user@aesilves.pt")
+backend/users/tests/test_admin_social_models_hidden.py:25:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_admin_social_models_hidden.py:26:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_admin_social_models_hidden.py:27:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_admin_social_models_hidden.py:28:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_admin_social_models_hidden.py:29:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_admin_social_models_hidden.py:30:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_admin_social_models_hidden.py:31:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_admin_social_models_hidden.py:48:        "hd": "aesilves.pt",
+backend/users/tests/test_admin_social_models_hidden.py:73:            email="student@aesilves.pt",
+backend/users/tests/test_admin_social_models_hidden.py:89:        mock_verify(_make_claims("newcomer@aesilves.pt"))
+backend/users/tests/test_admin_social_models_hidden.py:96:        assert not User.objects.filter(email="newcomer@aesilves.pt").exists()
+backend/users/tests/test_admin_social_models_hidden.py:100:            username="existing", email="existing@aesilves.pt", role="student"
+backend/users/tests/test_annual_class_groups_api.py:26:            email="sd_annual@aesilves.pt",
+backend/users/tests/test_annual_class_groups_api.py:32:            email="dir_annual@aesilves.pt",
+backend/users/tests/test_annual_class_groups_api.py:42:        student_user = User.objects.create_user(username="student1", email="s1@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_audit_company_notification_scope_command.py:130:        email="audit_super@aesilves.pt",
+backend/users/tests/test_auth_providers.py:15:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_auth_providers.py:16:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_auth_providers.py:17:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_auth_providers.py:18:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_auth_providers.py:19:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_auth_providers.py:20:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_auth_providers.py:21:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_auth_providers.py:195:            "email": "User@AESILVES.PT",
+backend/users/tests/test_auth_providers.py:199:                "email": "User@AESILVES.PT",
+backend/users/tests/test_auth_providers.py:205:                "hd": "aesilves.pt",
+backend/users/tests/test_auth_providers.py:216:    assert identity.email == "user@aesilves.pt"
+backend/users/tests/test_auth_providers.py:222:    assert identity.raw_claims["hd"] == "aesilves.pt"
+backend/users/tests/test_auth_providers.py:227:        "email": " Student@AESILVES.PT ",
+backend/users/tests/test_auth_providers.py:243:    assert identity.provider_user_id == "student@aesilves.pt"
+backend/users/tests/test_auth_providers.py:244:    assert identity.email == "student@aesilves.pt"
+backend/users/tests/test_auth_providers.py:264:                "email": "existing@aesilves.pt",
+backend/users/tests/test_auth_providers.py:273:    User.objects.create_user(username="existing", email="existing@aesilves.pt", role="student")
+backend/users/tests/test_auth_providers.py:283:    assert response.data["user"]["email"] == "existing@aesilves.pt"
+backend/users/tests/test_auth_provisioning.py:32:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_auth_provisioning.py:33:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_auth_provisioning.py:34:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_auth_provisioning.py:35:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_auth_provisioning.py:36:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_auth_provisioning.py:37:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_auth_provisioning.py:38:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_auth_provisioning.py:49:    assert student_claim_names(claims, "a12345@aesilves.pt", "12345") == ("Ana", "Silva")
+backend/users/tests/test_auth_provisioning.py:54:    User.objects.create_user(username="person", email="person1@aesilves.pt", role="student")
+backend/users/tests/test_auth_provisioning.py:55:    User.objects.create_user(username="person1", email="person2@aesilves.pt", role="student")
+backend/users/tests/test_auth_provisioning.py:57:    assert generate_unique_username("person@aesilves.pt") == "person2"
+backend/users/tests/test_auth_provisioning.py:63:        email="a24680@aesilves.pt",
+backend/users/tests/test_auth_provisioning.py:74:    assert user.email == "a24680@aesilves.pt"
+backend/users/tests/test_auth_provisioning.py:86:        email="a13579@aesilves.pt",
+backend/users/tests/test_auth_provisioning.py:113:    user = User.objects.create_user(username="student", email="a11111@aesilves.pt", role="student")
+backend/users/tests/test_auth_provisioning.py:133:    user = User.objects.create_user(username="director", email="director@aesilves.pt", role="director")
+backend/users/tests/test_auth_provisioning.py:147:    user = User.objects.create_user(username="legacy_dir", email="legacy.dir@aesilves.pt", role="director")
+backend/users/tests/test_auth_provisioning.py:161:    user = User.objects.create_user(username="v2_dir", email="v2.dir@aesilves.pt", role="director")
+backend/users/tests/test_class_group_permissions.py:95:            email="cg_super@aesilves.pt",
+backend/users/tests/test_class_group_permissions.py:103:            email="cg_dir@aesilves.pt",
+backend/users/tests/test_class_group_permissions.py:255:            email="other_dir@aesilves.pt",
+backend/users/tests/test_class_group_permissions.py:310:            email="invdir@aesilves.pt",
+backend/users/tests/test_cleanup_notifications_command.py:13:    return User.objects.create_user(username=username, email=f"{username}@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_company_auth_flow.py:97:    User.objects.create_user(username="comp", email="comp@aesilves.pt", role="company", password="pass")
+backend/users/tests/test_company_auth_flow.py:98:    mock_verify.return_value = {"raw": {"email": "comp@aesilves.pt", "email_verified": True, "hd": "aesilves.pt"}}
+backend/users/tests/test_company_auth_flow.py:109:        email="school@aesilves.pt",
+backend/users/tests/test_company_auth_flow.py:113:    User.objects.create_user(username="school", email="school@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_company_auth_tokens.py:342:        email="student@aesilves.pt",
+backend/users/tests/test_company_auth_tokens.py:356:            "company_email": "student@aesilves.pt",
+backend/users/tests/test_company_self_signup_flow.py:202:        email="super_company_signup@aesilves.pt",
+backend/users/tests/test_company_settings_api.py:71:        email=f"a{suffix}@aesilves.pt",
+backend/users/tests/test_company_tutor_phase6.py:445:        email="sdsummary.super@aesilves.pt",
+backend/users/tests/test_company_tutors_api.py:72:        email=f"a{suffix}@aesilves.pt",
+backend/users/tests/test_course_scoping.py:24:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_course_scoping.py:25:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_course_scoping.py:26:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_course_scoping.py:27:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_course_scoping.py:28:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_course_scoping.py:29:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_course_scoping.py:30:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_course_scoping.py:94:            "email": "a12345@aesilves.pt",
+backend/users/tests/test_course_scoping.py:114:    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:140:        email="dir.assignnomembership@aesilves.pt",
+backend/users/tests/test_course_scoping.py:172:    director_a = User.objects.create_user(username="dir_a_mismatch", email="dir_a_mismatch@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:173:    director_b = User.objects.create_user(username="dir_b_mismatch", email="dir_b_mismatch@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:208:        email="dir_onboarding_modal@aesilves.pt",
+backend/users/tests/test_course_scoping.py:244:        username="helder_almeida",
+backend/users/tests/test_course_scoping.py:245:        email="helder.almeida@aesilves.pt",
+backend/users/tests/test_course_scoping.py:269:    assert item["email"] == "helder.almeida@aesilves.pt"
+backend/users/tests/test_course_scoping.py:286:        email="dir.withcourses@aesilves.pt",
+backend/users/tests/test_course_scoping.py:321:    director = User.objects.create_user(username="dir_remove_course", email="dir_remove_course@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:350:    director = User.objects.create_user(username="dir_block_course", email="dir_block_course@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:394:    director = User.objects.create_user(username="dir_deactivate", email="dir_deactivate@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:410:            "confirmation_email": "dir_deactivate@aesilves.pt",
+backend/users/tests/test_course_scoping.py:441:    director = User.objects.create_user(username="dir_email_confirm", email="dir_email_confirm@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:450:        {"confirmation_email": "outro@aesilves.pt"},
+backend/users/tests/test_course_scoping.py:465:    director = User.objects.create_user(username="dir_deactivate_block", email="dir_deactivate_block@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:510:    director = User.objects.create_user(username="dir_option_inactive", email="dir_option_inactive@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_course_scoping.py:533:    director = User.objects.create_user(username="dir_reactivate", email="dir_reactivate@aesilves.pt", role="director", password="pass", is_active=False)
+backend/users/tests/test_course_scoping.py:556:    director = User.objects.create_user(username="dir_year", email="dir_year@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_curricular_year_model.py:38:        email="student_curricular_year@aesilves.pt",
+backend/users/tests/test_curricular_year_model.py:103:    user = User.objects.create_user(username="curricular_year_options", email="cy-options@aesilves.pt", password="pass", role="super_director")
+backend/users/tests/test_dev_school_login.py:10:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_dev_school_login.py:11:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_dev_school_login.py:12:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_dev_school_login.py:13:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_dev_school_login.py:14:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_dev_school_login.py:15:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_dev_school_login.py:16:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_dev_school_login.py:26:        email="student.dev@aesilves.pt",
+backend/users/tests/test_dev_school_login.py:47:        email="student.prod@aesilves.pt",
+backend/users/tests/test_dev_school_login.py:63:        email="company@aesilves.pt",
+backend/users/tests/test_director_company_tutor_invites.py:114:        email="dc@aesilves.pt",
+backend/users/tests/test_director_operational_state.py:63:        email="dc_state_user@aesilves.pt",
+backend/users/tests/test_director_operational_state.py:170:        email="sup_dc_inherit@aesilves.pt",
+backend/users/tests/test_director_operational_state.py:204:        email="dc_other@aesilves.pt",
+backend/users/tests/test_director_operational_state.py:313:        email="dc_state_student@aesilves.pt",
+backend/users/tests/test_director_operational_state.py:351:            email=f"student_{slug}@aesilves.pt",
+backend/users/tests/test_domain_event_coverage_enrichment.py:27:    actor = _mk_user("student_accept", "student_accept@aesilves.pt", "student")
+backend/users/tests/test_domain_event_coverage_enrichment.py:59:        email="expected@aesilves.pt",
+backend/users/tests/test_domain_event_coverage_enrichment.py:66:    wrong_actor = _mk_user("student_wrong", "other@aesilves.pt", "student")
+backend/users/tests/test_domain_event_coverage_enrichment.py:78:    director = _mk_user("dir_revoke_evt", "dir_revoke_evt@aesilves.pt", "director")
+backend/users/tests/test_domain_event_coverage_enrichment.py:83:        email="a12345@aesilves.pt",
+backend/users/tests/test_domain_event_coverage_enrichment.py:112:    director = _mk_user("dir_revoke_fail", "dir_revoke_fail@aesilves.pt", "director")
+backend/users/tests/test_domain_event_coverage_enrichment.py:117:        email="a99999@aesilves.pt",
+backend/users/tests/test_domain_event_coverage_enrichment.py:145:    super_director = _mk_user("super_company_evt", "super_company_evt@aesilves.pt", "super_director")
+backend/users/tests/test_domain_event_coverage_enrichment.py:146:    director = _mk_user("dir_company_evt", "dir_company_evt@aesilves.pt", "director")
+backend/users/tests/test_domain_event_coverage_enrichment.py:187:    student = _mk_user("student_forbidden", "student_forbidden@aesilves.pt", "student")
+backend/users/tests/test_domain_events_api.py:17:    actor = _mk_user("pa_actor", "pa_actor@aesilves.pt", "platform_admin")
+backend/users/tests/test_domain_events_api.py:56:    actor = _mk_user(f"user_{role}", f"user_{role}@aesilves.pt", role)
+backend/users/tests/test_domain_events_api.py:67:    platform_admin = _mk_user("pa_filter", "pa_filter@aesilves.pt", "platform_admin")
+backend/users/tests/test_domain_events_api.py:68:    actor = _mk_user("actor_filter", "actor_filter@aesilves.pt", "director")
+backend/users/tests/test_domain_events_api.py:115:    platform_admin = _mk_user("pa_pagination", "pa_pagination@aesilves.pt", "platform_admin")
+backend/users/tests/test_effective_school_responsibilities.py:40:        email="sd_inf@aesilves.pt",
+backend/users/tests/test_effective_school_responsibilities.py:101:        email="sd_only@aesilves.pt",
+backend/users/tests/test_effective_school_responsibilities.py:227:        email="sd_supervisor_only@aesilves.pt",
+backend/users/tests/test_enrollment_context_resolver.py:19:    user = User.objects.create_user(username="stud_ctx", email="stud_ctx@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_enrollment_context_resolver.py:50:    user = User.objects.create_user(username="stud_ctx_fb", email="stud_ctx_fb@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_enrollment_context_resolver.py:74:    user = User.objects.create_user(username="stud_backfill", email="stud_backfill@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_enrollment_context_resolver.py:102:    user = User.objects.create_user(username="stud_backfill2", email="stud_backfill2@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_enrollment_list_filters.py:40:        email="sup_filter@aesilves.pt",
+backend/users/tests/test_enrollment_list_filters.py:52:        email="a30001@aesilves.pt",
+backend/users/tests/test_enrollment_list_filters.py:59:        email="a30002@aesilves.pt",
+backend/users/tests/test_enrollment_list_filters.py:99:    assert by_search.data["results"][0]["student_email"] == "a30001@aesilves.pt"
+backend/users/tests/test_external_auth_google.py:14:            "email": "user@aesilves.pt",
+backend/users/tests/test_external_auth_google.py:16:            "hd": "aesilves.pt",
+backend/users/tests/test_external_auth_google.py:24:    assert claims["email"] == "user@aesilves.pt"
+backend/users/tests/test_external_auth_google.py:26:    assert claims["hd"] == "aesilves.pt"
+backend/users/tests/test_external_auth_google.py:48:            "email": "user@aesilves.pt",
+backend/users/tests/test_external_auth_google.py:50:            "hd": "aesilves.pt",
+backend/users/tests/test_final_evaluation_policy_api.py:36:    super_director = _mk_user("sup_policy_api", "sup_policy_api@aesilves.pt", "super_director")
+backend/users/tests/test_final_evaluation_policy_api.py:88:    super_director = _mk_user("sup_policy_delete", "sup_policy_delete@aesilves.pt", "super_director")
+backend/users/tests/test_final_evaluation_policy_api.py:121:    super_director = _mk_user("sup_policy_invalid", "sup_policy_invalid@aesilves.pt", "super_director")
+backend/users/tests/test_final_evaluation_policy_api.py:152:    super_director = _mk_user("sup_policy_scope", "sup_policy_scope@aesilves.pt", "super_director")
+backend/users/tests/test_google_invite_auth.py:25:def make_id_token_claims(email, email_verified=True, hd="aesilves.pt"):
+backend/users/tests/test_google_invite_auth.py:40:        "hd": "aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:48:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_google_invite_auth.py:49:    """Pin all school-domain config to aesilves.pt for this module.
+backend/users/tests/test_google_invite_auth.py:51:    Tests here use @aesilves.pt emails and rely on the domain check passing.
+backend/users/tests/test_google_invite_auth.py:54:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_google_invite_auth.py:55:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_google_invite_auth.py:56:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_google_invite_auth.py:57:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_google_invite_auth.py:58:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_google_invite_auth.py:70:        email="student@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:136:        email="existing@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:157:    monkeypatch.setenv("AUTH_ALLOWED_EMAIL_DOMAINS", "aesilves.pt")
+backend/users/tests/test_google_invite_auth.py:159:    email = "a24680@aesilves.pt"
+backend/users/tests/test_google_invite_auth.py:231:    monkeypatch.setenv("AUTH_ALLOWED_EMAIL_DOMAINS", "aesilves.pt")
+backend/users/tests/test_google_invite_auth.py:233:    email = "a13579@aesilves.pt"
+backend/users/tests/test_google_invite_auth.py:250:        email="existing.profile@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:271:        email="a10555@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:294:        email="a10555@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:311:        email="a10555@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:317:    assert normalize_student_display_name("10555 Soraia Rafaela", email="a10555@aesilves.pt") == "Soraia Rafaela"
+backend/users/tests/test_google_invite_auth.py:324:        email="director@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:343:        email="dirnew@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:376:        email="helder.almeida@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:380:        token_hash=Invite.hash_token("tok-helder"),
+backend/users/tests/test_google_invite_auth.py:414:        email="tecnico@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:440:        email="admin@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:462:        email="existing@aesilves.pt",
+backend/users/tests/test_google_invite_auth.py:478:    mock_verify(make_id_token_claims("other@aesilves.pt"))
+backend/users/tests/test_google_invite_auth.py:486:    assert not User.objects.filter(email="other@aesilves.pt").exists()
+backend/users/tests/test_google_oauth_hardening.py:10:def make_claims(email, email_verified=True, hd="aesilves.pt"):
+backend/users/tests/test_google_oauth_hardening.py:15:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_google_oauth_hardening.py:16:    """Pin all school-domain config to aesilves.pt for this module.
+backend/users/tests/test_google_oauth_hardening.py:18:    Tests here use @aesilves.pt emails and rely on the domain check passing.
+backend/users/tests/test_google_oauth_hardening.py:21:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_google_oauth_hardening.py:22:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_google_oauth_hardening.py:23:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_google_oauth_hardening.py:24:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_google_oauth_hardening.py:25:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_google_oauth_hardening.py:58:    mock_verify(make_claims("a12345@aesilves.pt"))
+backend/users/tests/test_google_oauth_hardening.py:63:    user = User.objects.get(email__iexact="a12345@aesilves.pt")
+backend/users/tests/test_google_oauth_hardening.py:69:    mock_verify(make_claims("dir@aesilves.pt"))
+backend/users/tests/test_google_oauth_hardening.py:75:    assert not User.objects.filter(email__iexact="dir@aesilves.pt").exists()
+backend/users/tests/test_google_oauth_hardening.py:80:    inv = Invitation.objects.create(email="dir@aesilves.pt", role="director")
+backend/users/tests/test_google_oauth_hardening.py:96:        email="co@aesilves.pt",
+backend/users/tests/test_google_oauth_hardening.py:100:    mock_verify(make_claims("co@aesilves.pt"))
+backend/users/tests/test_google_oauth_hardening.py:112:        email="student1@aesilves.pt",
+backend/users/tests/test_google_oauth_hardening.py:129:        email="dup_google@aesilves.pt",
+backend/users/tests/test_google_oauth_hardening.py:135:        email="dup_google@aesilves.pt",
+backend/users/tests/test_google_oauth_hardening.py:139:    mock_verify(make_claims("dup_google@aesilves.pt"))
+backend/users/tests/test_institutional_policy.py:35:    assert is_allowed_school_email("teacher@aesilves.pt") is False
+backend/users/tests/test_institutional_policy.py:65:    assert classify_institutional_email("user@aesilves.pt") == "external"
+backend/users/tests/test_institutional_policy.py:76:                "email": "a24680@aesilves.pt",
+backend/users/tests/test_institutional_policy.py:85:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_institutional_policy.py:86:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_institutional_policy.py:97:    assert User.objects.filter(email="a24680@aesilves.pt", role="student").exists()
+backend/users/tests/test_invitation_api.py:12:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_invitation_api.py:13:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_invitation_api.py:14:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_invitation_api.py:15:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_invitation_api.py:16:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_invitation_api.py:17:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invitation_api.py:18:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invitation_api.py:32:        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:35:        self.assertTrue(Invitation.objects.filter(email="joao.silva@aesilves.pt").exists())
+backend/users/tests/test_invitation_api.py:39:        data = {"email": "semrole@aesilves.pt"}
+backend/users/tests/test_invitation_api.py:46:        User.objects.create_user(username="existing", email="joao.silva@aesilves.pt", password="pass", role="director")
+backend/users/tests/test_invitation_api.py:47:        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:54:        Invitation.objects.create(email="ana.santos@aesilves.pt", role="director")
+backend/users/tests/test_invitation_api.py:55:        data = {"email": "ana.santos@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:65:        data = {"email": "aluno@aesilves.pt", "role": "student"}
+backend/users/tests/test_invitation_api.py:74:        data = {"email": "maria.silva@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:80:        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:89:        data = {"email": "ana.santos@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:96:        data = {"email": "maria.santos@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_api.py:109:        data = {"email": "joao.silva@aesilves.pt", "target_role": "course_director"}
+backend/users/tests/test_invitation_csv.py:16:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_invitation_csv.py:17:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_invitation_csv.py:18:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_invitation_csv.py:19:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_invitation_csv.py:20:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_invitation_csv.py:21:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invitation_csv.py:22:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invitation_csv.py:50:                {"email": "a10001@aesilves.pt", "nome_completo": "Aluno A", "processo": "1001", "nif": "123456789"},
+backend/users/tests/test_invitation_csv.py:54:            self.assertTrue(Invitation.objects.filter(email="a10001@aesilves.pt").exists())
+backend/users/tests/test_invitation_csv.py:55:            self.assertTrue(StudentInvitationData.objects.filter(invitation__email="a10001@aesilves.pt").exists())
+backend/users/tests/test_invitation_csv.py:61:                {"email": "a10003@aesilves.pt", "nome_completo": "Aluno C", "processo": "1003", "nif": "987654321"},
+backend/users/tests/test_invitation_csv.py:70:                {"email": "a12345@aesilves.pt", "nome_completo": "Aluno X", "processo": "2001", "nif": "123123123"}
+backend/users/tests/test_invitation_csv.py:74:            inv = Invitation.objects.get(email="a12345@aesilves.pt")
+backend/users/tests/test_invitation_csv.py:83:            {"email": "a9999@aesilves.pt", "nome_completo": "Aluno Inválido", "processo": "9999", "nif": "111111111"}
+backend/users/tests/test_invitation_csv.py:91:            {"email": "a10005@aesilves.pt", "nome_completo": "Aluno Z", "processo": "1005", "nif": "123456789"},
+backend/users/tests/test_invitation_csv.py:112:                {"email": "a10003@aesilves.pt", "nome_completo": "NIF Curto", "processo": "1003", "nif": "123"},
+backend/users/tests/test_invitation_csv.py:113:                {"email": "a10004@aesilves.pt", "nome_completo": "Proc Letras", "processo": "10X3", "nif": "123456789"},
+backend/users/tests/test_invitation_csv.py:124:        self.assertIn("Email inválido. Use o formato a12345@aesilves.pt.", erros)
+backend/users/tests/test_invitation_role_validation.py:10:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_invitation_role_validation.py:11:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_invitation_role_validation.py:12:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_invitation_role_validation.py:13:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_invitation_role_validation.py:14:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_invitation_role_validation.py:15:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invitation_role_validation.py:16:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invitation_role_validation.py:22:    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_invitation_role_validation.py:30:        "email": "joao.silva@aesilves.pt",
+backend/users/tests/test_invitation_role_validation.py:41:    admin = User.objects.create_superuser(username="admin", email="admin@aesilves.pt", password="pass")
+backend/users/tests/test_invitation_role_validation.py:47:        {"email": "a12345@aesilves.pt", "target_role": "course_director"},
+backend/users/tests/test_invitation_role_validation.py:57:    admin = User.objects.create_superuser(username="admin2", email="admin2@aesilves.pt", password="pass")
+backend/users/tests/test_invitation_role_validation.py:63:        {"email": "joao.silva@aesilves.pt", "target_role": "staff_technician"},
+backend/users/tests/test_invitation_role_validation.py:70:        {"email": "a12345@aesilves.pt", "target_role": "staff_technician"},
+backend/users/tests/test_invitation_role_validation.py:80:    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_invitation_role_validation.py:86:        {"email": "ana.santos@aesilves.pt", "target_role": "course_director"},
+backend/users/tests/test_invitation_role_validation.py:96:    admin = User.objects.create_superuser(username="admin3", email="admin3@aesilves.pt", password="pass")
+backend/users/tests/test_invitation_role_validation.py:104:            "email": "ana.santos@aesilves.pt",
+backend/users/tests/test_invitation_role_validation.py:111:    invitation = Invitation.objects.get(email="ana.santos@aesilves.pt")
+backend/users/tests/test_invitation_role_validation.py:119:        username="sup3", email="sup3@aesilves.pt", role="super_director", password="pass"
+backend/users/tests/test_invitation_role_validation.py:126:        {"email": "ana.santos@aesilves.pt", "target_role": "course_director"},
+backend/users/tests/test_invitation_role_validation.py:136:        username="sup4", email="sup4@aesilves.pt", role="super_director", password="pass"
+backend/users/tests/test_invitation_role_validation.py:143:        {"email": "a99999@aesilves.pt", "target_role": "student"},
+backend/users/tests/test_invitation_validate_throttling.py:15:        email="throttle@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:12:def _make_user(role, email="user@aesilves.pt"):
+backend/users/tests/test_invite_accept_edge_cases.py:32:        email="student@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:38:    user = _make_user("student", email="student@aesilves.pt")
+backend/users/tests/test_invite_accept_edge_cases.py:52:        email="student@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:58:    user = _make_user("student", email="student@aesilves.pt")
+backend/users/tests/test_invite_accept_edge_cases.py:70:        email="student@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:76:    user = _make_user("student", email="other@aesilves.pt")
+backend/users/tests/test_invite_accept_edge_cases.py:86:        email="student@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:92:    user = _make_user("company", email="student@aesilves.pt")
+backend/users/tests/test_invite_accept_edge_cases.py:109:        email="company@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:123:        "company_email": "company@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:135:        email="company@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:148:        "company_email": "company@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:161:        email="company@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:174:        "company_email": "other@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:185:        email="company@aesilves.pt",
+backend/users/tests/test_invite_accept_edge_cases.py:198:        "company_email": "company@aesilves.pt",
+backend/users/tests/test_invite_scope_school_year.py:64:        email=f"a{email_suffix}@aesilves.pt",
+backend/users/tests/test_invite_scope_school_year.py:97:    assert "a22222@aesilves.pt" not in emails
+backend/users/tests/test_invite_scope_school_year.py:115:    assert "a33333@aesilves.pt" in emails
+backend/users/tests/test_invite_scope_school_year.py:116:    assert "a44444@aesilves.pt" in emails
+backend/users/tests/test_invite_security.py:15:    inv = Invitation.objects.create(email="store@aesilves.pt", role="student")
+backend/users/tests/test_invite_security.py:39:        email="expired@aesilves.pt",
+backend/users/tests/test_invite_security.py:63:        email="expired-company@aesilves.pt",
+backend/users/tests/test_invite_security.py:76:        "company_email": "expired-company@aesilves.pt",
+backend/users/tests/test_invite_security.py:86:    inv = Invitation.objects.create(email="throttle@aesilves.pt", role="student")
+backend/users/tests/test_invite_v2_throttling.py:20:        email="dir_thr@aesilves.pt",
+backend/users/tests/test_invite_v2_throttling.py:26:        email="a11111@aesilves.pt",
+backend/users/tests/test_invite_v2_throttling.py:75:        email="dir_ctx_thr@aesilves.pt",
+backend/users/tests/test_invites_v2.py:31:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_invites_v2.py:32:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_invites_v2.py:33:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_invites_v2.py:34:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_invites_v2.py:35:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_invites_v2.py:36:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invites_v2.py:37:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invites_v2.py:86:            email="dir@aesilves.pt",
+backend/users/tests/test_invites_v2.py:100:            "email": "a12345@aesilves.pt",
+backend/users/tests/test_invites_v2.py:111:        invite = Invite.objects.get(email="a12345@aesilves.pt")
+backend/users/tests/test_invites_v2.py:121:            "email": "a92345@aesilves.pt",
+backend/users/tests/test_invites_v2.py:135:        self.assertFalse(Invite.objects.filter(email="a92345@aesilves.pt").exists())
+backend/users/tests/test_invites_v2.py:155:        invite = Invite.objects.get(email="a77777@aesilves.pt")
+backend/users/tests/test_invites_v2.py:199:        invite = Invite.objects.get(email="a12291@aesilves.pt")
+backend/users/tests/test_invites_v2.py:225:            email="sup@aesilves.pt",
+backend/users/tests/test_invites_v2.py:243:            "email": "a54321@aesilves.pt",
+backend/users/tests/test_invites_v2.py:258:            email="tech@aesilves.pt",
+backend/users/tests/test_invites_v2.py:265:            {"email": "a11111@aesilves.pt", "role": "student"},
+backend/users/tests/test_invites_v2.py:274:            email="sup2@aesilves.pt",
+backend/users/tests/test_invites_v2.py:282:            "email": "joao.silva@aesilves.pt",
+backend/users/tests/test_invites_v2.py:288:        invite = Invite.objects.get(email="joao.silva@aesilves.pt")
+backend/users/tests/test_invites_v2.py:296:            email="sup2_no_scope@aesilves.pt",
+backend/users/tests/test_invites_v2.py:302:            "email": "sem.ambito@aesilves.pt",
+backend/users/tests/test_invites_v2.py:309:        invite = Invite.objects.get(email="sem.ambito@aesilves.pt")
+backend/users/tests/test_invites_v2.py:317:            email="sup2_alias@aesilves.pt",
+backend/users/tests/test_invites_v2.py:325:            "email": "maria.silva@aesilves.pt",
+backend/users/tests/test_invites_v2.py:330:        invite = Invite.objects.get(email="maria.silva@aesilves.pt")
+backend/users/tests/test_invites_v2.py:337:            email="sup2_alias_no_scope@aesilves.pt",
+backend/users/tests/test_invites_v2.py:345:            {"email": "sem.curso@aesilves.pt"},
+backend/users/tests/test_invites_v2.py:350:        invite = Invite.objects.get(email="sem.curso@aesilves.pt")
+backend/users/tests/test_invites_v2.py:357:            email="sup2_alias_invalid@aesilves.pt",
+backend/users/tests/test_invites_v2.py:364:            {"email": "nome-apelido@aesilves.pt", "target_role": "staff_technician", "course_ids": [1]},
+backend/users/tests/test_invites_v2.py:375:            "email": "joao.silva@aesilves.pt",
+backend/users/tests/test_invites_v2.py:386:            email="sup3@aesilves.pt",
+backend/users/tests/test_invites_v2.py:395:            {"email": "nome.apelido@aesilves.pt", "target_role": "course_director", "course_ids": [course.id]},
+backend/users/tests/test_invites_v2.py:400:            {"email": "nome-apelido@aesilves.pt", "target_role": "course_director", "course_ids": [course.id]},
+backend/users/tests/test_invites_v2.py:410:            email="suptech@aesilves.pt",
+backend/users/tests/test_invites_v2.py:419:            {"email": "nome-apelido@aesilves.pt", "target_role": "staff_technician", "course_ids": [course.id]},
+backend/users/tests/test_invites_v2.py:424:            {"email": "nome.apelido@aesilves.pt", "target_role": "staff_technician", "course_ids": [course.id]},
+backend/users/tests/test_invites_v2.py:434:            email="sup4@aesilves.pt",
+backend/users/tests/test_invites_v2.py:443:            {"email": "a12345@aesilves.pt", "target_role": "staff_technician", "course_ids": [course.id]},
+backend/users/tests/test_invites_v2.py:452:            email="sup5@aesilves.pt",
+backend/users/tests/test_invites_v2.py:459:            {"email": "nome.apelido@aesilves.pt", "target_role": "course_director", "course_ids": []},
+backend/users/tests/test_invites_v2.py:467:            email="dir2@aesilves.pt",
+backend/users/tests/test_invites_v2.py:472:            email="a@aesilves.pt",
+backend/users/tests/test_invites_v2.py:480:            email="b@aesilves.pt",
+backend/users/tests/test_invites_v2.py:498:        resp = self.client.post(self.url, {"email": "aluno@aesilves.pt", "role": "student"}, format="json")
+backend/users/tests/test_invites_v2.py:502:            "email": "a12345@aesilves.pt",
+backend/users/tests/test_invites_v2.py:516:            {"email": "student@aesilves.pt", "role": "student", "meta": payload["meta"]},
+backend/users/tests/test_invites_v2.py:531:            email="a67890@aesilves.pt",
+backend/users/tests/test_invites_v2.py:549:            email="a67890@aesilves.pt",
+backend/users/tests/test_invites_v2.py:565:            email="joao.silva@aesilves.pt",
+backend/users/tests/test_invites_v2.py:581:            email="c@aesilves.pt",
+backend/users/tests/test_invites_v2.py:594:            email="d@aesilves.pt",
+backend/users/tests/test_invites_v2.py:617:            email="a99999@aesilves.pt",
+backend/users/tests/test_invites_v2.py:633:            email="a99999@aesilves.pt",
+backend/users/tests/test_invites_v2.py:662:            email="a11111@aesilves.pt",
+backend/users/tests/test_invites_v2.py:680:            email="a11111@aesilves.pt",
+backend/users/tests/test_invites_v2.py:711:            email="super.onboarding@aesilves.pt",
+backend/users/tests/test_invites_v2.py:717:            email="director.onboarding@aesilves.pt",
+backend/users/tests/test_invites_v2.py:740:            email="a10001@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:29:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_invites_v2_hardening.py:30:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_invites_v2_hardening.py:31:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:32:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:33:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_invites_v2_hardening.py:34:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invites_v2_hardening.py:35:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_invites_v2_hardening.py:83:        email="a12345@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:96:                email="A12345@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:111:    director, director_profile = _make_director("dir@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:120:        "email": "a54321@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:140:    director, _profile = _make_director("scoped-invite@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:197:    assert Invite.objects.get(email="a54321@aesilves.pt").meta["curricular_year"] == 2
+backend/users/tests/test_invites_v2_hardening.py:205:    d1, d1_profile = _make_director("d1@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:206:    d2, d2_profile = _make_director("d2@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:213:        email="a11111@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:243:        email="a99999@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:261:        email="a99999@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:281:        email="a22222@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:290:        email="other@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:300:    user.email = "a22222@aesilves.pt"
+backend/users/tests/test_invites_v2_hardening.py:315:    director, director_profile = _make_director("bulk@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:325:            "email": "a33333@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:329:            "email": "a33333@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:343:    director, director_profile = _make_director("cooldown@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:347:        email="a77777@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:376:    director, director_profile = _make_director("cooldownok@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:380:        email="a88888@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:404:    director, director_profile = _make_director("reactivate@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:409:        email="a10101@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:437:    director, director_profile = _make_director("reactivate-conflict@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:442:        email="a20202@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:455:        email="a20202@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:478:    director, director_profile = _make_director("delete@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:482:        email="a30303@aesilves.pt",
+backend/users/tests/test_invites_v2_hardening.py:504:    director, director_profile = _make_director("delete-pending@aesilves.pt")
+backend/users/tests/test_invites_v2_hardening.py:508:        email="a40404@aesilves.pt",
+backend/users/tests/test_login_events.py:13:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_login_events.py:14:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_login_events.py:15:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_login_events.py:16:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_login_events.py:17:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_login_events.py:18:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_login_events.py:19:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_login_events.py:61:    mock_verify.return_value = {"raw": {"email": "a12345@aesilves.pt", "email_verified": True, "hd": "aesilves.pt"}}
+backend/users/tests/test_login_events.py:62:    user = User.objects.create_user(username="stud", email="a12345@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:83:    user_a = User.objects.create_user(username="user_a", email="a@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_notifications_api.py:84:    user_b = User.objects.create_user(username="user_b", email="b@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_notifications_api.py:111:    user = User.objects.create_user(username="user_alias", email="alias@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_notifications_api.py:142:    user_a = User.objects.create_user(username="user_a2", email="a2@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:143:    user_b = User.objects.create_user(username="user_b2", email="b2@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:162:    user = User.objects.create_user(username="user_count", email="count@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:163:    other = User.objects.create_user(username="user_count_other", email="count_other@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:179:    user = User.objects.create_user(username="user_filter", email="filter@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:180:    other = User.objects.create_user(username="user_filter_other", email="filter_other@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:209:        email="notif_scope_director@aesilves.pt",
+backend/users/tests/test_notifications_api.py:225:        email="notif_scope_student@aesilves.pt",
+backend/users/tests/test_notifications_api.py:260:        location="Silves",
+backend/users/tests/test_notifications_api.py:340:    user = User.objects.create_user(username="user_page", email="page@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:341:    other = User.objects.create_user(username="user_page_other", email="page_other@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:388:    user = User.objects.create_user(username="user_anon", email="anon@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:409:    user = User.objects.create_user(username="user_delete", email="delete@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:433:    user = User.objects.create_user(username="user_delete_read", email="delete_read@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:434:    other = User.objects.create_user(username="user_delete_read_other", email="delete_read_other@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_notifications_api.py:463:        email="super_company_note@aesilves.pt",
+backend/users/tests/test_notifications_api.py:498:        email="scoped_super@aesilves.pt",
+backend/users/tests/test_notifications_api.py:504:        email="unrelated_super@aesilves.pt",
+backend/users/tests/test_notifications_api.py:526:        email="explicit_scoped_super@aesilves.pt",
+backend/users/tests/test_notifications_api.py:532:        email="explicit_unrelated_super@aesilves.pt",
+backend/users/tests/test_notifications_api.py:554:        email="duplicate_scope_super@aesilves.pt",
+backend/users/tests/test_notifications_api.py:572:        email="fallback_super@aesilves.pt",
+backend/users/tests/test_notifications_api.py:590:        email="onboarding_scoped_super@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:60:        location="Silves",
+backend/users/tests/test_operational_dashboard_api.py:73:        email=f"student_{slug}@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:111:    director = User.objects.create_user(username="dir_dash", email="dir_dash@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_operational_dashboard_api.py:116:        email="sup_dash@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:127:    student = User.objects.create_user(username="stud_dash", email="stud_dash@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_operational_dashboard_api.py:146:        email="dir_no_scope@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:169:        email="dir_empty_scope@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:205:        email="dual_context@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:276:    director = User.objects.create_user(username="dir_scope", email="dir_scope@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_operational_dashboard_api.py:461:    director = User.objects.create_user(username="dir_interrupt", email="dir_interrupt@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_operational_dashboard_api.py:496:    assert "student_gap_open@aesilves.pt" in preview_emails
+backend/users/tests/test_operational_dashboard_api.py:497:    assert "student_gap_interrupted@aesilves.pt" in preview_emails
+backend/users/tests/test_operational_dashboard_api.py:498:    assert "student_gap_proposed@aesilves.pt" not in preview_emails
+backend/users/tests/test_operational_dashboard_api.py:499:    assert "student_gap_accepted@aesilves.pt" not in preview_emails
+backend/users/tests/test_operational_dashboard_api.py:520:        email="sd_no_active@aesilves.pt",
+backend/users/tests/test_operational_dashboard_api.py:539:        email="sd_empty@aesilves.pt",
+backend/users/tests/test_operational_group_management_api.py:77:    me = _mk_user("sup_groups", "sup_groups@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:78:    other = _mk_user("sup_other", "sup_other@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:100:    super_director = _mk_user("sup_create_group", "sup_create_group@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:101:    director = _mk_director("dir_create_group", "dir_create_group@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:143:    super_director = _mk_user("sup_create_year_scope", "sup_create_year_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:144:    director = _mk_director("dir_create_year_scope", "dir_create_year_scope@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:175:    super_director = _mk_user("sup_all_year_scope", "sup_all_year_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:199:    super_director = _mk_user("sup_conflict_group", "sup_conflict_group@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:232:    super_director = _mk_user("sup_disjoint_years", "sup_disjoint_years@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:263:    super_director = _mk_user("sup_overlap_years", "sup_overlap_years@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:294:    super_director = _mk_user("sup_cross_year", "sup_cross_year@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:326:    me = _mk_user("sup_forbidden", "sup_forbidden@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:327:    owner = _mk_user("sup_owner", "sup_owner@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:348:    super_director = _mk_user("sup_update_group", "sup_update_group@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:375:    super_director = _mk_user("sup_edit_courses", "sup_edit_courses@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:406:    super_director = _mk_user("sup_block_remove", "sup_block_remove@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:407:    director = _mk_director("dir_block_remove", "dir_block_remove@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:450:    super_director = _mk_user("sup_reactivate_group", "sup_reactivate_group@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:478:    super_director = _mk_user("sup_scope_group", "sup_scope_group@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:479:    director_a = _mk_director("dir_scope_a", "dir_scope_a@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:480:    director_b = _mk_director("dir_scope_b", "dir_scope_b@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:525:    super_director = _mk_user("sup_courses_year_scope", "sup_courses_year_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:554:    super_director = _mk_user("sup_explicit_assign", "sup_explicit_assign@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:555:    first_director = _mk_director("dir_explicit_assign_1", "dir_explicit_assign_1@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:556:    second_director = _mk_director("dir_explicit_assign_2", "dir_explicit_assign_2@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:627:    super_director = _mk_user("sup_end_scope", "sup_end_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:628:    director = _mk_director("dir_end_scope", "dir_end_scope@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:684:    super_director = _mk_user("sup_replace_scope", "sup_replace_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:685:    old_director = _mk_director("dir_replace_old", "dir_replace_old@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:686:    new_director = _mk_director("dir_replace_new", "dir_replace_new@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:752:    super_director = _mk_user("sup_suspend_endpoint", "sup_suspend_endpoint@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:753:    director = _mk_director("dir_suspend_endpoint", "dir_suspend_endpoint@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:828:    super_director = _mk_user("sup_first_assign", "sup_first_assign@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:829:    director = _mk_director("dir_first_assign", "dir_first_assign@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:878:    super_director = _mk_user("sup_replace_endpoint", "sup_replace_endpoint@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:879:    original = _mk_director("dir_replace_original", "dir_replace_original@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:880:    substitute = _mk_director("dir_replace_substitute", "dir_replace_substitute@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:972:    super_director = _mk_user("sup_wrong_class", "sup_wrong_class@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:973:    director = _mk_director("dir_wrong_class", "dir_wrong_class@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:1022:    super_director = _mk_user("sup_wrong_dir", "sup_wrong_dir@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:1023:    director = _mk_director("dir_wrong_dir", "dir_wrong_dir@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:1071:    super_director = _mk_user("sup_unsupported_year", "sup_unsupported_year@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:1072:    director = _mk_director("dir_unsupported_year", "dir_unsupported_year@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:1100:    super_director = _mk_user("sup_courses_conflict", "sup_courses_conflict@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:1129:    super_director = _mk_user("sup_inactive_scope", "sup_inactive_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:1155:    super_director = _mk_user("sup_multi_scope", "sup_multi_scope@aesilves.pt", "super_director")
+backend/users/tests/test_operational_group_management_api.py:1156:    director_a = _mk_director("dir_multi_a", "dir_multi_a@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:1157:    director_b = _mk_director("dir_multi_b", "dir_multi_b@aesilves.pt")
+backend/users/tests/test_operational_group_management_api.py:1187:    actor = _mk_user(f"{role}_groups", f"{role}_groups@aesilves.pt", role)
+backend/users/tests/test_operational_group_scoping.py:132:        email=f"student_scope_{slug}@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:161:        email="sup_empty@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:166:    student = User.objects.create_user(username="stu_empty", email="a90001@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:193:        email="sup_scope@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:215:    student_a = User.objects.create_user(username="stu_scope_a", email="a91001@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:216:    student_b = User.objects.create_user(username="stu_scope_b", email="a91002@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:307:    director = User.objects.create_user(username="dir_scope", email="dir_scope@aesilves.pt", password="pass", role="director")
+backend/users/tests/test_operational_group_scoping.py:317:    student_a = User.objects.create_user(username="stu_dir_a", email="a92001@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:318:    student_b = User.objects.create_user(username="stu_dir_b", email="a92002@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:368:        email="dir_year_scope@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:393:        email="dir_perm_scope@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:425:        email="sup_union@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:432:    director = User.objects.create_user(username="dir_union", email="dir_union@aesilves.pt", password="pass", role="director")
+backend/users/tests/test_operational_group_scoping.py:453:        email="sup_dirs@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:457:    director = User.objects.create_user(username="dir_multi", email="dir_multi@aesilves.pt", password="pass", role="director")
+backend/users/tests/test_operational_group_scoping.py:478:        email="dual_scope@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:531:        email="a93001@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:537:        email="a93002@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:643:        email="sup_fallback@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:692:        email="dual_timesheets@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:721:    student_super = User.objects.create_user(username="stu_ts_super", email="a93003@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:722:    student_director = User.objects.create_user(username="stu_ts_dir", email="a93004@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_operational_group_scoping.py:811:        email="dir_no_escalate@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:843:        email="dir_all_schooling_years@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:879:        email="dir_second_year_only@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:917:        email="dir_first_second_year@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:949:        email="sup_course_wide_schooling_years@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:978:        email="dir_explicit_first@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:1008:        email="dir_explicit_y1@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:1014:        email="dir_explicit_y2@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:1053:        email="dir_class_a@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:1059:        email="dir_class_b@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:1096:        email="dir_assigned_scope@aesilves.pt",
+backend/users/tests/test_operational_group_scoping.py:1102:        email="dir_unassigned_scope@aesilves.pt",
+backend/users/tests/test_placement_preparation_api.py:36:            email="sd_prep@aesilves.pt",
+backend/users/tests/test_placement_preparation_api.py:174:            username="reg_dir2", email="d2@aesilves.pt", password="pass", role="director"
+backend/users/tests/test_platform_admin_api.py:14:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_platform_admin_api.py:15:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_platform_admin_api.py:16:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_platform_admin_api.py:17:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_platform_admin_api.py:18:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_platform_admin_api.py:19:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_platform_admin_api.py:20:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_platform_admin_api.py:30:    actor = _mk_user("pa_actor", "pa_actor@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:31:    target = _mk_user("target_u", "target_u@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:50:    actor = _mk_user("pa_list", "pa_list@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:51:    _mk_user("pa_list_2", "pa_list_2@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:52:    _mk_user("dir_list", "dir_list@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:64:    actor = _mk_user("director_actor", "director_actor@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:65:    target = _mk_user("target2", "target2@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:75:    actor = _mk_user("sd_actor_list", "sd_actor_list@aesilves.pt", role="super_director")
+backend/users/tests/test_platform_admin_api.py:76:    _mk_user("pa_visible", "pa_visible@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:86:    actor = _mk_user("sd_actor_grant", "sd_actor_grant@aesilves.pt", role="super_director")
+backend/users/tests/test_platform_admin_api.py:87:    target = _mk_user("sd_target_grant", "sd_target_grant@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:97:    actor = _mk_user("sd_actor_revoke", "sd_actor_revoke@aesilves.pt", role="super_director")
+backend/users/tests/test_platform_admin_api.py:98:    target = _mk_user("sd_target_revoke", "sd_target_revoke@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:110:        email="sys_admin_only@aesilves.pt",
+backend/users/tests/test_platform_admin_api.py:115:    target = _mk_user("target3", "target3@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:128:    only_admin = _mk_user("only_admin", "only_admin@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:140:    actor = _mk_user("admin_a", "admin_a@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:141:    target = _mk_user("admin_b", "admin_b@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:160:    actor = _mk_user("pa_confirm", "pa_confirm@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:161:    target = _mk_user("target_confirm", "target_confirm@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:174:    actor = _mk_user("pa_thr", "pa_thr@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:175:    t1 = _mk_user("t1", "t1@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:176:    t2 = _mk_user("t2", "t2@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:177:    t3 = _mk_user("t3", "t3@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:211:    actor = _mk_user("search_pa", "search_pa@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:212:    _mk_user("alice_one", "alice.one@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:213:    _mk_user("bob_user", "bob.user@aesilves.pt", role="student")
+backend/users/tests/test_platform_admin_api.py:220:    assert any(row.get("email") == "alice.one@aesilves.pt" for row in resp.data)
+backend/users/tests/test_platform_admin_api.py:225:    actor = _mk_user("search_dir", "search_dir@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:226:    _mk_user("alice_two", "alice.two@aesilves.pt", role="student")
+backend/users/tests/test_platform_admin_api.py:236:    actor = _mk_user("pa_sd_list", "pa_sd_list@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:237:    super_dc = _mk_user("super_list", "super.list@aesilves.pt", role="super_director")
+backend/users/tests/test_platform_admin_api.py:239:        email="novo.super@aesilves.pt",
+backend/users/tests/test_platform_admin_api.py:250:    assert any(row.get("email") == "novo.super@aesilves.pt" for row in resp.data["pending_invites"])
+backend/users/tests/test_platform_admin_api.py:255:    actor = _mk_user("pa_sd_grant", "pa_sd_grant@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:256:    target = _mk_user("dir_sd_target", "dir_sd_target@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:283:    actor = _mk_user("pa_sd_promote_alias", "pa_sd_promote_alias@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:284:    target = _mk_user("dir_sd_target_alias", "dir_sd_target_alias@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:300:    actor = _mk_user("pa_sd_invite", "pa_sd_invite@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:306:        {"email": "novo.super.dc@aesilves.pt"},
+backend/users/tests/test_platform_admin_api.py:310:    invite = Invitation.objects.get(email="novo.super.dc@aesilves.pt")
+backend/users/tests/test_platform_admin_api.py:322:    actor = _mk_user("pa_sd_invite_alias", "pa_sd_invite_alias@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:328:        {"email": "super.alias@aesilves.pt"},
+backend/users/tests/test_platform_admin_api.py:332:    assert Invitation.objects.filter(email="super.alias@aesilves.pt", target_role="super_director").exists()
+backend/users/tests/test_platform_admin_api.py:337:    actor = _mk_user("pa_sd_bad", "pa_sd_bad@aesilves.pt", role="platform_admin")
+backend/users/tests/test_platform_admin_api.py:343:        {"email": "nome-apelido@aesilves.pt"},
+backend/users/tests/test_platform_admin_api.py:351:    actor = _mk_user("dir_sd_forbid", "dir_sd_forbid@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:352:    target = _mk_user("dir_sd_target2", "dir_sd_target2@aesilves.pt", role="director")
+backend/users/tests/test_platform_admin_api.py:368:            {"email": "novo.super.dc@aesilves.pt"},
+backend/users/tests/test_role_permissions_matrix.py:23:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_role_permissions_matrix.py:24:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_role_permissions_matrix.py:25:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_role_permissions_matrix.py:26:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_role_permissions_matrix.py:27:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_role_permissions_matrix.py:28:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_role_permissions_matrix.py:29:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_role_permissions_matrix.py:116:            "email": f"a{str(uuid.uuid4().int)[:5]}@aesilves.pt",
+backend/users/tests/test_role_permissions_matrix.py:131:        email = "joao.silva@aesilves.pt" if invite_role == "director" else f"invite_{uuid.uuid4().hex[:6]}@aesilves.pt"
+backend/users/tests/test_school_responsibilities.py:28:        email="dir_resp@aesilves.pt",
+backend/users/tests/test_school_responsibilities.py:44:        email="sup_resp@aesilves.pt",
+backend/users/tests/test_school_responsibilities.py:60:        email="sup_dual@aesilves.pt",
+backend/users/tests/test_school_responsibilities.py:84:        email="sup_idem@aesilves.pt",
+backend/users/tests/test_school_responsibilities.py:110:        email="sup_runtime@aesilves.pt",
+backend/users/tests/test_school_responsibilities.py:139:        email="sup_group_evidence@aesilves.pt",
+backend/users/tests/test_school_year_admin_api.py:14:    admin_user = _mk_user("pa_sy", "pa_sy@aesilves.pt", "platform_admin")
+backend/users/tests/test_school_year_admin_api.py:46:    actor = _mk_user(f"{role}_sy", f"{role}_sy@aesilves.pt", role)
+backend/users/tests/test_school_year_admin_api.py:72:    admin_user = _mk_user("pa_single", "pa_single@aesilves.pt", "platform_admin")
+backend/users/tests/test_school_year_admin_api.py:100:    admin_user = _mk_user("pa_invalid", "pa_invalid@aesilves.pt", "platform_admin")
+backend/users/tests/test_school_year_admin_api.py:135:    admin_user = _mk_user("pa_evt_sy", "pa_evt_sy@aesilves.pt", "platform_admin")
+backend/users/tests/test_school_year_ops.py:20:    user = User.objects.create_user(username="ctx", email="ctx@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_school_year_ops.py:45:    user = User.objects.create_user(username="ctx2", email="ctx2@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_school_year_ops.py:66:    user = User.objects.create_user(username="ctx3", email="ctx3@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_school_year_ops.py:86:    user = User.objects.create_user(username="ctx4", email="ctx4@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_school_year_ops.py:101:        email="admin@aesilves.pt",
+backend/users/tests/test_school_year_ops.py:128:    user = User.objects.create_user(username="years", email="years@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_school_year_ops.py:153:    user = User.objects.create_user(username="ordering", email="ordering@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_attention_export_api.py:18:    user = User.objects.create_user(username=f"dir_{course.code}", email=f"dir_{course.code}@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_attention_export_api.py:50:        email=f"student_{slug}@aesilves.pt",
+backend/users/tests/test_student_attention_export_api.py:85:        location="Silves",
+backend/users/tests/test_student_attention_export_api.py:112:    assert "student_unassigned@aesilves.pt" in body
+backend/users/tests/test_student_attention_export_api.py:113:    assert "student_assigned@aesilves.pt" not in body
+backend/users/tests/test_student_attention_export_api.py:114:    assert "student_foreign@aesilves.pt" not in body
+backend/users/tests/test_student_attention_export_api.py:115:    assert "student_historical@aesilves.pt" not in body
+backend/users/tests/test_student_attention_export_api.py:131:        location="Silves",
+backend/users/tests/test_student_attention_export_api.py:164:    assert "student_interrupted@aesilves.pt" in emails
+backend/users/tests/test_student_attention_export_api.py:165:    assert "student_proposed@aesilves.pt" not in emails
+backend/users/tests/test_student_attention_export_api.py:166:    assert "student_accepted@aesilves.pt" not in emails
+backend/users/tests/test_student_enrollments_api.py:108:    student = User.objects.create_user(username="u1", email="u1@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:122:    director = User.objects.create_user(username="dir_e", email="dir_e@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:126:    s1 = User.objects.create_user(username="se1", email="se1@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:127:    s2 = User.objects.create_user(username="se2", email="se2@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:148:    super_director = User.objects.create_user(username="sup_enr4", email="sup_enr4@aesilves.pt", role="super_director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:150:    student = User.objects.create_user(username="stu_enr4", email="stu_enr4@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:179:    director = User.objects.create_user(username="dir_y", email="dir_y@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:183:    student = User.objects.create_user(username="st_y", email="st_y@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:204:        email="tech_e@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:210:    s1 = User.objects.create_user(username="ta", email="ta@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:211:    s2 = User.objects.create_user(username="tb", email="tb@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:232:        email="sup_students@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:239:    student = User.objects.create_user(username="stu_hist", email="stu_hist@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:261:        email="sup_enr_create@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:266:    student = User.objects.create_user(username="stu_create", email="stu_create@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:304:        email="sup_enr_manual@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:309:    student = User.objects.create_user(username="stu_manual", email="stu_manual@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:340:        email="sup_enr_update@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:346:    student = User.objects.create_user(username="stu_update", email="stu_update@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:401:        email="sup_enr_detail@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:407:    student = User.objects.create_user(username="stu_detail_enr", email="stu_detail_enr@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:448:        email="sup_enr_dup@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:453:    student = User.objects.create_user(username="stu_dup", email="stu_dup@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:488:        email="sup_enr_scope@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:493:    student = User.objects.create_user(username="stu_scope", email="stu_scope@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:522:        email="sup_enr_renew@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:528:    student = User.objects.create_user(username="stu_renew", email="stu_renew@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:598:        email="dir_enr_renew@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:620:    student = User.objects.create_user(username="stu_fail", email="stu_fail@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:669:        email="dir_enr_block@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:691:    student = User.objects.create_user(username="stu_block", email="stu_block@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:734:        email="dir_bulk_transition@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:761:            email=f"stu_bulk_{index}@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:778:        email="stu_bulk_existing@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:859:        email="dir_bulk_block@aesilves.pt",
+backend/users/tests/test_student_enrollments_api.py:874:    student = User.objects.create_user(username="stu_target_block", email="stu_target_block@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:916:    director = User.objects.create_user(username="dir_final", email="dir_final@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:935:    student = User.objects.create_user(username="stu_final", email="stu_final@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:993:    director = User.objects.create_user(username="dir_no_fourth", email="dir_no_fourth@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1003:    student = User.objects.create_user(username="stu_no_fourth", email="stu_no_fourth@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1040:    director = User.objects.create_user(username="dir_retain", email="dir_retain@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1059:    student = User.objects.create_user(username="stu_retain", email="stu_retain@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1101:    director = User.objects.create_user(username="dir_decisions", email="dir_decisions@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1115:        student = User.objects.create_user(username=f"stu_decision_{slug}", email=f"stu_decision_{slug}@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1184:    director = User.objects.create_user(username="dir_source_id", email="dir_source_id@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1194:        student = User.objects.create_user(username=f"stu_source_id_{slug}", email=f"stu_source_id_{slug}@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1230:    director = User.objects.create_user(username="dir_source_scope", email="dir_source_scope@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1240:        student = User.objects.create_user(username=f"stu_source_scope_{slug}", email=f"stu_source_scope_{slug}@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1274:    director = User.objects.create_user(username="dir_wrong_year", email="dir_wrong_year@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1281:    student = User.objects.create_user(username="stu_wrong_year", email="stu_wrong_year@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1323:    director = User.objects.create_user(username="dir_wrong_cy", email="dir_wrong_cy@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1330:    student = User.objects.create_user(username="stu_wrong_cy", email="stu_wrong_cy@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_student_enrollments_api.py:1374:        username="dir_cont", email="dir_cont@aesilves.pt", role="director", password="pass"
+backend/users/tests/test_student_enrollments_api.py:1390:        username="stu_cont", email="stu_cont@aesilves.pt", role="student", password="pass"
+backend/users/tests/test_student_history_api.py:49:    super_director = _mk_user("super_history", "super.history@aesilves.pt", "super_director")
+backend/users/tests/test_student_history_api.py:50:    director = _mk_user("director_history", "director.history@aesilves.pt", "director")
+backend/users/tests/test_student_history_api.py:51:    student = _mk_user("student_history", "student.history@aesilves.pt", "student", first_name="João", last_name="Silva")
+backend/users/tests/test_student_history_api.py:194:    for query in ["João", "25001", "student.history@aesilves.pt", "123456789"]:
+backend/users/tests/test_student_history_api.py:252:        "dual.history@aesilves.pt",
+backend/users/tests/test_student_history_api.py:303:    first = _mk_user("hist_first", "hist.first@aesilves.pt", "student", first_name="Ana")
+backend/users/tests/test_student_history_api.py:304:    second = _mk_user("hist_second", "hist.second@aesilves.pt", "student", first_name="Bruno")
+backend/users/tests/test_student_history_api.py:337:    assert detail_response.data["student"]["email"] == "hist.first@aesilves.pt"
+backend/users/tests/test_student_import_api.py:27:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_student_import_api.py:28:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_student_import_api.py:29:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_student_import_api.py:30:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_student_import_api.py:31:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_student_import_api.py:32:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_student_import_api.py:33:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_student_import_api.py:68:        email=f"sup_{course.code.lower()}@aesilves.pt",
+backend/users/tests/test_student_import_api.py:87:        email=f"dir_{course.code.lower()}@aesilves.pt",
+backend/users/tests/test_student_import_api.py:109:        email=f"dir_cy_{course.code.lower()}@aesilves.pt",
+backend/users/tests/test_student_import_api.py:149:    User.objects.create_user(username="existing_student", email="a16046@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_student_import_api.py:151:        email="a13114@aesilves.pt",
+backend/users/tests/test_student_import_api.py:180:    assert resp.data["valid_rows"][0]["email"] == "a15379@aesilves.pt"
+backend/users/tests/test_student_import_api.py:234:        email="other@aesilves.pt",
+backend/users/tests/test_student_import_api.py:348:    User.objects.create_user(username="chunk-1", email="a10001@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_student_import_api.py:349:    User.objects.create_user(username="chunk-3", email="a10003@aesilves.pt", password="pass", role="student")
+backend/users/tests/test_student_import_api.py:366:        ["a10001@aesilves.pt", "a10002@aesilves.pt", "a10003@aesilves.pt"],
+backend/users/tests/test_student_import_api.py:369:    assert result == {"a10001@aesilves.pt", "a10003@aesilves.pt"}
+backend/users/tests/test_student_import_api.py:395:                "email": "a15379@aesilves.pt",
+backend/users/tests/test_student_import_api.py:403:    invite = Invite.objects.get(email="a15379@aesilves.pt")
+backend/users/tests/test_student_import_api.py:419:        email="a15379@aesilves.pt",
+backend/users/tests/test_student_import_api.py:445:                "email": "a15379@aesilves.pt",
+backend/users/tests/test_student_import_api.py:480:                "email": "a15379@aesilves.pt",
+backend/users/tests/test_student_import_api.py:625:                "email": "a15379@aesilves.pt",
+backend/users/tests/test_student_import_api.py:633:    invite = Invite.objects.get(email="a15379@aesilves.pt")
+backend/users/tests/test_student_import_api.py:659:                "email": "a15379@aesilves.pt",
+backend/users/tests/test_students_api.py:163:        location="Silves",
+backend/users/tests/test_students_api.py:185:        location="Silves",
+backend/users/tests/test_students_api.py:202:        location="Silves",
+backend/users/tests/test_students_api.py:219:        location="Silves",
+backend/users/tests/test_students_api.py:262:    student = User.objects.create_user(username="stud_detail_name", email="a10555@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_students_api.py:290:        email="a10555@aesilves.pt",
+backend/users/tests/test_students_api.py:303:    assert "a10555@aesilves.pt" in output
+backend/users/tests/test_students_api.py:327:        email="sup_students_scope@aesilves.pt",
+backend/users/tests/test_students_api.py:367:        email="luisa_dual_students@aesilves.pt",
+backend/users/tests/test_students_api.py:426:        email="luisa_preferred_students@aesilves.pt",
+backend/users/tests/test_students_api.py:482:        email="sup_students_detail@aesilves.pt",
+backend/users/tests/test_students_api.py:543:    student = User.objects.create_user(username="stud_update", email="a10555@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_students_api.py:581:    student = User.objects.create_user(username="stud_no_scope", email="a10556@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_students_api.py:649:        location="Silves",
+backend/users/tests/test_students_api.py:733:        location="Silves",
+backend/users/tests/test_super_director_dashboard_queues_api.py:46:    super_director = _mk_user("sup_dash", "sup_dash@aesilves.pt", "super_director")
+backend/users/tests/test_super_director_dashboard_queues_api.py:47:    director = _mk_user("dir_dash", "dir_dash@aesilves.pt", "director")
+backend/users/tests/test_super_director_dashboard_queues_api.py:48:    platform_admin = _mk_user("pa_dash", "pa_dash@aesilves.pt", "platform_admin")
+backend/users/tests/test_super_director_dashboard_queues_api.py:73:    super_director = _mk_user("sup_data", "sup_data@aesilves.pt", "super_director")
+backend/users/tests/test_super_director_dashboard_queues_api.py:77:    student_unassigned = _mk_user("stu_unassigned", "a50001@aesilves.pt", "student")
+backend/users/tests/test_super_director_dashboard_queues_api.py:78:    student_assigned = _mk_user("stu_assigned", "a50002@aesilves.pt", "student")
+backend/users/tests/test_super_director_global_scope.py:38:def aesilves_school_domain(monkeypatch):
+backend/users/tests/test_super_director_global_scope.py:39:    """Pin school-domain config to aesilves.pt for this module."""
+backend/users/tests/test_super_director_global_scope.py:40:    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
+backend/users/tests/test_super_director_global_scope.py:41:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
+backend/users/tests/test_super_director_global_scope.py:42:    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
+backend/users/tests/test_super_director_global_scope.py:43:    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_super_director_global_scope.py:44:    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+backend/users/tests/test_super_director_global_scope.py:95:    """A SuperDC who happens to also be supervisor of some groups (Helder-like)
+backend/users/tests/test_super_director_global_scope.py:105:    helder = User.objects.create_user(
+backend/users/tests/test_super_director_global_scope.py:106:        username="helder",
+backend/users/tests/test_super_director_global_scope.py:107:        email="helder-oliveira@aesilves.pt",
+backend/users/tests/test_super_director_global_scope.py:111:    _operational_group(name="Grupo INF", course=course_a, super_director=helder)
+backend/users/tests/test_super_director_global_scope.py:112:    _operational_group(name="Grupo TUR", course=course_b, super_director=helder)
+backend/users/tests/test_super_director_global_scope.py:120:    client.force_authenticate(helder)
+backend/users/tests/test_super_director_global_scope.py:127:        f"Helder must see every course, including those he does not supervise. Got: {course_codes}"
+backend/users/tests/test_super_director_global_scope.py:145:        email="luisa.coelho@aesilves.pt",
+backend/users/tests/test_super_director_global_scope.py:198:        email="luisa_invite@aesilves.pt",
+backend/users/tests/test_super_director_global_scope.py:209:        "email": "a99001@aesilves.pt",
+backend/users/tests/test_super_director_global_scope.py:221:    assert Invite.objects.filter(email="a99001@aesilves.pt").exists()
+backend/users/tests/test_super_director_global_scope.py:236:        email="regular_dc@aesilves.pt",
+backend/users/tests/test_super_director_global_scope.py:255:    student_in = User.objects.create_user(username="stu_in", email="a99002@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_super_director_global_scope.py:256:    student_out = User.objects.create_user(username="stu_out", email="a99003@aesilves.pt", role="student", password="pass")
+backend/users/tests/test_super_director_global_scope.py:303:        email="dual@aesilves.pt",
+backend/users/tests/test_super_director_permissions.py:18:    director = User.objects.create_user(username="dir", email="dir@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_super_director_permissions.py:40:        username="sup", email="sup@aesilves.pt", role="super_director", password="pass"
+backend/users/tests/test_super_director_permissions.py:42:    director = User.objects.create_user(username="dir2", email="dir2@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_super_director_permissions.py:71:        username="pa1", email="pa1@aesilves.pt", role="platform_admin", password="pass"
+backend/users/tests/test_super_director_permissions.py:73:    director = User.objects.create_user(username="dir_pa", email="dir_pa@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_super_director_permissions.py:90:        username="pa_ops", email="pa_ops@aesilves.pt", role="platform_admin", password="pass"
+backend/users/tests/test_super_director_permissions.py:108:        username="admin", email="admin@aesilves.pt", password="pass"
+backend/users/tests/test_super_director_permissions.py:112:    director = User.objects.create_user(username="dir3", email="dir3@aesilves.pt", role="director", password="pass")
+backend/users/tests/test_turma_api.py:91:            email="sd_turma@aesilves.pt",
+backend/users/tests/test_turma_api.py:97:            email="reg@aesilves.pt",
+backend/users/tests/test_turma_api.py:286:            email="dir_turma@aesilves.pt",
+backend/users/tests/test_user_api.py:44:        admin = User.objects.create_superuser(username="admin", email="admin@aesilves.pt", password="pass")
+backend/users/tests/test_user_api.py:74:            email="supdual@aesilves.pt",
+backend/users/tests/test_user_api.py:142:            email="legacydir@aesilves.pt",
+backend/users/tests/test_user_api.py:179:            email="legacycoursedir@aesilves.pt",
+backend/users/tests/test_user_api.py:214:            email="prefdir@aesilves.pt",
+backend/users/tests/test_user_api.py:250:            email="stalepref@aesilves.pt",
+backend/users/tests/test_user_api.py:285:            email="switcher@aesilves.pt",
+backend/users/tests/test_user_api.py:320:            email="justdirector@aesilves.pt",
+docs/repository-extraction.md:27:git grep -n -i "aes\\|aesilves\\|aesestagios\\|agrupamento de escolas de silves\\|helder\\|silves\\|algarve\\|faro\\|portim" -- .

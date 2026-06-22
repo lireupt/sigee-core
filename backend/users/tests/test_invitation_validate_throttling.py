@@ -12,7 +12,7 @@ from users.models import Invitation
 @pytest.mark.django_db
 def test_invitation_validate_throttled(settings, throttle_cache):
     inv = Invitation.objects.create(
-        email="throttle@aesilves.pt",
+        email="throttle@escola.example",
         role="student",
         expires_at=timezone.now() + timedelta(days=1),
     )

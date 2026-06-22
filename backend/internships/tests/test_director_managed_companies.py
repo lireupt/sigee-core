@@ -40,7 +40,7 @@ def _director_with_course(course):
 
     director = User.objects.create_user(
         username="director-managed-company",
-        email="director-managed-company@aesilves.pt",
+        email="director-managed-company@escola.example",
         role="director",
         password="pass",
     )
@@ -59,7 +59,7 @@ def _director_with_course(course):
 def _director_with_operational_course(course, school_year, *, username="director-proposal"):
     director = User.objects.create_user(
         username=username,
-        email=f"{username}@aesilves.pt",
+        email=f"{username}@escola.example",
         role="director",
         password="pass",
     )
@@ -116,7 +116,7 @@ def _proposal_payload(course, **overrides):
         "course": course.id,
         "title": "Proposta criada pela escola",
         "description": "Descrição da proposta",
-        "location": "Silves",
+        "location": "Cidade Exemplo",
         "slots": 1,
         "required_skills": "Python",
         "suggested_time_start": "09:00",
@@ -195,7 +195,7 @@ def test_super_director_creates_operational_company_from_same_endpoint():
     course = Course.objects.create(name="Informática", code="INF")
     super_director = User.objects.create_user(
         username="super-managed-company",
-        email="super-managed-company@aesilves.pt",
+        email="super-managed-company@escola.example",
         role="super_director",
         password="pass",
     )
@@ -328,7 +328,7 @@ def test_director_without_operational_scope_cannot_create_company_proposal():
     course = Course.objects.create(name="TIS", code="TIS")
     director = User.objects.create_user(
         username="director-no-scope",
-        email="director-no-scope@aesilves.pt",
+        email="director-no-scope@escola.example",
         role="director",
         password="pass",
     )
@@ -372,7 +372,7 @@ def test_super_director_creates_company_proposal_on_behalf():
     course = Course.objects.create(name="TIS", code="TIS")
     super_director = User.objects.create_user(
         username="super-proposal",
-        email="super-proposal@aesilves.pt",
+        email="super-proposal@escola.example",
         role="super_director",
         password="pass",
     )

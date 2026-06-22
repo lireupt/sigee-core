@@ -28,13 +28,13 @@ from users.models import (
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -83,7 +83,7 @@ class InviteApiTest(APITestCase):
     def setUp(self):
         self.director = User.objects.create_user(
             username="dir",
-            email="dir@aesilves.pt",
+            email="dir@escola.example",
             password="pass",
             role="director",
         )
@@ -97,7 +97,7 @@ class InviteApiTest(APITestCase):
         cg = _ensure_class_group(course)
         assign_director_to_course(self.director, course, class_group=cg)
         payload = {
-            "email": "a12345@aesilves.pt",
+            "email": "a12345@escola.example",
             "role": "student",
             "meta": {
                 "course_id": str(course.id),
@@ -108,7 +108,7 @@ class InviteApiTest(APITestCase):
         }
         resp = self.client.post(self.url, payload, format="json")
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="a12345@aesilves.pt")
+        invite = Invite.objects.get(email="a12345@escola.example")
         self.assertEqual(invite.meta.get("process_number"), "12345")
 
     @patch("users.invite_views.send_student_invite_email")
@@ -118,7 +118,7 @@ class InviteApiTest(APITestCase):
         CurricularYear.objects.update_or_create(value=4, defaults={"label": "4.º ano", "ordering": 4, "is_active": True})
         assign_director_to_course(self.director, course)
         payload = {
-            "email": "a92345@aesilves.pt",
+            "email": "a92345@escola.example",
             "role": "student",
             "meta": {
                 "course_id": str(course.id),
@@ -132,7 +132,7 @@ class InviteApiTest(APITestCase):
         resp = self.client.post(self.url, payload, format="json")
 
         self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertFalse(Invite.objects.filter(email="a92345@aesilves.pt").exists())
+        self.assertFalse(Invite.objects.filter(email="a92345@escola.example").exists())
 
     @patch("users.invite_views.send_student_invite_email")
     def test_create_student_invite_from_process_number(self, send_email):
@@ -152,7 +152,7 @@ class InviteApiTest(APITestCase):
         }
         resp = self.client.post(self.url, payload, format="json")
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="a77777@aesilves.pt")
+        invite = Invite.objects.get(email="a77777@escola.example")
         self.assertEqual(invite.meta.get("process_number"), "77777")
         self.assertEqual(invite.meta.get("nif"), "291957064")
         self.assertEqual(invite.meta.get("school_year"), "2025/2026")
@@ -196,7 +196,7 @@ class InviteApiTest(APITestCase):
         }
         resp = self.client.post(self.url, payload, format="json")
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="a12291@aesilves.pt")
+        invite = Invite.objects.get(email="a12291@escola.example")
         self.assertEqual(invite.scope_school_year, "2025/2026")
         self.assertEqual(invite.scope_course_id, course.id)
 
@@ -222,7 +222,7 @@ class InviteApiTest(APITestCase):
     def test_super_director_can_create_invite(self, send_email):
         super_director = User.objects.create_user(
             username="sup",
-            email="sup@aesilves.pt",
+            email="sup@escola.example",
             password="pass",
             role="super_director",
         )
@@ -240,7 +240,7 @@ class InviteApiTest(APITestCase):
         OperationalGroupCourse.objects.create(group=group, course=course)
         cg = _ensure_class_group(course, school_year=school_year, code="11B")
         payload = {
-            "email": "a54321@aesilves.pt",
+            "email": "a54321@escola.example",
             "role": "student",
             "meta": {
                 "course_id": str(course.id),
@@ -255,14 +255,14 @@ class InviteApiTest(APITestCase):
     def test_technician_cannot_create_invite(self):
         technician = User.objects.create_user(
             username="tech",
-            email="tech@aesilves.pt",
+            email="tech@escola.example",
             password="pass",
             role="staff_technician",
         )
         self.client.force_authenticate(user=technician)
         resp = self.client.post(
             self.url,
-            {"email": "a11111@aesilves.pt", "role": "student"},
+            {"email": "a11111@escola.example", "role": "student"},
             format="json",
         )
         self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
@@ -271,7 +271,7 @@ class InviteApiTest(APITestCase):
     def test_super_director_can_create_course_director_invite(self, send_email):
         super_director = User.objects.create_user(
             username="sup2",
-            email="sup2@aesilves.pt",
+            email="sup2@escola.example",
             password="pass",
             role="super_director",
         )
@@ -279,13 +279,13 @@ class InviteApiTest(APITestCase):
         course = Course.objects.create(name="ENG", code="ENG")
         _link_super_director_to_course(super_director, course)
         payload = {
-            "email": "joao.silva@aesilves.pt",
+            "email": "joao.silva@escola.example",
             "target_role": "course_director",
             "course_ids": [course.id],
         }
         resp = self.client.post(self.url, payload, format="json")
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="joao.silva@aesilves.pt")
+        invite = Invite.objects.get(email="joao.silva@escola.example")
         self.assertEqual(invite.target_role, "course_director")
         self.assertTrue(InviteCourse.objects.filter(invite=invite, course=course).exists())
 
@@ -293,20 +293,20 @@ class InviteApiTest(APITestCase):
     def test_super_director_can_create_course_director_invite_without_courses(self, send_email):
         super_director = User.objects.create_user(
             username="sup2_no_scope",
-            email="sup2_no_scope@aesilves.pt",
+            email="sup2_no_scope@escola.example",
             password="pass",
             role="super_director",
         )
         self.client.force_authenticate(user=super_director)
         payload = {
-            "email": "sem.ambito@aesilves.pt",
+            "email": "sem.ambito@escola.example",
             "target_role": "course_director",
         }
 
         resp = self.client.post(self.url, payload, format="json")
 
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="sem.ambito@aesilves.pt")
+        invite = Invite.objects.get(email="sem.ambito@escola.example")
         self.assertEqual(invite.target_role, "course_director")
         self.assertFalse(InviteCourse.objects.filter(invite=invite).exists())
 
@@ -314,7 +314,7 @@ class InviteApiTest(APITestCase):
     def test_super_director_can_create_course_director_invite_via_director_alias_endpoint(self, send_email):
         super_director = User.objects.create_user(
             username="sup2_alias",
-            email="sup2_alias@aesilves.pt",
+            email="sup2_alias@escola.example",
             password="pass",
             role="super_director",
         )
@@ -322,19 +322,19 @@ class InviteApiTest(APITestCase):
         course = Course.objects.create(name="MEC", code="MEC")
         _link_super_director_to_course(super_director, course)
         payload = {
-            "email": "maria.silva@aesilves.pt",
+            "email": "maria.silva@escola.example",
             "course_ids": [course.id],
         }
         resp = self.client.post("/api/invites/director/", payload, format="json")
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="maria.silva@aesilves.pt")
+        invite = Invite.objects.get(email="maria.silva@escola.example")
         self.assertEqual(invite.target_role, "course_director")
 
     @patch("users.invite_views.send_student_invite_email")
     def test_director_alias_endpoint_no_longer_requires_course(self, send_email):
         super_director = User.objects.create_user(
             username="sup2_alias_no_scope",
-            email="sup2_alias_no_scope@aesilves.pt",
+            email="sup2_alias_no_scope@escola.example",
             password="pass",
             role="super_director",
         )
@@ -342,26 +342,26 @@ class InviteApiTest(APITestCase):
 
         resp = self.client.post(
             "/api/invites/director/",
-            {"email": "sem.curso@aesilves.pt"},
+            {"email": "sem.curso@escola.example"},
             format="json",
         )
 
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
-        invite = Invite.objects.get(email="sem.curso@aesilves.pt")
+        invite = Invite.objects.get(email="sem.curso@escola.example")
         self.assertEqual(invite.target_role, "course_director")
         self.assertFalse(InviteCourse.objects.filter(invite=invite).exists())
 
     def test_director_alias_endpoint_rejects_non_director_target_role(self):
         super_director = User.objects.create_user(
             username="sup2_alias_invalid",
-            email="sup2_alias_invalid@aesilves.pt",
+            email="sup2_alias_invalid@escola.example",
             password="pass",
             role="super_director",
         )
         self.client.force_authenticate(user=super_director)
         resp = self.client.post(
             "/api/invites/director/",
-            {"email": "nome-apelido@aesilves.pt", "target_role": "staff_technician", "course_ids": [1]},
+            {"email": "nome-apelido@escola.example", "target_role": "staff_technician", "course_ids": [1]},
             format="json",
         )
         self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
@@ -372,7 +372,7 @@ class InviteApiTest(APITestCase):
         course = Course.objects.create(name="TIS", code="TIS")
         assign_director_to_course(self.director, course)
         payload = {
-            "email": "joao.silva@aesilves.pt",
+            "email": "joao.silva@escola.example",
             "target_role": "course_director",
             "course_ids": [course.id],
         }
@@ -383,7 +383,7 @@ class InviteApiTest(APITestCase):
     def test_course_director_invite_requires_dot_style_email(self, send_email):
         super_director = User.objects.create_user(
             username="sup3",
-            email="sup3@aesilves.pt",
+            email="sup3@escola.example",
             password="pass",
             role="super_director",
         )
@@ -392,12 +392,12 @@ class InviteApiTest(APITestCase):
         _link_super_director_to_course(super_director, course)
         accepted = self.client.post(
             self.url,
-            {"email": "nome.apelido@aesilves.pt", "target_role": "course_director", "course_ids": [course.id]},
+            {"email": "nome.apelido@escola.example", "target_role": "course_director", "course_ids": [course.id]},
             format="json",
         )
         rejected = self.client.post(
             self.url,
-            {"email": "nome-apelido@aesilves.pt", "target_role": "course_director", "course_ids": [course.id]},
+            {"email": "nome-apelido@escola.example", "target_role": "course_director", "course_ids": [course.id]},
             format="json",
         )
         self.assertEqual(accepted.status_code, status.HTTP_201_CREATED)
@@ -407,7 +407,7 @@ class InviteApiTest(APITestCase):
     def test_staff_technician_invite_requires_hyphen_style_email(self, send_email):
         super_director = User.objects.create_user(
             username="suptech",
-            email="suptech@aesilves.pt",
+            email="suptech@escola.example",
             password="pass",
             role="super_director",
         )
@@ -416,12 +416,12 @@ class InviteApiTest(APITestCase):
         _link_super_director_to_course(super_director, course)
         accepted = self.client.post(
             self.url,
-            {"email": "nome-apelido@aesilves.pt", "target_role": "staff_technician", "course_ids": [course.id]},
+            {"email": "nome-apelido@escola.example", "target_role": "staff_technician", "course_ids": [course.id]},
             format="json",
         )
         rejected = self.client.post(
             self.url,
-            {"email": "nome.apelido@aesilves.pt", "target_role": "staff_technician", "course_ids": [course.id]},
+            {"email": "nome.apelido@escola.example", "target_role": "staff_technician", "course_ids": [course.id]},
             format="json",
         )
         self.assertEqual(accepted.status_code, status.HTTP_201_CREATED)
@@ -431,7 +431,7 @@ class InviteApiTest(APITestCase):
     def test_student_like_email_rejected_for_staff(self, send_email):
         super_director = User.objects.create_user(
             username="sup4",
-            email="sup4@aesilves.pt",
+            email="sup4@escola.example",
             password="pass",
             role="super_director",
         )
@@ -440,7 +440,7 @@ class InviteApiTest(APITestCase):
         _link_super_director_to_course(super_director, course)
         resp = self.client.post(
             self.url,
-            {"email": "a12345@aesilves.pt", "target_role": "staff_technician", "course_ids": [course.id]},
+            {"email": "a12345@escola.example", "target_role": "staff_technician", "course_ids": [course.id]},
             format="json",
         )
         self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
@@ -449,14 +449,14 @@ class InviteApiTest(APITestCase):
     def test_course_director_invite_no_longer_requires_courses(self, send_email):
         super_director = User.objects.create_user(
             username="sup5",
-            email="sup5@aesilves.pt",
+            email="sup5@escola.example",
             password="pass",
             role="super_director",
         )
         self.client.force_authenticate(user=super_director)
         resp = self.client.post(
             self.url,
-            {"email": "nome.apelido@aesilves.pt", "target_role": "course_director", "course_ids": []},
+            {"email": "nome.apelido@escola.example", "target_role": "course_director", "course_ids": []},
             format="json",
         )
         self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
@@ -464,12 +464,12 @@ class InviteApiTest(APITestCase):
     def test_list_invites_scoped(self):
         other = User.objects.create_user(
             username="dir2",
-            email="dir2@aesilves.pt",
+            email="dir2@escola.example",
             password="pass",
             role="director",
         )
         Invite.objects.create(
-            email="a@aesilves.pt",
+            email="a@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token("tok1"),
@@ -477,7 +477,7 @@ class InviteApiTest(APITestCase):
             created_by=self.director,
         )
         Invite.objects.create(
-            email="b@aesilves.pt",
+            email="b@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token("tok2"),
@@ -495,11 +495,11 @@ class InviteApiTest(APITestCase):
         cg = _ensure_class_group(course)
         assign_director_to_course(self.director, course, class_group=cg)
         self.client.force_authenticate(user=self.director)
-        resp = self.client.post(self.url, {"email": "aluno@aesilves.pt", "role": "student"}, format="json")
+        resp = self.client.post(self.url, {"email": "aluno@escola.example", "role": "student"}, format="json")
         self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
 
         payload = {
-            "email": "a12345@aesilves.pt",
+            "email": "a12345@escola.example",
             "role": "student",
             "meta": {
                 "course_id": str(course.id),
@@ -513,7 +513,7 @@ class InviteApiTest(APITestCase):
 
         invalid = self.client.post(
             self.url,
-            {"email": "student@aesilves.pt", "role": "student", "meta": payload["meta"]},
+            {"email": "student@escola.example", "role": "student", "meta": payload["meta"]},
             format="json",
         )
         self.assertEqual(invalid.status_code, status.HTTP_400_BAD_REQUEST)
@@ -528,7 +528,7 @@ class InviteApiTest(APITestCase):
         course = Course.objects.create(name="TIS", code="TIS")
         assign_director_to_course(self.director, course)
         invite = Invite.objects.create(
-            email="a67890@aesilves.pt",
+            email="a67890@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token("tok1"),
@@ -546,7 +546,7 @@ class InviteApiTest(APITestCase):
         )
         user = User.objects.create_user(
             username="a67890",
-            email="a67890@aesilves.pt",
+            email="a67890@escola.example",
             role="student",
             password="pass",
         )
@@ -562,7 +562,7 @@ class InviteApiTest(APITestCase):
 
     def test_invite_validate_returns_target_role(self):
         invite = Invite.objects.create(
-            email="joao.silva@aesilves.pt",
+            email="joao.silva@escola.example",
             role="course_director",
             target_role="course_director",
             status=Invite.STATUS_PENDING,
@@ -578,7 +578,7 @@ class InviteApiTest(APITestCase):
     @patch("users.invite_views.send_student_invite_email")
     def test_resend_invite(self, send_email):
         invite = Invite.objects.create(
-            email="c@aesilves.pt",
+            email="c@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token("tok3"),
@@ -591,7 +591,7 @@ class InviteApiTest(APITestCase):
 
     def test_revoke_invite(self):
         invite = Invite.objects.create(
-            email="d@aesilves.pt",
+            email="d@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token("tok4"),
@@ -614,7 +614,7 @@ class InviteApiTest(APITestCase):
         raw_token = "accept-token"
         course = Course.objects.create(name="Engenharia", code="ENG")
         invite = Invite.objects.create(
-            email="a99999@aesilves.pt",
+            email="a99999@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token(raw_token),
@@ -630,7 +630,7 @@ class InviteApiTest(APITestCase):
         )
         user = User.objects.create_user(
             username="a99999",
-            email="a99999@aesilves.pt",
+            email="a99999@escola.example",
             password="pass",
             role="student",
         )
@@ -659,7 +659,7 @@ class InviteApiTest(APITestCase):
         course = Course.objects.create(name="Multimedia", code="MM")
         raw_token = "accept-update-token"
         invite = Invite.objects.create(
-            email="a11111@aesilves.pt",
+            email="a11111@escola.example",
             role="student",
             status=Invite.STATUS_PENDING,
             token_hash=Invite.hash_token(raw_token),
@@ -677,7 +677,7 @@ class InviteApiTest(APITestCase):
         )
         user = User.objects.create_user(
             username="a11111",
-            email="a11111@aesilves.pt",
+            email="a11111@escola.example",
             password="pass",
             role="student",
         )
@@ -708,13 +708,13 @@ class DirectorOnboardingFlowTests(APITestCase):
         )
         self.super_director = User.objects.create_user(
             username="super_onboarding",
-            email="super.onboarding@aesilves.pt",
+            email="super.onboarding@escola.example",
             password="pass",
             role="super_director",
         )
         self.director = User.objects.create_user(
             username="director_onboarding",
-            email="director.onboarding@aesilves.pt",
+            email="director.onboarding@escola.example",
             password="pass",
             role="course_director",
         )
@@ -737,7 +737,7 @@ class DirectorOnboardingFlowTests(APITestCase):
     def test_director_without_scope_cannot_see_operational_enrollments(self):
         student_user = User.objects.create_user(
             username="student_no_scope",
-            email="a10001@aesilves.pt",
+            email="a10001@escola.example",
             password="pass",
             role="student",
         )

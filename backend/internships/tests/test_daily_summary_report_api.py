@@ -60,7 +60,7 @@ def _mk_assignment(*, slug: str = "summary", required_minutes: int = 420):
 
     director = User.objects.create_user(
         username=f"director_{slug}",
-        email=f"director_{slug}@aesilves.pt",
+        email=f"director_{slug}@escola.example",
         role="director",
         password="pass",
     )
@@ -75,7 +75,7 @@ def _mk_assignment(*, slug: str = "summary", required_minutes: int = 420):
 
     student = User.objects.create_user(
         username=f"student_{slug}",
-        email=f"student_{slug}@aesilves.pt",
+        email=f"student_{slug}@escola.example",
         role="student",
         password="pass",
         first_name="Ana",
@@ -99,7 +99,7 @@ def _mk_assignment(*, slug: str = "summary", required_minutes: int = 420):
         school_year=school_year,
         title=f"Estágio {slug}",
         description="Desc",
-        location="Silves",
+        location="Cidade Exemplo",
         slots=1,
         status=Internship.STATUS_APPROVED,
         start_date=date(2025, 10, 6),
@@ -389,7 +389,7 @@ def test_out_of_scope_director_cannot_access_daily_summary_report(tmp_path, sett
     school_year, _director, student, _company_user, assignment = _mk_assignment(slug="scope")
     outsider = User.objects.create_user(
         username="outsider_summary",
-        email="outsider_summary@aesilves.pt",
+        email="outsider_summary@escola.example",
         role="director",
         password="pass",
     )

@@ -9,7 +9,7 @@ from users.models import Invite, Invitation, User
 from tests.helpers.api_errors import get_error_detail
 
 
-def _make_user(role, email="user@aesilves.pt"):
+def _make_user(role, email="user@escola.example"):
     return User.objects.create_user(
         username=f"{role}_{email.split('@')[0]}",
         email=email,
@@ -29,13 +29,13 @@ def _make_user(role, email="user@aesilves.pt"):
 )
 def test_student_invite_accept_rejects_invalid_status(status_value, expected_status, expected_detail):
     invite = Invite.objects.create(
-        email="student@aesilves.pt",
+        email="student@escola.example",
         role="student",
         status=status_value,
         token_hash=Invite.hash_token("raw-token"),
         expires_at=timezone.now() + timedelta(days=1),
     )
-    user = _make_user("student", email="student@aesilves.pt")
+    user = _make_user("student", email="student@escola.example")
     client = APIClient()
     client.force_authenticate(user)
     resp = client.post("/api/invites/accept/", {"token": "raw-token"}, format="json")
@@ -49,13 +49,13 @@ def test_student_invite_accept_rejects_invalid_status(status_value, expected_sta
 @pytest.mark.django_db
 def test_student_invite_accept_marks_expired():
     invite = Invite.objects.create(
-        email="student@aesilves.pt",
+        email="student@escola.example",
         role="student",
         status=Invite.STATUS_PENDING,
         token_hash=Invite.hash_token("raw-token"),
         expires_at=timezone.now() - timedelta(minutes=1),
     )
-    user = _make_user("student", email="student@aesilves.pt")
+    user = _make_user("student", email="student@escola.example")
     client = APIClient()
     client.force_authenticate(user)
     resp = client.post("/api/invites/accept/", {"token": "raw-token"}, format="json")
@@ -67,13 +67,13 @@ def test_student_invite_accept_marks_expired():
 @pytest.mark.django_db
 def test_student_invite_accept_wrong_email_rejected():
     Invite.objects.create(
-        email="student@aesilves.pt",
+        email="student@escola.example",
         role="student",
         status=Invite.STATUS_PENDING,
         token_hash=Invite.hash_token("raw-token"),
         expires_at=timezone.now() + timedelta(days=1),
     )
-    user = _make_user("student", email="other@aesilves.pt")
+    user = _make_user("student", email="other@escola.example")
     client = APIClient()
     client.force_authenticate(user)
     resp = client.post("/api/invites/accept/", {"token": "raw-token"}, format="json")
@@ -83,13 +83,13 @@ def test_student_invite_accept_wrong_email_rejected():
 @pytest.mark.django_db
 def test_student_invite_accept_wrong_role_rejected():
     Invite.objects.create(
-        email="student@aesilves.pt",
+        email="student@escola.example",
         role="student",
         status=Invite.STATUS_PENDING,
         token_hash=Invite.hash_token("raw-token"),
         expires_at=timezone.now() + timedelta(days=1),
     )
-    user = _make_user("company", email="student@aesilves.pt")
+    user = _make_user("company", email="student@escola.example")
     client = APIClient()
     client.force_authenticate(user)
     resp = client.post("/api/invites/accept/", {"token": "raw-token"}, format="json")
@@ -106,7 +106,7 @@ def test_student_invite_accept_wrong_role_rejected():
 )
 def test_company_invite_accept_rejects_used_or_revoked(xsrf_headers, invitation_kwargs, expected_detail):
     inv = Invitation.objects.create(
-        email="company@aesilves.pt",
+        email="company@escola.example",
         role="company",
         expires_at=timezone.now() + timedelta(days=1),
         **invitation_kwargs,
@@ -120,7 +120,7 @@ def test_company_invite_accept_rejects_used_or_revoked(xsrf_headers, invitation_
         "nif": "123456789",
         "nome_empresa": "ACME",
         "legal_name": "ACME",
-        "company_email": "company@aesilves.pt",
+        "company_email": "company@escola.example",
         "contact_name": "Ana Silva",
         "contact_email": "ana.silva@empresa.com",
     }
@@ -132,7 +132,7 @@ def test_company_invite_accept_rejects_used_or_revoked(xsrf_headers, invitation_
 @pytest.mark.django_db
 def test_company_invite_accept_marks_expired(xsrf_headers):
     inv = Invitation.objects.create(
-        email="company@aesilves.pt",
+        email="company@escola.example",
         role="company",
         expires_at=timezone.now() - timedelta(minutes=1),
     )
@@ -145,7 +145,7 @@ def test_company_invite_accept_marks_expired(xsrf_headers):
         "nif": "123456789",
         "nome_empresa": "ACME",
         "legal_name": "ACME",
-        "company_email": "company@aesilves.pt",
+        "company_email": "company@escola.example",
         "contact_name": "Ana Silva",
         "contact_email": "ana.silva@empresa.com",
     }
@@ -158,7 +158,7 @@ def test_company_invite_accept_marks_expired(xsrf_headers):
 @pytest.mark.django_db
 def test_company_invite_accept_wrong_email_rejected(xsrf_headers):
     inv = Invitation.objects.create(
-        email="company@aesilves.pt",
+        email="company@escola.example",
         role="company",
         expires_at=timezone.now() + timedelta(days=1),
     )
@@ -171,7 +171,7 @@ def test_company_invite_accept_wrong_email_rejected(xsrf_headers):
         "nif": "123456789",
         "nome_empresa": "ACME",
         "legal_name": "ACME",
-        "company_email": "other@aesilves.pt",
+        "company_email": "other@escola.example",
         "contact_name": "Ana Silva",
         "contact_email": "ana.silva@empresa.com",
     }
@@ -182,7 +182,7 @@ def test_company_invite_accept_wrong_email_rejected(xsrf_headers):
 @pytest.mark.django_db
 def test_company_invite_accept_wrong_role_rejected(xsrf_headers):
     inv = Invitation.objects.create(
-        email="company@aesilves.pt",
+        email="company@escola.example",
         role="student",
         expires_at=timezone.now() + timedelta(days=1),
     )
@@ -195,7 +195,7 @@ def test_company_invite_accept_wrong_role_rejected(xsrf_headers):
         "nif": "123456789",
         "nome_empresa": "ACME",
         "legal_name": "ACME",
-        "company_email": "company@aesilves.pt",
+        "company_email": "company@escola.example",
         "contact_name": "Ana Silva",
         "contact_email": "ana.silva@empresa.com",
     }

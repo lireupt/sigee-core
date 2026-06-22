@@ -46,10 +46,10 @@ def _link_super_director_to_course(super_director, course, school_year=None):
 @pytest.mark.django_db
 def test_super_director_can_override_timesheet_entry():
     super_director = User.objects.create_user(
-        username="sup", email="sup@aesilves.pt", role="super_director", password="pass"
+        username="sup", email="sup@escola.example", role="super_director", password="pass"
     )
     student = User.objects.create_user(
-        username="stud", email="stud@aesilves.pt", role="student", password="pass"
+        username="stud", email="stud@escola.example", role="student", password="pass"
     )
     company = User.objects.create_user(
         username="comp", email="comp@company.com", role="company", password="pass"
@@ -132,10 +132,10 @@ def test_super_director_can_override_timesheet_entry():
 @pytest.mark.django_db
 def test_director_cannot_override_timesheet_entry():
     director = User.objects.create_user(
-        username="dir", email="dir@aesilves.pt", role="director", password="pass"
+        username="dir", email="dir@escola.example", role="director", password="pass"
     )
     student = User.objects.create_user(
-        username="stud2", email="stud2@aesilves.pt", role="student", password="pass"
+        username="stud2", email="stud2@escola.example", role="student", password="pass"
     )
     client = APIClient()
     client.force_authenticate(director)
@@ -158,7 +158,7 @@ def test_director_cannot_approve_legacy_timesheet_entry():
     )
     course = Course.objects.create(name="TIS", code="TIS-LEG")
     director = User.objects.create_user(
-        username="dir_legacy_review", email="dir_legacy_review@aesilves.pt", role="director", password="pass"
+        username="dir_legacy_review", email="dir_legacy_review@escola.example", role="director", password="pass"
     )
     group = OperationalGroup.objects.create(name="Grupo dir legacy", is_active=True)
     OperationalGroupMembership.objects.create(
@@ -168,7 +168,7 @@ def test_director_cannot_approve_legacy_timesheet_entry():
     )
     OperationalGroupCourse.objects.create(group=group, course=course)
     student = User.objects.create_user(
-        username="stud_legacy_review", email="stud_legacy_review@aesilves.pt", role="student", password="pass"
+        username="stud_legacy_review", email="stud_legacy_review@escola.example", role="student", password="pass"
     )
     company_user = User.objects.create_user(
         username="comp_legacy_review", email="comp_legacy_review@company.com", role="company", password="pass"
@@ -230,10 +230,10 @@ def test_director_cannot_approve_legacy_timesheet_entry():
 @pytest.mark.django_db
 def test_technician_cannot_override_timesheet_entry():
     technician = User.objects.create_user(
-        username="tech", email="tech@aesilves.pt", role="staff_technician", password="pass"
+        username="tech", email="tech@escola.example", role="staff_technician", password="pass"
     )
     student = User.objects.create_user(
-        username="stud3", email="stud3@aesilves.pt", role="student", password="pass"
+        username="stud3", email="stud3@escola.example", role="student", password="pass"
     )
     client = APIClient()
     client.force_authenticate(technician)
@@ -249,10 +249,10 @@ def test_technician_cannot_override_timesheet_entry():
 @pytest.mark.django_db
 def test_override_date_outside_window_rejected():
     super_director = User.objects.create_user(
-        username="sup2", email="sup2@aesilves.pt", role="super_director", password="pass"
+        username="sup2", email="sup2@escola.example", role="super_director", password="pass"
     )
     student = User.objects.create_user(
-        username="stud4", email="stud4@aesilves.pt", role="student", password="pass"
+        username="stud4", email="stud4@escola.example", role="student", password="pass"
     )
     company = User.objects.create_user(
         username="comp2", email="comp2@company.com", role="company", password="pass"
@@ -326,10 +326,10 @@ def test_override_date_outside_window_rejected():
 @pytest.mark.django_db
 def test_super_director_cannot_override_using_assignment_from_another_year():
     super_director = User.objects.create_user(
-        username="sup_year", email="sup_year@aesilves.pt", role="super_director", password="pass"
+        username="sup_year", email="sup_year@escola.example", role="super_director", password="pass"
     )
     student = User.objects.create_user(
-        username="stud_year", email="stud_year@aesilves.pt", role="student", password="pass"
+        username="stud_year", email="stud_year@escola.example", role="student", password="pass"
     )
     company = User.objects.create_user(
         username="comp_year", email="comp_year@company.com", role="company", password="pass"

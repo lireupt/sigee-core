@@ -11,7 +11,7 @@ def _mk_user(username: str, email: str, role: str) -> User:
 
 @pytest.mark.django_db
 def test_platform_admin_can_create_update_activate_close_school_year():
-    admin_user = _mk_user("pa_sy", "pa_sy@aesilves.pt", "platform_admin")
+    admin_user = _mk_user("pa_sy", "pa_sy@escola.example", "platform_admin")
     client = APIClient()
     client.force_authenticate(admin_user)
 
@@ -43,7 +43,7 @@ def test_platform_admin_can_create_update_activate_close_school_year():
 @pytest.mark.django_db
 @pytest.mark.parametrize("role", ["super_director", "director", "student"])
 def test_non_platform_roles_forbidden_from_school_year_management(role):
-    actor = _mk_user(f"{role}_sy", f"{role}_sy@aesilves.pt", role)
+    actor = _mk_user(f"{role}_sy", f"{role}_sy@escola.example", role)
     year = SchoolYear.objects.create(
         code="2026/2027",
         starts_on="2026-09-01",
@@ -69,7 +69,7 @@ def test_non_platform_roles_forbidden_from_school_year_management(role):
 
 @pytest.mark.django_db
 def test_activate_closes_previous_active_year_and_keeps_single_active():
-    admin_user = _mk_user("pa_single", "pa_single@aesilves.pt", "platform_admin")
+    admin_user = _mk_user("pa_single", "pa_single@escola.example", "platform_admin")
     old_active = SchoolYear.objects.create(
         code="2025/2026",
         starts_on="2025-09-01",
@@ -97,7 +97,7 @@ def test_activate_closes_previous_active_year_and_keeps_single_active():
 
 @pytest.mark.django_db
 def test_invalid_transitions_rejected():
-    admin_user = _mk_user("pa_invalid", "pa_invalid@aesilves.pt", "platform_admin")
+    admin_user = _mk_user("pa_invalid", "pa_invalid@escola.example", "platform_admin")
     planned = SchoolYear.objects.create(
         code="2028/2029",
         starts_on="2028-09-01",
@@ -132,7 +132,7 @@ def test_invalid_transitions_rejected():
 
 @pytest.mark.django_db
 def test_activate_and_close_emit_domain_events():
-    admin_user = _mk_user("pa_evt_sy", "pa_evt_sy@aesilves.pt", "platform_admin")
+    admin_user = _mk_user("pa_evt_sy", "pa_evt_sy@escola.example", "platform_admin")
     planned = SchoolYear.objects.create(
         code="2031/2032",
         starts_on="2031-09-01",

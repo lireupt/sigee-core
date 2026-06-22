@@ -120,7 +120,7 @@ def _approved_catalog_company(
     *,
     nif="509999300",
     name="Hotel Catálogo",
-    city="Silves",
+    city="Cidade Exemplo",
     annual_active=True,
 ):
     company = CompanyProfile.objects.create(

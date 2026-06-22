@@ -105,7 +105,7 @@ def _mk_company(name="Empresa Continuidade"):
 def test_student_enrollment_unique_per_student_profile_and_school_year():
     year = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "active")
     course = Course.objects.create(name="TIS", code="TIS")
-    student = User.objects.create_user(username="u1", email="u1@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="u1", email="u1@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
 
     StudentEnrollment.objects.create(student_profile=profile, school_year=year, course=course)
@@ -119,12 +119,12 @@ def test_enrollments_list_defaults_to_active_school_year():
     prev = _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
     course = Course.objects.create(name="ENG", code="ENG")
 
-    director = User.objects.create_user(username="dir_e", email="dir_e@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_e", email="dir_e@escola.example", role="director", password="pass")
     _mk_director_group(director, active, [course])
     _mk_director_group(director, prev, [course])
 
-    s1 = User.objects.create_user(username="se1", email="se1@aesilves.pt", role="student", password="pass")
-    s2 = User.objects.create_user(username="se2", email="se2@aesilves.pt", role="student", password="pass")
+    s1 = User.objects.create_user(username="se1", email="se1@escola.example", role="student", password="pass")
+    s2 = User.objects.create_user(username="se2", email="se2@escola.example", role="student", password="pass")
     p1 = StudentProfile.objects.create(user=s1, course=course, curso=course.name)
     p2 = StudentProfile.objects.create(user=s2, course=course, curso=course.name)
     cg_active = _mk_class_group(course, active, curricular_year=2, code=f"2A-{course.code}-{director.username}-{active.code}")
@@ -145,9 +145,9 @@ def test_create_enrollment_rejects_unsupported_curricular_year():
     year = _mk_school_year("2032/2033", date(2032, 9, 1), date(2033, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-ENR4")
     CurricularYear.objects.update_or_create(value=4, defaults={"label": "4.º ano", "ordering": 4, "is_active": True})
-    super_director = User.objects.create_user(username="sup_enr4", email="sup_enr4@aesilves.pt", role="super_director", password="pass")
+    super_director = User.objects.create_user(username="sup_enr4", email="sup_enr4@escola.example", role="super_director", password="pass")
     _mk_super_director_group(super_director, year, [course])
-    student = User.objects.create_user(username="stu_enr4", email="stu_enr4@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_enr4", email="stu_enr4@escola.example", role="student", password="pass")
     class_group = _mk_class_group(course, year, curricular_year=3, code="3INF-A")
 
     client = APIClient()
@@ -176,11 +176,11 @@ def test_enrollments_list_requested_school_year_for_director():
     prev = _mk_school_year("2024/2025", date(2024, 9, 1), date(2025, 8, 31), "closed")
     course = Course.objects.create(name="MEC", code="MEC")
 
-    director = User.objects.create_user(username="dir_y", email="dir_y@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_y", email="dir_y@escola.example", role="director", password="pass")
     _mk_director_group(director, active, [course])
     _mk_director_group(director, prev, [course])
 
-    student = User.objects.create_user(username="st_y", email="st_y@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="st_y", email="st_y@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     cg_prev = _mk_class_group(course, prev, curricular_year=2, code=f"2A-{course.code}-{director.username}-{prev.code}")
     StudentEnrollment.objects.create(student_profile=profile, school_year=prev, course=course, class_group=cg_prev.code, class_group_ref=cg_prev, curricular_year=2)
@@ -201,14 +201,14 @@ def test_enrollments_list_technician_is_course_scoped_for_year():
 
     technician = User.objects.create_user(
         username="tech_e",
-        email="tech_e@aesilves.pt",
+        email="tech_e@escola.example",
         role="staff_technician",
         password="pass",
     )
     TechnicianCourse.objects.create(technician=technician, course=course_a, school_year=year, is_active=True)
 
-    s1 = User.objects.create_user(username="ta", email="ta@aesilves.pt", role="student", password="pass")
-    s2 = User.objects.create_user(username="tb", email="tb@aesilves.pt", role="student", password="pass")
+    s1 = User.objects.create_user(username="ta", email="ta@escola.example", role="student", password="pass")
+    s2 = User.objects.create_user(username="tb", email="tb@escola.example", role="student", password="pass")
     p1 = StudentProfile.objects.create(user=s1, course=course_a, curso=course_a.name)
     p2 = StudentProfile.objects.create(user=s2, course=course_b, curso=course_b.name)
     StudentEnrollment.objects.create(student_profile=p1, school_year=year, course=course_a)
@@ -229,14 +229,14 @@ def test_super_director_student_detail_returns_scoped_enrollment_history():
     course = Course.objects.create(name="GPSI", code="GPSI")
     super_director = User.objects.create_user(
         username="sup_students",
-        email="sup_students@aesilves.pt",
+        email="sup_students@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course])
     _mk_super_director_group(super_director, prev, [course])
 
-    student = User.objects.create_user(username="stu_hist", email="stu_hist@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_hist", email="stu_hist@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, student_number="50001")
     StudentEnrollment.objects.create(student_profile=profile, school_year=active, course=course, class_group="A", curricular_year=2)
     StudentEnrollment.objects.create(student_profile=profile, school_year=prev, course=course, class_group="B", curricular_year=1)
@@ -258,12 +258,12 @@ def test_super_director_can_create_enrollment_and_sync_current_profile_fields():
     course = Course.objects.create(name="GPSI", code="GPSI-CREATE")
     super_director = User.objects.create_user(
         username="sup_enr_create",
-        email="sup_enr_create@aesilves.pt",
+        email="sup_enr_create@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course])
-    student = User.objects.create_user(username="stu_create", email="stu_create@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_create", email="stu_create@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, student_number="70001")
     class_group = _mk_class_group(course, active, curricular_year=2, code="T")
 
@@ -301,12 +301,12 @@ def test_create_enrollment_rejects_manual_class_group_text():
     course = Course.objects.create(name="GPSI", code="GPSI-MANUAL")
     super_director = User.objects.create_user(
         username="sup_enr_manual",
-        email="sup_enr_manual@aesilves.pt",
+        email="sup_enr_manual@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course])
-    student = User.objects.create_user(username="stu_manual", email="stu_manual@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_manual", email="stu_manual@escola.example", role="student", password="pass")
     class_group = ClassGroup.objects.create(school_year=active, course=course, curricular_year=2, code="2A", label="2.º A")
 
     client = APIClient()
@@ -337,13 +337,13 @@ def test_super_director_can_update_enrollment_and_preserve_other_year_history():
     course_b = Course.objects.create(name="B", code="B-UPD")
     super_director = User.objects.create_user(
         username="sup_enr_update",
-        email="sup_enr_update@aesilves.pt",
+        email="sup_enr_update@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course_a, course_b])
     _mk_super_director_group(super_director, prev, [course_a])
-    student = User.objects.create_user(username="stu_update", email="stu_update@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_update", email="stu_update@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course_a, curso=course_a.name, class_group="OLD", ano=1, school_year=active.code)
     prev_enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -398,13 +398,13 @@ def test_enrollment_detail_requires_matching_school_year_context():
     course = Course.objects.create(name="GPSI", code="GPSI-DETAIL")
     super_director = User.objects.create_user(
         username="sup_enr_detail",
-        email="sup_enr_detail@aesilves.pt",
+        email="sup_enr_detail@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course])
     _mk_super_director_group(super_director, prev, [course])
-    student = User.objects.create_user(username="stu_detail_enr", email="stu_detail_enr@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_detail_enr", email="stu_detail_enr@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     current_enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -445,12 +445,12 @@ def test_create_enrollment_rejects_duplicate_student_school_year():
     course = Course.objects.create(name="GPSI", code="GPSI-DUP")
     super_director = User.objects.create_user(
         username="sup_enr_dup",
-        email="sup_enr_dup@aesilves.pt",
+        email="sup_enr_dup@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course])
-    student = User.objects.create_user(username="stu_dup", email="stu_dup@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_dup", email="stu_dup@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     StudentEnrollment.objects.create(student_profile=profile, school_year=active, course=course)
     class_group = _mk_class_group(course, active, curricular_year=2, code="T")
@@ -485,12 +485,12 @@ def test_super_director_can_enroll_into_any_course_globally():
     course_b = Course.objects.create(name="MEC", code="MEC-SCOPE")
     super_director = User.objects.create_user(
         username="sup_enr_scope",
-        email="sup_enr_scope@aesilves.pt",
+        email="sup_enr_scope@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, active, [course_a])
-    student = User.objects.create_user(username="stu_scope", email="stu_scope@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_scope", email="stu_scope@escola.example", role="student", password="pass")
     StudentProfile.objects.create(user=student)
     target_class_group = _mk_class_group(course_b, active, curricular_year=1, code="T")
 
@@ -519,13 +519,13 @@ def test_super_director_can_renew_enrollment_with_approved_internship_continuati
     course = Course.objects.create(name="Informática", code="INF-RENEW")
     super_director = User.objects.create_user(
         username="sup_enr_renew",
-        email="sup_enr_renew@aesilves.pt",
+        email="sup_enr_renew@escola.example",
         role="super_director",
         password="pass",
     )
     _mk_super_director_group(super_director, previous_year, [course])
     _mk_super_director_group(super_director, next_year, [course])
-    student = User.objects.create_user(username="stu_renew", email="stu_renew@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_renew", email="stu_renew@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, school_year=previous_year.code)
     previous_enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -595,7 +595,7 @@ def test_director_can_renew_failed_student_without_internship_continuation_in_al
     course = Course.objects.create(name="Informática", code="INF-FAIL")
     director = User.objects.create_user(
         username="dir_enr_renew",
-        email="dir_enr_renew@aesilves.pt",
+        email="dir_enr_renew@escola.example",
         role="director",
         password="pass",
     )
@@ -617,7 +617,7 @@ def test_director_can_renew_failed_student_without_internship_continuation_in_al
         class_group=target_class_group,
         group_name="Grupo INF-FAIL próximo",
     )
-    student = User.objects.create_user(username="stu_fail", email="stu_fail@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_fail", email="stu_fail@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name, school_year=previous_year.code)
     previous_enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -666,7 +666,7 @@ def test_director_cannot_renew_enrollment_outside_next_curricular_year_scope():
     course = Course.objects.create(name="Informática", code="INF-BLOCK")
     director = User.objects.create_user(
         username="dir_enr_block",
-        email="dir_enr_block@aesilves.pt",
+        email="dir_enr_block@escola.example",
         role="director",
         password="pass",
     )
@@ -688,7 +688,7 @@ def test_director_cannot_renew_enrollment_outside_next_curricular_year_scope():
         class_group=next_year_class_group,
         group_name="Grupo bloqueio próximo",
     )
-    student = User.objects.create_user(username="stu_block", email="stu_block@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_block", email="stu_block@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     previous_enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -731,7 +731,7 @@ def test_director_previews_and_confirms_bulk_year_transition_for_allowed_target_
     course = Course.objects.create(name="Informática", code="INF-BULK")
     director = User.objects.create_user(
         username="dir_bulk_transition",
-        email="dir_bulk_transition@aesilves.pt",
+        email="dir_bulk_transition@escola.example",
         role="director",
         password="pass",
     )
@@ -758,7 +758,7 @@ def test_director_previews_and_confirms_bulk_year_transition_for_allowed_target_
     for index in range(2):
         student = User.objects.create_user(
             username=f"stu_bulk_{index}",
-            email=f"stu_bulk_{index}@aesilves.pt",
+            email=f"stu_bulk_{index}@escola.example",
             role="student",
             password="pass",
         )
@@ -775,7 +775,7 @@ def test_director_previews_and_confirms_bulk_year_transition_for_allowed_target_
 
     existing_student = User.objects.create_user(
         username="stu_bulk_existing",
-        email="stu_bulk_existing@aesilves.pt",
+        email="stu_bulk_existing@escola.example",
         role="student",
         password="pass",
     )
@@ -856,7 +856,7 @@ def test_director_bulk_year_transition_confirm_rejects_target_curricular_year_ou
     year_two, _ = CurricularYear.objects.get_or_create(value=2, defaults={"label": "2.º ano", "ordering": 2})
     director = User.objects.create_user(
         username="dir_bulk_block",
-        email="dir_bulk_block@aesilves.pt",
+        email="dir_bulk_block@escola.example",
         role="director",
         password="pass",
     )
@@ -871,7 +871,7 @@ def test_director_bulk_year_transition_confirm_rejects_target_curricular_year_ou
     )
     source_link.curricular_years.add(year_two)
     target_class_group = _mk_class_group(course, next_year, curricular_year=3, code="3INF-A")
-    student = User.objects.create_user(username="stu_target_block", email="stu_target_block@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_target_block", email="stu_target_block@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -913,7 +913,7 @@ def test_final_year_student_previews_and_confirms_completion_without_new_enrollm
     previous_year = _mk_school_year("2026/2027", date(2026, 9, 1), date(2027, 8, 31), "closed")
     next_year = _mk_school_year("2027/2028", date(2027, 9, 1), date(2028, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-FINAL", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_final", email="dir_final@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_final", email="dir_final@escola.example", role="director", password="pass")
     source_class_group = _mk_class_group(course, previous_year, curricular_year=3, code="3INF-A")
     next_year_class_group = _mk_class_group(course, next_year, curricular_year=3, code="3INF-A-next")
     assign_director_to_course(
@@ -932,7 +932,7 @@ def test_final_year_student_previews_and_confirms_completion_without_new_enrollm
         class_group=next_year_class_group,
         group_name="Grupo final próximo",
     )
-    student = User.objects.create_user(username="stu_final", email="stu_final@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_final", email="stu_final@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -990,7 +990,7 @@ def test_transition_does_not_progress_third_year_to_unsupported_fourth_year():
     previous_year = _mk_school_year("2027/2028", date(2027, 9, 1), date(2028, 8, 31), "closed")
     next_year = _mk_school_year("2028/2029", date(2028, 9, 1), date(2029, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-NO4", final_curricular_year=4)
-    director = User.objects.create_user(username="dir_no_fourth", email="dir_no_fourth@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_no_fourth", email="dir_no_fourth@escola.example", role="director", password="pass")
     source_class_group = _mk_class_group(course, previous_year, curricular_year=3, code="3INF-A")
     assign_director_to_course(
         director,
@@ -1000,7 +1000,7 @@ def test_transition_does_not_progress_third_year_to_unsupported_fourth_year():
         class_group=source_class_group,
         group_name="Grupo no4 anterior",
     )
-    student = User.objects.create_user(username="stu_no_fourth", email="stu_no_fourth@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_no_fourth", email="stu_no_fourth@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     StudentEnrollment.objects.create(
         student_profile=profile,
@@ -1037,7 +1037,7 @@ def test_retain_action_creates_destination_enrollment_in_same_curricular_year():
     previous_year = _mk_school_year("2026/2027", date(2026, 9, 1), date(2027, 8, 31), "closed")
     next_year = _mk_school_year("2027/2028", date(2027, 9, 1), date(2028, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-RETAIN", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_retain", email="dir_retain@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_retain", email="dir_retain@escola.example", role="director", password="pass")
     source_class_group = _mk_class_group(course, previous_year, curricular_year=3, code="3INF-A")
     target_class_group = _mk_class_group(course, next_year, curricular_year=3, code="3INF-B")
     assign_director_to_course(
@@ -1056,7 +1056,7 @@ def test_retain_action_creates_destination_enrollment_in_same_curricular_year():
         class_group=target_class_group,
         group_name="Grupo retain próximo",
     )
-    student = User.objects.create_user(username="stu_retain", email="stu_retain@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_retain", email="stu_retain@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -1098,7 +1098,7 @@ def test_per_student_transition_decisions_create_expected_enrollments_and_audit_
     previous_year = _mk_school_year("2028/2029", date(2028, 9, 1), date(2029, 8, 31), "closed")
     next_year = _mk_school_year("2029/2030", date(2029, 9, 1), date(2030, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-DECISIONS", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_decisions", email="dir_decisions@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_decisions", email="dir_decisions@escola.example", role="director", password="pass")
     source_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, previous_year, []), course=course)
     target_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, next_year, []), course=course)
     source_class = _mk_class_group(course, previous_year, curricular_year=2, code="11INF-A")
@@ -1112,7 +1112,7 @@ def test_per_student_transition_decisions_create_expected_enrollments_and_audit_
 
     enrollments = {}
     for slug in ["progress", "change", "retain", "transfer", "skip"]:
-        student = User.objects.create_user(username=f"stu_decision_{slug}", email=f"stu_decision_{slug}@aesilves.pt", role="student", password="pass")
+        student = User.objects.create_user(username=f"stu_decision_{slug}", email=f"stu_decision_{slug}@escola.example", role="student", password="pass")
         profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
         enrollments[slug] = StudentEnrollment.objects.create(
             student_profile=profile,
@@ -1181,7 +1181,7 @@ def test_transition_preview_accepts_source_class_group_id_filter():
     previous_year = _mk_school_year("2030/2031", date(2030, 9, 1), date(2031, 8, 31), "closed")
     next_year = _mk_school_year("2031/2032", date(2031, 9, 1), date(2032, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-SOURCE-ID", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_source_id", email="dir_source_id@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_source_id", email="dir_source_id@escola.example", role="director", password="pass")
     source_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, previous_year, []), course=course)
     target_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, next_year, []), course=course)
     source_class_a = _mk_class_group(course, previous_year, curricular_year=2, code="11INF-A")
@@ -1191,7 +1191,7 @@ def test_transition_preview_accepts_source_class_group_id_filter():
     _assign_director_to_class_group(target_link, director, 3, target_class)
 
     for slug, class_group in [("a", source_class_a), ("b", source_class_b)]:
-        student = User.objects.create_user(username=f"stu_source_id_{slug}", email=f"stu_source_id_{slug}@aesilves.pt", role="student", password="pass")
+        student = User.objects.create_user(username=f"stu_source_id_{slug}", email=f"stu_source_id_{slug}@escola.example", role="student", password="pass")
         profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
         StudentEnrollment.objects.create(
             student_profile=profile,
@@ -1227,7 +1227,7 @@ def test_transition_preview_filters_source_students_by_assigned_class_group():
     previous_year = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "closed")
     next_year = _mk_school_year("2026/2027", date(2026, 9, 1), date(2027, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-SOURCE-SCOPE", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_source_scope", email="dir_source_scope@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_source_scope", email="dir_source_scope@escola.example", role="director", password="pass")
     source_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, previous_year, []), course=course)
     target_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, next_year, []), course=course)
     source_class_a = _mk_class_group(course, previous_year, curricular_year=2, code="11INF-A")
@@ -1237,7 +1237,7 @@ def test_transition_preview_filters_source_students_by_assigned_class_group():
     _assign_director_to_class_group(target_link, director, 3, target_class_a)
 
     for slug, class_group in [("a", source_class_a), ("b", source_class_b)]:
-        student = User.objects.create_user(username=f"stu_source_scope_{slug}", email=f"stu_source_scope_{slug}@aesilves.pt", role="student", password="pass")
+        student = User.objects.create_user(username=f"stu_source_scope_{slug}", email=f"stu_source_scope_{slug}@escola.example", role="student", password="pass")
         profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
         StudentEnrollment.objects.create(
             student_profile=profile,
@@ -1271,14 +1271,14 @@ def test_transition_confirm_rejects_destination_class_group_from_source_school_y
     previous_year = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "closed")
     next_year = _mk_school_year("2026/2027", date(2026, 9, 1), date(2027, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-WRONG-YEAR", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_wrong_year", email="dir_wrong_year@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_wrong_year", email="dir_wrong_year@escola.example", role="director", password="pass")
     source_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, previous_year, []), course=course)
     target_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, next_year, []), course=course)
     source_class_group = _mk_class_group(course, previous_year, curricular_year=2, code="11INF-A")
     target_class_group = _mk_class_group(course, next_year, curricular_year=3, code="12INF-A")
     _assign_director_to_class_group(source_link, director, 2, source_class_group)
     _assign_director_to_class_group(target_link, director, 3, target_class_group)
-    student = User.objects.create_user(username="stu_wrong_year", email="stu_wrong_year@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_wrong_year", email="stu_wrong_year@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -1320,14 +1320,14 @@ def test_transition_confirm_rejects_destination_class_group_with_wrong_curricula
     previous_year = _mk_school_year("2025/2026", date(2025, 9, 1), date(2026, 8, 31), "closed")
     next_year = _mk_school_year("2026/2027", date(2026, 9, 1), date(2027, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-WRONG-CY", final_curricular_year=3)
-    director = User.objects.create_user(username="dir_wrong_cy", email="dir_wrong_cy@aesilves.pt", role="director", password="pass")
+    director = User.objects.create_user(username="dir_wrong_cy", email="dir_wrong_cy@escola.example", role="director", password="pass")
     source_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, previous_year, []), course=course)
     target_link = OperationalGroupCourse.objects.create(group=_mk_director_group(director, next_year, []), course=course)
     source_class_group = _mk_class_group(course, previous_year, curricular_year=2, code="11INF-A")
     wrong_target_class_group = _mk_class_group(course, next_year, curricular_year=2, code="11INF-A")
     _assign_director_to_class_group(source_link, director, 2, source_class_group)
     _assign_director_to_class_group(target_link, director, 2, wrong_target_class_group)
-    student = User.objects.create_user(username="stu_wrong_cy", email="stu_wrong_cy@aesilves.pt", role="student", password="pass")
+    student = User.objects.create_user(username="stu_wrong_cy", email="stu_wrong_cy@escola.example", role="student", password="pass")
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     enrollment = StudentEnrollment.objects.create(
         student_profile=profile,
@@ -1371,7 +1371,7 @@ def test_transition_preview_suggests_target_class_group_via_turma_continuity():
     next_year = _mk_school_year("2051/2052", date(2051, 9, 1), date(2052, 8, 31), "active")
     course = Course.objects.create(name="Informática", code="INF-CONT", final_curricular_year=3)
     director = User.objects.create_user(
-        username="dir_cont", email="dir_cont@aesilves.pt", role="director", password="pass"
+        username="dir_cont", email="dir_cont@escola.example", role="director", password="pass"
     )
     source_link = OperationalGroupCourse.objects.create(
         group=_mk_director_group(director, previous_year, []), course=course
@@ -1387,7 +1387,7 @@ def test_transition_preview_suggests_target_class_group_via_turma_continuity():
     _assign_director_to_class_group(target_link, director, 3, target_class)
 
     student = User.objects.create_user(
-        username="stu_cont", email="stu_cont@aesilves.pt", role="student", password="pass"
+        username="stu_cont", email="stu_cont@escola.example", role="student", password="pass"
     )
     profile = StudentProfile.objects.create(user=student, course=course, curso=course.name)
     StudentEnrollment.objects.create(

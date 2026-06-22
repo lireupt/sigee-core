@@ -127,7 +127,7 @@ def test_audit_ignores_scoped_company_with_responsible_super_director():
     CompanyCourseScope.objects.create(company=company, course=course, school_year=school_year, is_active=True)
     super_director = User.objects.create_user(
         username="audit_super",
-        email="audit_super@aesilves.pt",
+        email="audit_super@escola.example",
         role="super_director",
         password="pass",
     )

@@ -14,7 +14,7 @@ def _mk_user(username: str, email: str, role: str) -> User:
 
 @pytest.mark.django_db
 def test_platform_admin_can_list_domain_events():
-    actor = _mk_user("pa_actor", "pa_actor@aesilves.pt", "platform_admin")
+    actor = _mk_user("pa_actor", "pa_actor@escola.example", "platform_admin")
     school_year = SchoolYear.objects.create(
         code="2025/2026",
         starts_on=timezone.now().date(),
@@ -53,7 +53,7 @@ def test_platform_admin_can_list_domain_events():
 @pytest.mark.django_db
 @pytest.mark.parametrize("role", ["super_director", "director", "student"])
 def test_non_platform_roles_forbidden_from_domain_events(role):
-    actor = _mk_user(f"user_{role}", f"user_{role}@aesilves.pt", role)
+    actor = _mk_user(f"user_{role}", f"user_{role}@escola.example", role)
     DomainEvent.objects.create(event_type="sample_event", entity_type="Test", entity_id="1", metadata={})
 
     client = APIClient()
@@ -64,8 +64,8 @@ def test_non_platform_roles_forbidden_from_domain_events(role):
 
 @pytest.mark.django_db
 def test_domain_events_filters_and_search():
-    platform_admin = _mk_user("pa_filter", "pa_filter@aesilves.pt", "platform_admin")
-    actor = _mk_user("actor_filter", "actor_filter@aesilves.pt", "director")
+    platform_admin = _mk_user("pa_filter", "pa_filter@escola.example", "platform_admin")
+    actor = _mk_user("actor_filter", "actor_filter@escola.example", "director")
     school_year = SchoolYear.objects.create(
         code="2024/2025",
         starts_on=timezone.now().date() - timedelta(days=400),
@@ -112,7 +112,7 @@ def test_domain_events_filters_and_search():
 
 @pytest.mark.django_db
 def test_domain_events_pagination_and_default_ordering_desc():
-    platform_admin = _mk_user("pa_pagination", "pa_pagination@aesilves.pt", "platform_admin")
+    platform_admin = _mk_user("pa_pagination", "pa_pagination@escola.example", "platform_admin")
     e1 = DomainEvent.objects.create(event_type="e1", entity_type="X", entity_id="1", metadata={})
     e2 = DomainEvent.objects.create(event_type="e2", entity_type="X", entity_id="2", metadata={})
     e3 = DomainEvent.objects.create(event_type="e3", entity_type="X", entity_id="3", metadata={})

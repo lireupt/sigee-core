@@ -35,7 +35,7 @@ def test_existing_integer_student_enrollment_curricular_year_remains_supported()
     course = Course.objects.create(name="Informática", code="INF")
     user = User.objects.create_user(
         username="student_curricular_year",
-        email="student_curricular_year@aesilves.pt",
+        email="student_curricular_year@escola.example",
         role="student",
         password="pass",
     )
@@ -100,7 +100,7 @@ def test_curricular_year_options_only_expose_professional_course_years():
     CurricularYear.objects.update_or_create(value=3, defaults={"label": "3.º ano", "ordering": 3, "is_active": True})
     CurricularYear.objects.update_or_create(value=4, defaults={"label": "4.º ano", "ordering": 4, "is_active": True})
     CurricularYear.objects.update_or_create(value=9, defaults={"label": "9.º ano", "ordering": 9, "is_active": False})
-    user = User.objects.create_user(username="curricular_year_options", email="cy-options@aesilves.pt", password="pass", role="super_director")
+    user = User.objects.create_user(username="curricular_year_options", email="cy-options@escola.example", password="pass", role="super_director")
 
     client = APIClient()
     client.force_authenticate(user)

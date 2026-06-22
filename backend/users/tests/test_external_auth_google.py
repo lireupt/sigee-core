@@ -11,9 +11,9 @@ def test_google_id_token_valid_audience(monkeypatch):
         assert token == "token"
         assert audience == "client-123"
         return {
-            "email": "user@aesilves.pt",
+            "email": "user@escola.example",
             "email_verified": True,
-            "hd": "aesilves.pt",
+            "hd": "escola.example",
             "iss": "accounts.google.com",
         }
 
@@ -21,9 +21,9 @@ def test_google_id_token_valid_audience(monkeypatch):
 
     claims = external_auth.verify_external_id_token("google", "token")
 
-    assert claims["email"] == "user@aesilves.pt"
+    assert claims["email"] == "user@escola.example"
     assert claims["email_verified"] is True
-    assert claims["hd"] == "aesilves.pt"
+    assert claims["hd"] == "escola.example"
     assert claims["raw"]["iss"] == "accounts.google.com"
 
 
@@ -45,9 +45,9 @@ def test_google_id_token_rejects_issuer_mismatch(monkeypatch):
     def fake_verify(_token, _request, audience=None):
         assert audience == "client-123"
         return {
-            "email": "user@aesilves.pt",
+            "email": "user@escola.example",
             "email_verified": True,
-            "hd": "aesilves.pt",
+            "hd": "escola.example",
             "iss": "https://evil.example.com",
         }
 

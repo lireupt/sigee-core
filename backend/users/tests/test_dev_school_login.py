@@ -7,13 +7,13 @@ from users.models import User
 
 
 @pytest.fixture(autouse=True)
-def aesilves_school_domain(monkeypatch):
-    """Pin school-domain config to aesilves.pt for this module."""
-    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@aesilves.pt")
-    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@aesilves\.pt$")
-    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@aesilves\.pt$")
+def escola_school_domain(monkeypatch):
+    """Pin school-domain config to escola.example for this module."""
+    monkeypatch.setenv("SIGEE_SCHOOL_EMAIL_DOMAIN", "escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_TEMPLATE", "a{process_number}@escola.example")
+    monkeypatch.setenv("SIGEE_STUDENT_EMAIL_REGEX", r"^a(?P<process_number>\d+)@escola.example$")
+    monkeypatch.setenv("SIGEE_DIRECTOR_EMAIL_REGEX", r"^[a-z]+(?:\.[a-z]+)+@escola.example$")
+    monkeypatch.setenv("SIGEE_TECHNICIAN_EMAIL_REGEX", r"^[a-z]+(?:-[a-z]+)+@escola.example$")
     monkeypatch.delenv("AUTH_ALLOWED_EMAIL_DOMAINS", raising=False)
 
 
@@ -23,7 +23,7 @@ def test_school_password_login_allows_seeded_school_roles_in_dev():
     client = APIClient()
     user = User.objects.create_user(
         username="student_dev_login",
-        email="student.dev@aesilves.pt",
+        email="student.dev@escola.example",
         password="Dev123456!",
         role="student",
         first_name="Student",
@@ -44,7 +44,7 @@ def test_school_password_login_is_disabled_when_setting_is_off():
     client = APIClient()
     user = User.objects.create_user(
         username="student_prod_login",
-        email="student.prod@aesilves.pt",
+        email="student.prod@escola.example",
         password="Dev123456!",
         role="student",
     )
@@ -60,7 +60,7 @@ def test_school_password_login_blocks_company_and_non_school_accounts():
     client = APIClient()
     company = User.objects.create_user(
         username="company_dev_login",
-        email="company@aesilves.pt",
+        email="company@escola.example",
         password="Dev123456!",
         role="company",
     )
