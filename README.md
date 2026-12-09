@@ -78,6 +78,7 @@ pnpm run build
 - [Desenvolvimento](docs/development.md)
 - [Operações](docs/operations.md)
 - [Extração do Repositório](docs/repository-extraction.md)
+- [Utilização de Ferramentas de IA](docs/ai-assisted-development.md)
 
 ## Notas de Segurança
 
